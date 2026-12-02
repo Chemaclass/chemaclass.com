@@ -179,11 +179,14 @@
             <ul class="home-projects__list">
                 {% for project in projects %}
                 <li>
-                    <a class="project-card project-card--{{ project.key }}" href="{{ project.url }}" target="_blank" rel="noopener" data-repo="{{ project.repo }}">
+                    <a class="project-card project-card--{{ project.key }}" href="{{ project.url }}" target="_blank" rel="noopener">
                         <span class="project-card__head">
                             <span class="project-card__logo"><img src="/images/projects/{{ project.logo }}" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
                             <h3 class="project-card__name">{{ project.name }}</h3>
-                            <span class="project-card__stars" title="{{ trans(key="home_github_stars", lang=lang) }}"><span aria-hidden="true">★</span> <span class="visually-hidden">{{ trans(key="home_github_stars", lang=lang) }}:</span> {% if project.stars >= 1000 %}{{ (project.stars / 1000) | round(precision=1) }}k{% else %}{{ project.stars }}{% endif %}</span>
+                            <span class="project-card__stars" title="{{ trans(key="home_github_stars", lang=lang) }}">
+                                <span aria-hidden="true">★</span> <span class="visually-hidden">{{ trans(key="home_github_stars", lang=lang) }}:</span>
+                                <span data-github-stars="{{ project.repo }}" data-compact>{% if project.stars >= 1000 %}{{ (project.stars / 1000) | round(precision=1) }}k{% else %}{{ project.stars }}{% endif %}</span>
+                            </span>
                         </span>
                         <span class="project-card__desc">{{ trans(key="home_project_" ~ project.key ~ "_desc", lang=lang) }}. {{ trans(key="home_project_" ~ project.key ~ "_long", lang=lang) }}</span>
                         {% if project.key == "phel" -%}
@@ -207,3 +210,7 @@
     </section>
 </div>
 {% endblock content %}
+
+{% block js %}
+<script src="{{ get_url(path='github-stars.js') }}" defer></script>
+{% endblock js %}

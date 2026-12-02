@@ -157,7 +157,7 @@
             <div class="sponsor-project__heading">
               <div class="sponsor-project__title">
                 <h3 class="sponsor-project__name">Phel</h3>
-                <span class="sponsor-project__stars"><i class="fa-solid fa-star"></i> {% if phel_stars >= 1000 %}{{ (phel_stars / 1000) | round(precision=1) }}k{% else %}{{ phel_stars }}{% endif %}</span>
+                <span class="sponsor-project__stars"><i class="fa-solid fa-star"></i> <span data-github-stars="phel-lang/phel-lang" data-compact>{% if phel_stars >= 1000 %}{{ (phel_stars / 1000) | round(precision=1) }}k{% else %}{{ phel_stars }}{% endif %}</span></span>
               </div>
               <p class="sponsor-project__tagline">{{ trans(key="home_project_phel_desc", lang=lang) }}</p>
             </div>
@@ -196,7 +196,7 @@
             <div class="sponsor-project__heading">
               <div class="sponsor-project__title">
                 <h3 class="sponsor-project__name">bashunit</h3>
-                <span class="sponsor-project__stars"><i class="fa-solid fa-star"></i> {% if bashunit_stars >= 1000 %}{{ (bashunit_stars / 1000) | round(precision=1) }}k{% else %}{{ bashunit_stars }}{% endif %}</span>
+                <span class="sponsor-project__stars"><i class="fa-solid fa-star"></i> <span data-github-stars="TypedDevs/bashunit" data-compact>{% if bashunit_stars >= 1000 %}{{ (bashunit_stars / 1000) | round(precision=1) }}k{% else %}{{ bashunit_stars }}{% endif %}</span></span>
               </div>
               <p class="sponsor-project__tagline">{{ trans(key="home_project_bashunit_desc", lang=lang) }}</p>
             </div>
@@ -237,7 +237,7 @@
             <div class="sponsor-project__heading">
               <div class="sponsor-project__title">
                 <h3 class="sponsor-project__name">agnostic-ai</h3>
-                <span class="sponsor-project__stars"><i class="fa-solid fa-star"></i> {% if agnostic_ai_stars >= 1000 %}{{ (agnostic_ai_stars / 1000) | round(precision=1) }}k{% else %}{{ agnostic_ai_stars }}{% endif %}</span>
+                <span class="sponsor-project__stars"><i class="fa-solid fa-star"></i> <span data-github-stars="Chemaclass/agnostic-ai" data-compact>{% if agnostic_ai_stars >= 1000 %}{{ (agnostic_ai_stars / 1000) | round(precision=1) }}k{% else %}{{ agnostic_ai_stars }}{% endif %}</span></span>
               </div>
               <p class="sponsor-project__tagline">{{ trans(key="home_project_agnostic_ai_desc", lang=lang) }}</p>
             </div>
@@ -285,3 +285,7 @@
   </footer>
 </article>
 {% endblock content %}
+
+{% block js %}
+<script src="{{ get_url(path='github-stars.js') }}" defer></script>
+{% endblock js %}

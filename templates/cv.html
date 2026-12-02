@@ -79,9 +79,6 @@
 {%- set t = load_data(path="data/i18n/cv.toml") -%}
 {%- set to = t.experience.to[lang] -%}
 {%- set at = t.experience.at[lang] -%}
-{# Star counts come from data/github-stars.json (scripts/fetch-github-stars.py),
-   then the script at the bottom refreshes them live. The fallbacks cover a
-   fresh clone where the file does not exist yet. #}
 {% set github_stars = load_data(path="data/github-stars.json", format="json", required=false) %}
 {% set_global phel_stars = 513 %}
 {% set_global bashunit_stars = 413 %}
@@ -380,7 +377,7 @@
     <div class="cv-section__body">
       <div class="cv-row cv-print-hide">
         <div class="cv-row__aside">
-          <span class="cv-row__dates">★ <span class="cv-star" data-repo="phel-lang/phel-lang">{{ phel_stars }}</span></span>
+          <span class="cv-row__dates">★ <span data-github-stars="phel-lang/phel-lang">{{ phel_stars }}</span></span>
           <span class="cv-row__where">{{ t.open_source.core_maintainer[lang] | safe }}</span>
         </div>
         <div class="cv-row__main">
@@ -393,7 +390,7 @@
       </div>
       <div class="cv-row cv-print-hide">
         <div class="cv-row__aside">
-          <span class="cv-row__dates">★ <span class="cv-star" data-repo="typeddevs/bashunit">{{ bashunit_stars }}</span></span>
+          <span class="cv-row__dates">★ <span data-github-stars="TypedDevs/bashunit">{{ bashunit_stars }}</span></span>
           <span class="cv-row__where">{{ t.open_source.creator[lang] | safe }}</span>
         </div>
         <div class="cv-row__main">
@@ -407,7 +404,7 @@
       </div>
       <div class="cv-row cv-print-hide">
         <div class="cv-row__aside">
-          <span class="cv-row__dates">★ <span class="cv-star" data-repo="chemaclass/agnostic-ai">{{ agnostic_ai_stars }}</span></span>
+          <span class="cv-row__dates">★ <span data-github-stars="Chemaclass/agnostic-ai">{{ agnostic_ai_stars }}</span></span>
           <span class="cv-row__where">{{ t.open_source.creator[lang] | safe }}</span>
         </div>
         <div class="cv-row__main">
@@ -419,9 +416,9 @@
         </div>
       </div>
       <div class="cv-print-only cv-print-trio">
-        <div class="cv-project"><h3>Phel Lang · <span class="cv-star" data-repo="phel-lang/phel-lang">{{ phel_stars }}</span>★</h3><p>{{ t.open_source.phel_print[lang] | safe }}</p></div>
-        <div class="cv-project"><h3>bashunit · <span class="cv-star" data-repo="typeddevs/bashunit">{{ bashunit_stars }}</span>★</h3><p>{{ t.open_source.bashunit_print[lang] | safe }}</p></div>
-        <div class="cv-project"><h3>agnostic-ai · <span class="cv-star" data-repo="chemaclass/agnostic-ai">{{ agnostic_ai_stars }}</span>★</h3><p>{{ t.open_source.agnostic_ai_print[lang] | safe }}</p></div>
+        <div class="cv-project"><h3>Phel Lang · <span data-github-stars="phel-lang/phel-lang">{{ phel_stars }}</span>★</h3><p>{{ t.open_source.phel_print[lang] | safe }}</p></div>
+        <div class="cv-project"><h3>bashunit · <span data-github-stars="TypedDevs/bashunit">{{ bashunit_stars }}</span>★</h3><p>{{ t.open_source.bashunit_print[lang] | safe }}</p></div>
+        <div class="cv-project"><h3>agnostic-ai · <span data-github-stars="Chemaclass/agnostic-ai">{{ agnostic_ai_stars }}</span>★</h3><p>{{ t.open_source.agnostic_ai_print[lang] | safe }}</p></div>
       </div>
     </div>
   </section>
@@ -628,54 +625,8 @@
 })();
 </script>
 
-<script>
-(function () {
-  var nodes = document.querySelectorAll('.cv-star[data-repo]');
-  if (!nodes.length) return;
-
-  var byRepo = {};
-  nodes.forEach(function (el) {
-    (byRepo[el.dataset.repo] = byRepo[el.dataset.repo] || []).push(el);
-  });
-
-  var TTL = 6 * 60 * 60 * 1000; // 6h cache to respect GitHub rate limits
-
-  function render(repo, count) {
-    byRepo[repo].forEach(function (el) {
-      el.textContent = new Intl.NumberFormat().format(count);
-    });
-  }
-
-  Object.keys(byRepo).forEach(function (repo) {
-    var key = 'gh-stars:' + repo;
-    // Only the cache read is wrapped. Keeping render() inside the try as well
-    // meant a bug in it was swallowed and the code fell through to a refetch,
-    // hiding the breakage behind a slower path that looked like a cache miss.
-    var cached = null;
-    try {
-      cached = JSON.parse(localStorage.getItem(key) || 'null');
-    } catch (e) {
-      // No storage access (Safari private browsing) or a stale entry we can no
-      // longer read: either way there is no cache, so fetch.
-    }
-    if (cached && typeof cached.c === 'number' && Date.now() - cached.t < TTL) {
-      render(repo, cached.c);
-      return;
-    }
-
-    fetch('https://api.github.com/repos/' + repo, {
-      headers: { Accept: 'application/vnd.github+json' }
-    })
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-      .then(function (data) {
-        if (typeof data.stargazers_count !== 'number') return;
-        render(repo, data.stargazers_count);
-        try {
-          localStorage.setItem(key, JSON.stringify({ c: data.stargazers_count, t: Date.now() }));
-        } catch (e) {}
-      })
-      .catch(function () { /* keep the server-rendered fallback */ });
-  });
-})();
-</script>
 {% endblock content %}
+
+{% block js %}
+<script src="{{ get_url(path='github-stars.js') }}" defer></script>
+{% endblock js %}
