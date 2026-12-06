@@ -106,6 +106,19 @@ if (window.cronitor) {
   const CURSOR_BLINK_INTERVAL = 530;
 
   const requestedPath = window.location.pathname;
+
+  // Order matters: the number keys 1-5 follow it.
+  const PATHS = [
+    { name: 'home', url: '/', label: 'Main page' },
+    { name: 'blog', url: '/blog/', label: 'Blog posts' },
+    { name: 'readings', url: '/readings/', label: 'Book notes' },
+    { name: 'services', url: '/services/web-development/', label: 'Services' },
+    { name: 'talks', url: '/talks/', label: 'Talks' }
+  ];
+  const HINT = 'Type "cd /blog", a path name, or 1-5 to navigate';
+  const VALID_PATHS_LINES = PATHS.map(function(path) {
+    return { type: 'output', text: '  ' + ('/' + path.name).padEnd(10) + ' - ' + path.label };
+  });
   const INITIAL_LINES = [
     { type: 'command', text: '$ cd ' + requestedPath },
     { type: 'error', text: requestedPath + ': Not found' },
@@ -114,23 +127,11 @@ if (window.cronitor) {
     { type: 'output', text: 'Error 404: Page not found' },
     { type: 'output', text: 'The page you\'re looking for doesn\'t exist or has been moved.' },
     { type: 'empty', text: '' },
-    { type: 'command', text: '$ ls /valid-paths' },
-    { type: 'output', text: '  /home      - Main page' },
-    { type: 'output', text: '  /blog      - Blog posts' },
-    { type: 'output', text: '  /readings  - Book notes' },
-    { type: 'output', text: '  /services  - Services' },
-    { type: 'output', text: '  /talks     - Talks' },
+    { type: 'command', text: '$ ls /valid-paths' }
+  ].concat(VALID_PATHS_LINES, [
     { type: 'empty', text: '' },
-    { type: 'output', text: 'Type "cd /path" or press 1-5 to navigate' }
-  ];
-
-  const COMMANDS = {
-    'cd /home': '/',
-    'cd /blog': '/blog/',
-    'cd /readings': '/readings/',
-    'cd /talks': '/talks/',
-    'cd /services': '/services/web-development/'
-  };
+    { type: 'output', text: HINT }
+  ]);
 
   const terminalContent = document.getElementById('terminal-content');
   const terminalInputLine = document.getElementById('terminal-input-line');
@@ -217,22 +218,15 @@ if (window.cronitor) {
   }
 
   function setupKeyboardShortcuts() {
-    const shortcuts = {
-      '1': '/',
-      '2': '/blog/',
-      '3': '/readings/',
-      '4': '/services/web-development/',
-      '5': '/talks/'
-    };
-
     document.addEventListener('keydown', function(e) {
       if (!isTypingComplete) return;
       if (e.target === terminalInput) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
-      if (shortcuts[e.key]) {
+      const path = pathByNumber(e.key);
+      if (path) {
         e.preventDefault();
-        window.location.href = shortcuts[e.key];
+        window.location.href = path.url;
       }
     });
   }
@@ -241,19 +235,60 @@ if (window.cronitor) {
     terminalText.textContent = terminalInput.value;
   }
 
-  function handleKeydown(e) {
-    if (e.key === 'Enter') {
-      const value = terminalInput.value.trim().toLowerCase();
-      if (COMMANDS[value]) {
-        window.location.href = COMMANDS[value];
-      } else if (value) {
-        const errorLine = createLine('error', 'bash: ' + value + ': command not found');
-        terminalContent.appendChild(errorLine);
-        terminalInput.value = '';
-        terminalText.textContent = '';
-        scrollToBottom();
-      }
+  function pathByNumber(key) {
+    return /^[1-9]$/.test(key) ? PATHS[Number(key) - 1] : undefined;
+  }
+
+  function pathByName(target) {
+    const name = target.replace(/^[~.]?\/+|\/+$/g, '');
+    if (name === '' || name === '~') return PATHS[0];
+    return PATHS.find(function(path) { return path.name === name; });
+  }
+
+  function print(lines) {
+    lines.forEach(function(line) {
+      terminalContent.appendChild(createLine(line.type, line.text));
+    });
+  }
+
+  function run(value) {
+    const words = value.split(/\s+/);
+    const command = words[0];
+    const target = words[1] || '';
+
+    if (command === 'cd') {
+      const path = pathByName(target);
+      if (path) return path.url;
+      print([{ type: 'error', text: 'bash: cd: ' + target + ': No such file or directory' }]);
+    } else if (command === 'ls') {
+      print(VALID_PATHS_LINES);
+    } else if (command === 'help') {
+      print([{ type: 'output', text: HINT }, { type: 'output', text: 'Commands: cd, ls, pwd, clear, help' }]);
+    } else if (command === 'pwd') {
+      print([{ type: 'output', text: requestedPath }]);
+    } else if (command === 'clear') {
+      terminalContent.textContent = '';
+    } else {
+      const path = words.length === 1 ? pathByNumber(command) || pathByName(command) : undefined;
+      if (path && command !== '~') return path.url;
+      print([{ type: 'error', text: 'bash: ' + command + ': command not found. Type "help".' }]);
     }
+  }
+
+  function handleKeydown(e) {
+    if (e.key !== 'Enter') return;
+    const value = terminalInput.value.trim().toLowerCase();
+    if (!value) return;
+
+    print([{ type: 'command', text: '$ ' + value }]);
+    const url = run(value);
+    if (url) {
+      window.location.href = url;
+      return;
+    }
+    terminalInput.value = '';
+    terminalText.textContent = '';
+    scrollToBottom();
   }
 
   terminalInput.addEventListener('input', syncText);
