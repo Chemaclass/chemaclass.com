@@ -220,7 +220,7 @@ if (window.cronitor) {
   function setupKeyboardShortcuts() {
     document.addEventListener('keydown', function(e) {
       if (!isTypingComplete) return;
-      if (e.target === terminalInput) return;
+      if (e.target.closest('input, textarea, select, [contenteditable]')) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       const path = pathByNumber(e.key);
