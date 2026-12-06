@@ -117,6 +117,6 @@ Issues and PRs that fix a typo or a bug are welcome. Changes to the content of b
 Two licenses:
 
 - **Code** (templates, stylesheets, scripts, configuration): [MIT](LICENSE)
-- **Content** (`content/**`: blog posts, readings, talks, CV): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+- **Content** (`content/**`: blog posts, readings, talks, CV): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The poetry in `content/books/` is not covered: all rights reserved.
 
 See [LICENSE](LICENSE) for full terms.
