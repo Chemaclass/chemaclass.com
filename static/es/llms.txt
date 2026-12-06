@@ -12,7 +12,7 @@ Jose Maria Valera Reales es Engineering Manager en Kombo con más de 15 años en
 - [Lecturas](https://chemaclass.com/es/readings/): Resúmenes y notas de libros sobre software, psicología y filosofía
 - [Charlas](https://chemaclass.com/es/talks/): Charlas y talleres sobre testing, refactoring y artesanía del software
 - [Servicios](https://chemaclass.com/es/services/): Desarrollo web y talleres de equipo
-- [CV](https://chemaclass.com/es/cv/): Experiencia profesional y habilidades
+- [CV](https://chemaclass.com/es/cv.md): Experiencia profesional y habilidades
 
 ## Series
 

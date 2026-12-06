@@ -563,6 +563,8 @@
         {% if lang == "en" %}
         <link rel="alternate" type="text/plain" href="{{ mirror_url | safe }}index.txt" title="Plain text">
         {% endif %}
+      {% elif mirror_path == "/cv/" %}
+        <link rel="alternate" type="text/markdown" href="{{ config.base_url | safe }}{% if lang == 'es' %}/es{% endif %}/cv.md" title="Markdown source">
       {% endif %}
     {% endif %}
     {% if lang == "es" %}

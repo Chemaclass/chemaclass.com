@@ -45,6 +45,7 @@ After the build (read `public/` or `content/`):
 - `generate-heading-index.py`: writes `heading_index.<lang>.json` (content headings with anchors). A heading counts when it has a `heading-anchor` link.
 - `generate-terminal-fs.py`: file tree behind `/terminal/`.
 - `generate-txt-pages.py`, `generate-md-pages.py`: a `.txt` copy (EN only) and a `.md` copy beside every blog, readings and talks entry. Drafts are skipped.
+- `generate-cv-md.py`: `/cv.md` and `/es/cv.md`, read from the built CV page because its text lives in the template and `data/i18n/cv.toml`.
 - `generate-llms-txt.py`: `llms-full.txt` and the entry list below `## Content index` in both `llms.txt` files.
 - `generate-feed-json.py`: JSON Feed.
 - `optimize-content-images.py`: sets `loading`, `decoding`, `width` and `height` on article images. Never set them from JavaScript: the browser has already started downloading by then.

@@ -130,6 +130,8 @@ def check_features(base: str) -> None:
     report('article carries the content licence', article.get('license', '').endswith('by/4.0/'))
     report('licence reaches the markdown mirror',
            'CC BY 4.0' in get(f'{base}/blog/effective-pair-programming/index.md')[1])
+    report('CV has a markdown copy in both languages',
+           all('## ' in get(f'{base}{p}/cv.md')[1] for p in ('', '/es')))
     report('dateModified is later than publication',
            article.get('dateModified', '')[:10] > article.get('datePublished', '')[:10],
            f'{article.get("datePublished", "")[:10]} -> {article.get("dateModified", "")[:10]}')
