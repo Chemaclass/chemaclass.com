@@ -5,9 +5,7 @@ x-claude:
   allowed-tools: Bash(zola *)
 ---
 
-# Serve Zola Site Locally
-
-Start the Zola development server from the project root, in the background, so the user can preview the site at http://127.0.0.1:1111
+Start the dev server from the project root, in the background. The preview is at http://127.0.0.1:1111.
 
 ```bash
 zola serve

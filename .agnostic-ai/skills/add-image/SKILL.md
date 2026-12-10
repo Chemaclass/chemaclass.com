@@ -3,7 +3,7 @@ name: add-image
 description: "Use to add a cover, middle or footer image to a blog post. Arguments: <image-path> [post-date] [cover|middle|footer]"
 x-claude:
   allowed-tools: Read, Write, Edit, Glob, Bash(bash scripts/optimize-image.sh:*), Bash(scripts/optimize-image.sh:*), Bash(rm *), Bash(mkdir *), Bash(zola build)
-argument-hint: "<image-path> [post-date] [cover|middle|footer]"
+  argument-hint: "<image-path> [post-date] [cover|middle|footer]"
 ---
 
 1. Parse `<image-path> [post-slug-or-date] [placement]`. `image-path` is required (absolute or repo-relative). Without a post, use the newest blog post. Without a placement (`cover`, `middle`, `footer`), ask.

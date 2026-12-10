@@ -1,18 +1,12 @@
 ---
 name: validate-posts
-description: "Use before publishing a post, before setting draft to false, or after big edits, to check front matter, assets, structure and dashes."
+description: "Use before publishing a post, before setting draft to false, or after big edits, to check front matter, assets, structure and dashes. Optional argument: file path or date."
 x-claude:
   allowed-tools: Glob, Read, Grep
-argument-hint: "[file-path or date]"
+  argument-hint: "[file-path or date]"
 ---
 
-# Validate Posts
-
-Check blog posts (and optionally readings) for common issues.
-
-## Instructions
-
-1. If a file path or date is provided with the skill call, validate only that file. Otherwise validate all posts in `content/blog/`, including `.es.md` translations but skipping the `_index.md` section files.
+1. If the arguments give a file path or date, validate only that file. Otherwise validate all posts in `content/blog/`, including `.es.md` translations but skipping the `_index.md` section files.
 2. For each post, check:
 
 ### Required front matter fields
@@ -47,6 +41,3 @@ Check blog posts (and optionally readings) for common issues.
 ## Output format
 
 Group issues by file. End with a summary: total files checked, files with issues, total issues.
-
-## Target
-The file path or date to validate (if any) is provided with this skill call.

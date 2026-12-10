@@ -1,0 +1,5 @@
+name: commit-no-dashes
+description: Block a git commit or gh pr command whose text has an em or en dash.
+on: before-tool
+match: shell
+command: 'cmd=$(jq -r ''.tool_input.command // empty''); case "$cmd" in *git\ commit*|*gh\ pr*) if printf ''%s'' "$cmd" | grep -q -e ''—'' -e ''–''; then echo ''Em dash (U+2014) and en dash (U+2013) are forbidden in commit/PR text (see .agnostic-ai/rules/no-em-dash.md)'' >&2; exit 2; fi ;; esac; exit 0'

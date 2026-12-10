@@ -1,9 +1,9 @@
 ---
 name: optimize-images
-description: "Use whenever an image is added or a raw photo, PNG or JPG appears, to convert it to small webp and report sizes. Never publish an unoptimized image."
+description: "Use whenever an image is added or a raw photo, PNG or JPG appears, to convert it to small webp and report sizes. Never publish an unoptimized image. Arguments: <image-path...> [--slot cover|middle|footer] [--width N] [--quality Q]"
 x-claude:
   allowed-tools: Read, Glob, Bash(bash scripts/optimize-image.sh:*), Bash(scripts/optimize-image.sh:*), Bash(wc:*), Bash(webpinfo:*)
-argument-hint: "<image-path...> [--slot cover|middle|footer] [--width N] [--quality Q]"
+  argument-hint: "<image-path...> [--slot cover|middle|footer] [--width N] [--quality Q]"
 ---
 
 Convert source images (phone JPGs, PNGs) into small `.webp` files with `scripts/optimize-image.sh`, one call per file. The script never makes an image larger.

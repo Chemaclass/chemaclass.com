@@ -1,16 +1,25 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/Chemaclass/agnostic-ai/v0.91.0/docs/schemas/config.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Chemaclass/agnostic-ai/v0.103.0/docs/schemas/config.schema.json
 version: 1
 
-# The release the generated files come from; `agnostic-ai upgrade --version v0.87.0` installs it.
-requires: ">=0.91.0"
+# Oldest release that can sync these specs; `agnostic-ai upgrade` installs the latest.
+requires: ">=0.103.0"
 
 targets:
   - claude
   - codex
 
-# Track shared sources; ignore generated native configuration.
+# Sync at session start, keeping hand edits to generated files.
+builtins: [autosync]
+
+# Model roles the specs name instead of one tool's model.
+models:
+  strong: {claude: opus, codex: sol, effort: high}
+  fast: {claude: haiku, codex: luna, effort: low}
+
+# Track shared sources and the root instruction files cloud agents read; ignore the other generated files.
 gitignore:
   enabled: true
+  commit: [instructions]
 
 # Fail if a spec cannot be represented by a selected target.
 on-unsupported: error

@@ -2,7 +2,9 @@
 .idea/
 .vscode/
 /.agents/
-/.claude/
+/.claude/*
+!/.claude/rules/
+/*.md.bak
 public/
 static/processed_images/
 static/terminal-fs.json
@@ -23,7 +25,6 @@ static/slides/*/slides.pdf
 /.claude/.agnostic-ai-permissions.json.bak
 /.claude/agent-memory-local/
 /.claude/agents/
-/.claude/rules/
 /.claude/scheduled_tasks.lock
 /.claude/scheduled_tasks.lock.bak
 /.claude/settings.json
@@ -37,9 +38,5 @@ static/slides/*/slides.pdf
 /.codex/hooks.json.bak
 /.codex/hooks/
 /.codex/rules/
-/AGENTS.md
-/AGENTS.md.bak
-/CLAUDE.md
-/CLAUDE.md.bak
 /agnostic-ai.local.yaml
 # <<< agnostic-ai (managed) <<<

@@ -5,12 +5,10 @@ x-claude:
   allowed-tools: Bash(zola *)
 ---
 
-# Build Zola Site
-
 ```bash
 zola build
 ```
 
-If there are errors, analyze them and suggest fixes.
+On errors, name the cause and suggest the fix.
 
 This is the quick check. `./build.sh` also runs the Python steps and minification, which a passing `zola build` does not test.

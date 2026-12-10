@@ -1,9 +1,9 @@
 ---
 name: optimize-ui
-description: "Use for any UI, styling or design work on templates or sass files, against the site's tokens, shadows and easing."
+description: "Use for any UI, styling or design work on templates or sass files, against the site's tokens, shadows and easing. Optional argument: component or page."
 x-claude:
   allowed-tools: Read, Edit, Write, Glob, Grep, Bash(zola build)
-argument-hint: "[component or page]"
+  argument-hint: "[component or page]"
 ---
 
 Target: the component, page or area in the arguments (for example "blog cards", "homepage hero", "dark mode", "mobile nav"). With none, review the whole site. Tokens, breakpoints and patterns: [reference.md](reference.md).

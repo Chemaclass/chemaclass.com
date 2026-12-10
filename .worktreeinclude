@@ -7,7 +7,6 @@
 /.claude/.agnostic-ai-permissions.json
 /.claude/agent-memory-local/
 /.claude/agents/
-/.claude/rules/
 /.claude/settings.json
 /.claude/settings.local.json
 /.claude/skills/
@@ -15,7 +14,5 @@
 /.codex/hooks.json
 /.codex/hooks/
 /.codex/rules/
-/AGENTS.md
-/CLAUDE.md
 /agnostic-ai.local.yaml
 # <<< agnostic-ai (managed) <<<

@@ -3,17 +3,9 @@ name: list-posts
 description: "Use to list blog posts with title, date, tags and draft status. Optional argument: tag or year."
 x-claude:
   allowed-tools: Glob, Read, Grep
-model: haiku
+model: fast
 ---
 
-# List Blog Posts
+List the blog posts in `content/blog/` (without section indexes and `.es.md` files), most recent first, as a table: title, date, tags, draft status.
 
-List blog posts in `content/blog/` (excluding section indexes and `.es.md` files), most recent first, as a table with:
-
-- Title
-- Date
-- Tags
-- Draft status
-
-## Filter (optional: tag or year)
-If a tag or year is provided with this skill call, filter the list by it.
+If the arguments give a tag or a year, filter by it.

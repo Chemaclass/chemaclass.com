@@ -16,7 +16,7 @@ Blog files: `content/blog/YYYY-MM-DD-slug.md`. Front matter template: `.agnostic
 
 - `zola build`: build to `public/` (generated, never edit). `zola serve`: http://127.0.0.1:1111. `zola check`: internal links.
 - `./build.sh`: production build (`zola build` plus the Python steps below).
-- `python3 scripts/validate-prod.py [--full]`: check the live site (`/validate-prod`).
+- `python3 scripts/validate-prod.py [--full]`: check the live site (the `validate-prod` skill).
 - `scripts/build-slides.sh`: build slide decks.
 
 ## Languages
@@ -81,10 +81,6 @@ Series: a post shows its series name and links to the series page, which lists p
 
 ## Agent config
 
-Rules, skills, agents, hooks, settings (permissions, protected `public/`), Codex review rules and templates live in `.agnostic-ai/`. Edit there, then run `agnostic-ai sync`; generated files are git-ignored, so sync after a fresh clone. Paths in these files start at the repository root.
+Rules, skills, agents, hooks, settings (permissions, protected `public/`), Codex review rules and templates live in `.agnostic-ai/`. Edit there, then run `agnostic-ai sync`; `CLAUDE.md`, `AGENTS.md` and `.claude/rules/` are generated and committed, so commit them with the spec change; the other generated files are git-ignored, so sync after a fresh clone. Paths in these files start at the repository root.
 
-Optimize every image with `/optimize-images` or `/add-image` before adding it. Run `/validate-posts` before marking a post ready.
-
-## Code style
-
-Tera templates, SCSS in `sass/`, TOML config.
+Optimize every image with the `optimize-images` or `add-image` skill before adding it. Run the `validate-posts` skill before marking a post ready.
