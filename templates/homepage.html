@@ -57,9 +57,12 @@
         <div class="home-hero__actions">
             <a class="btn btn--primary home-hero__cta" href="{{ prefix }}/services/web-development/">{{ trans(key="home_action_website", lang=lang) }} <span aria-hidden="true">→</span></a>
             <a class="home-hero__writing" href="{{ prefix }}/blog/">{{ trans(key="home_action_writing", lang=lang) }}</a>
-            <a class="home-hero__background" href="{{ prefix }}/cv/">{{ trans(key="home_background", lang=lang) }}</a>
         </div>
-        <img class="home-hero__portrait" src="{{ profile_image.url }}" alt="{{ trans(key="home_profile_alt", lang=lang) }}" width="560" height="680" decoding="async" fetchpriority="high">
+        <a class="home-hero__profile" href="{{ prefix }}/cv/">
+            <img class="home-hero__portrait" src="{{ profile_image.url }}" alt="{{ trans(key="home_profile_alt", lang=lang) }}" width="560" height="680" decoding="async" fetchpriority="high">
+            <span class="home-hero__cv">{{ trans(key="nav_cv", lang=lang) }}</span>
+            <span class="home-hero__background">{{ trans(key="home_background", lang=lang) }} <span aria-hidden="true">→</span></span>
+        </a>
     </section>
 
     <section class="start-here" aria-labelledby="selected-title">
@@ -70,7 +73,10 @@
             {% for path in config.extra.start_here_posts %}
             {% set post = get_page(path=path, lang=lang) %}
             <a href="{{ post.permalink }}" class="start-here__card">
-                <span class="ordinal">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+                {% if post.extra.static_thumbnail and not post.extra.static_thumbnail is matching(pat="^http[s]?://") %}
+                {% set cover = resize_image(path=post.extra.static_thumbnail | trim_start(pat="/"), width=640, height=320, op="fill", quality=78, format="webp") %}
+                <img class="start-here__cover" src="{{ cover.url }}" width="640" height="320" alt="" decoding="async">
+                {% endif %}
                 <h3>{{ post.title }}</h3>
                 {% if post.extra.subtitle %}<p class="start-here__subtitle">{{ post.extra.subtitle }}</p>{% endif %}
             </a>
@@ -96,7 +102,7 @@
                         {% set thumb_path = featured.extra.static_thumbnail | trim_start(pat="/") %}
                         {% set thumb_lg = resize_image(path=thumb_path, width=1280, height=680, op="fill", quality=75, format="webp") %}
                         {% set thumb_sm = resize_image(path=thumb_path, width=720, height=383, op="fill", quality=75, format="webp") %}
-                        <img src="{{ thumb_lg.url }}" srcset="{{ thumb_sm.url }} 720w, {{ thumb_lg.url }} 1280w" sizes="(max-width: 880px) 100vw, 640px" alt="" width="1280" height="680" loading="lazy" decoding="async" />
+                        <img src="{{ thumb_lg.url }}" srcset="{{ thumb_sm.url }} 720w, {{ thumb_lg.url }} 1280w" sizes="(max-width: 1100px) 100vw, 640px" alt="" width="1280" height="680" loading="lazy" decoding="async" />
                     {% endif %}
                 </div>
                 {% endif %}

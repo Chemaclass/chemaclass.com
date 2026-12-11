@@ -21,10 +21,6 @@ main:has(.homepage-container) #scroll-to-top {
   a:not(.btn):hover { border-bottom: none; }
 
 
-  @media (max-width: $breakpoint-phone) {
-    a.home-hero__writing:hover { border-bottom: 1px solid var(--preview-divider-color); }
-  }
-
   a:focus-visible {
     outline: 2px solid var(--accent-color);
     outline-offset: 4px;
@@ -39,46 +35,38 @@ main:has(.homepage-container) #scroll-to-top {
   .section-head__link:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 
-// Hero: text on the left, round portrait on the right. On phones the
-// portrait shrinks to an avatar beside the eyebrow.
 .home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 820px) 280px;
+  grid-template-columns: minmax(0, 1fr) clamp(270px, 28vw, 380px);
   grid-template-areas:
     "eyebrow portrait"
     "title   portrait"
     "lead    portrait"
     "actions portrait";
-  grid-template-rows: auto auto auto 1fr;
-  justify-content: space-between;
-  column-gap: 64px;
-  padding: clamp(48px, 8vw, 112px) 0 clamp(56px, 7vw, 96px);
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: 5vw;
+  padding: clamp(32px, 4.5vw, 72px) 0 clamp(40px, 5vw, 80px);
 
   &__eyebrow {
     grid-area: eyebrow;
-    margin: 0 0 1.75rem;
+    align-self: end;
+    margin: 0 0 1.25rem;
+
+    span:first-child { color: var(--color-brass-text); }
   }
 
   &__title {
     grid-area: title;
-    font-size: clamp(3.125rem, 1.4rem + 5.4vw, 6rem);
+    font-size: clamp(3.125rem, 6.65vw, 6rem);
     line-height: 0.96;
-    margin: 0 0 1.75rem;
+    margin: 0 0 1.5rem;
     text-wrap: balance;
   }
 
   &__lead {
     grid-area: lead;
-    max-width: 600px;
-    margin: 0 0 2.25rem;
-
-    a {
-      color: inherit;
-      text-decoration: underline;
-      text-decoration-color: var(--color-brass);
-      text-underline-offset: 4px;
-      &:hover { color: var(--accent-color); }
-    }
+    max-width: 640px;
+    margin: 0 0 1.75rem;
   }
 
   &__actions {
@@ -109,23 +97,49 @@ main:has(.homepage-container) #scroll-to-top {
     &:hover { color: var(--accent-color); }
   }
 
-  &__background {
-    font-size: 1rem;
-    color: var(--color-subtitle);
-    padding: 0.75rem 0;
+  &__profile {
+    grid-area: portrait;
+    align-self: center;
+    position: relative;
+    margin: 0 12px 12px 0;
 
-    &:hover { color: var(--accent-color); }
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 12px -12px -12px 12px;
+      background: var(--band-bg);
+      border-radius: var(--radius-lg);
+    }
+
+    &:hover .home-hero__background { transform: translateY(-2px); }
   }
 
   &__portrait {
-    grid-area: portrait;
-    align-self: center;
-    width: 280px;
-    height: 280px;
-    object-fit: cover;
-    object-position: center 30%;
-    border-radius: 50%;
-    background: var(--preview-divider-color);
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  &__cv { display: none; }
+
+  &__background {
+    position: absolute;
+    inset: auto 1rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.875rem 1rem;
+    background: var(--surface);
+    color: var(--heading-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: transform 0.2s var(--ease-out-expo);
+
+    span { color: var(--accent-color); }
   }
 
   @media (max-width: $breakpoint-tablet) {
@@ -150,42 +164,93 @@ main:has(.homepage-container) #scroll-to-top {
 
     &__sep { display: none; }
 
-    &__portrait {
-      align-self: center;
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      object-position: center 30%;
+    &__profile {
+      margin: 0;
+      &::before { display: none; }
     }
 
-    &__title { margin: 1.25rem 0; }
-    &__lead { margin-bottom: 1.5rem; }
+    &__portrait {
+      height: 64px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    &__background { display: none; }
+
+    &__cv {
+      display: block;
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-color);
+      color: var(--accent-ink);
+      font-size: 0.6875rem;
+      font-weight: 500;
+    }
+
+    &__title { margin: 1.25rem 0 1rem; }
+    &__lead { margin-bottom: 1.25rem; }
   }
 
   @media (max-width: $breakpoint-phone) {
-    &__actions {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.75rem;
+    &__title { font-size: clamp(2.5rem, 12vw, 3.125rem); }
+    &__actions { gap: 0.5rem 1rem; }
+    &__cta { padding-inline: 1rem; }
+    &__writing { font-size: 0.9375rem; }
+  }
+}
+
+.homepage-container .section-head {
+  border-color: var(--preview-divider-color);
+  margin-bottom: 1.5rem;
+
+  h2 { font-size: clamp(1.75rem, 2.5vw, 2.25rem); }
+}
+
+.start-here {
+  &__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    @media (max-width: 1100px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: $breakpoint-phone) { grid-template-columns: 1fr; gap: 1rem; }
+  }
+
+  &__card {
+    overflow: hidden;
+    padding: 0 0 1.5rem;
+
+    h3, p { margin-inline: 1.25rem; }
+    &:hover h3 { color: var(--accent-color); }
+  }
+
+  &__cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2;
+    object-fit: cover;
+    margin: 0 0 0.75rem;
+  }
+
+  @media (max-width: $breakpoint-phone) {
+    &__card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.25rem 1rem;
+      padding: 0.875rem;
+
+      h3, p { grid-column: 2; margin: 0; }
+      h3 { align-self: end; font-size: 1.1875rem; }
+      p { font-size: 0.875rem; }
     }
 
-    &__cta { width: 100%; }
-
-    &__writing {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 52px;
-      padding: 0.75rem 1.5rem;
-      border: 1px solid var(--preview-divider-color);
-      border-radius: var(--radius-pill);
-      background: var(--surface);
-      text-decoration: none !important;
-    }
-
-    &__background {
-      text-align: center;
-      font-size: 0.9375rem;
+    &__cover {
+      grid-row: span 2;
+      align-self: center;
+      width: clamp(72px, 22vw, 112px);
+      aspect-ratio: 1;
+      margin: 0;
+      border-radius: var(--radius-sm);
     }
   }
 }
@@ -193,12 +258,11 @@ main:has(.homepage-container) #scroll-to-top {
 // Latest writing: featured card and a list of rows.
 .home-latest__grid {
   display: grid;
-  grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, min(50%, 640px)) minmax(0, 1fr);
   align-items: start;
   gap: 64px;
 
-  @media (max-width: 1100px) { gap: 40px; }
-  @media (max-width: $breakpoint-tablet) { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  @media (max-width: 1100px) { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
 
 .latest-card { position: relative; }
@@ -528,7 +592,7 @@ main:has(.homepage-container) #scroll-to-top {
   flex-direction: column;
   gap: 0.75rem;
   height: 100%;
-  padding: 2rem 2.5rem 0.5rem;
+  padding: 2rem clamp(1rem, 6vw - 40px, 2.5rem) 0.5rem;
   color: #ffffff;
 
   li:first-child & { padding-left: 0; }
