@@ -14,7 +14,9 @@
 {% endblock posthead %}
 
 {% block content %}
-  {%- set tl = section.content | replace(from="<li>20", to="<li><span class=\"talk-when\">20") | replace(from="(EN)\n<ul>", to="(EN)</span>\n<ul>") | replace(from="(ES)\n<ul>", to="(ES)</span>\n<ul>") | replace(from="Call\n<ul>", to="Call</span>\n<ul>") | replace(from=" | ", to="<br>") | replace(from="[<strong>", to="&middot; <strong>") | replace(from="</strong>] ", to="</strong> ") | replace(from="[<a ", to="<a class=\"pill\" ") | replace(from="</a>]", to="</a>") -%}
+  {%- set tl = section.content | replace(from="<li>20", to="<li><span class=\"talk-when\">20") | replace(from="(EN)\n<ul>", to="(EN)</span>\n<ul>") | replace(from="(ES)\n<ul>", to="(ES)</span>\n<ul>") | replace(from="Call\n<ul>", to="Call</span>\n<ul>") | replace(from=" | ", to="<br>") | replace(from="[<strong>", to="&middot; <strong>") | replace(from="</strong>] ", to="</strong> ")
+    | replace(from="(<a ", to="[<a ") | replace(from="</a>)", to="</a>]")
+    | replace(from="[<a ", to="<a class=\"pill\" ") | replace(from="</a>]", to="</a>") -%}
   {%- set years = tl | split(pat="<h2 ") -%}
   <div class="talks-page">
     <header class="page-hero">

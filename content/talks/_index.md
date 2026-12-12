@@ -11,7 +11,7 @@ sort_by = "weight"
 ### October
 
 - 2026-10-27 | International PHP Conference [**Munich, Germany**] (EN)
-  - [Running DOOM in PHP with Phel](https://phpconference.com/php-core-coding/running-doom-php-phel/) [[slides](/slides/phel-doom/)]
+  - [Running DOOM in PHP with Phel](https://phpconference.com/php-core-coding/running-doom-php-phel/) [[Slides](/slides/phel-doom/)]
     *Running the classic DOOM in PHP through Phel: a playful showcase of how far a Lisp that compiles to PHP can go.*
 - 2026-10-26 | International JavaScript Conference [**Munich, Germany**] (EN)
   - [Full-day Workshop: Modernizing Legacy Code with Pair Programming](https://javascript-conference.com/munich/program-munich/)
@@ -22,15 +22,15 @@ sort_by = "weight"
 ### September
 
 - 2026-09-15 | ACT Berlin #14 [**Berlin, Germany**] (EN)
-  - [One spec, every AI CLI](https://luma.com/act14) [[slides](/slides/agnostic-ai/)]
+  - [One spec, every AI CLI](https://luma.com/act14) [[Slides](/slides/agnostic-ai/)]
     *One source of truth for rules, skills, agents, hooks and MCP servers, synced to the native files 25 AI coding tools read.*
 
 ### June
 
 - 2026-06-09 | International PHP Conference [**Berlin, Germany**] (EN)
-  - [Writing Lisp in PHP: A Journey with Phel](https://phpconference.com/php-core-coding/lisp-in-php-phel/) [[slides](/slides/phel-doom/)]
+  - [Writing Lisp in PHP: A Journey with Phel](https://phpconference.com/php-core-coding/lisp-in-php-phel/) [[Slides](/slides/phel-doom/)]
     *Exploring functional programming through Phel, a Lisp dialect that compiles to PHP with persistent data structures and macros.*
-  - [From Denial to AI-Native: The Developer Adoption Ladder](https://phpconference.com/trends-gen-ai/ai-copilot-human-centered-workflows/) [[slides](/slides/ai-copilot/)]
+  - [From Denial to AI-Native: The Developer Adoption Ladder](https://phpconference.com/trends-gen-ai/ai-copilot-human-centered-workflows/) [[Slides](/slides/ai-copilot/)]
     *Practical strategies for integrating AI tools into your daily coding workflow while keeping the human developer in control.*
 - 2026-06-08 | International PHP Conference [**Berlin, Germany**] (EN)
   - [Full-day Workshop: Modernizing Legacy PHP with Pair Programming](https://phpconference.com/php-core-coding/refactoring-workshop-modernizing-legacy-php-pair-programming/)
@@ -64,7 +64,7 @@ sort_by = "weight"
   - [Preview 1h: Refactoring Workshop](https://phpconference.com/php-core-coding/refactoring-workshop-modernizing-legacy-php-pair-programming/)
     *A condensed preview of the full-day refactoring workshop, showcasing TDD and collaborative refactoring in action.*
 - 2025-08-07 | Alby Community Call
-  - Satscribe
+  - **Satscribe**
 
 ### June
 
@@ -79,7 +79,7 @@ sort_by = "weight"
 ### November
 
 - 2024-11-21 | Internal talks at Purpose Green [**Berlin, Germany**] (EN)
-  - How to improve your Tech Talk - Applies to any presentation
+  - **How to improve your Tech Talk - Applies to any presentation**
     *Tips on getting on stage and sharing knowledge, from content structure to engaging an audience of 5 to 500.*
 
 ### October
@@ -91,15 +91,15 @@ sort_by = "weight"
 ### June
 
 - 2024-06-18 | Internal talks at HeyJobs, invited by the CTO [**Remote**] (EN)
-  - How to improve your Tech Talk - Applies to any presentation [[slides](https://docs.google.com/presentation/d/1v-bMvFSR-cXtAi7MtafoTh-qEXBkH3_6wPId0ZNTv0s/view)]
+  - **How to improve your Tech Talk - Applies to any presentation** [[Slides](https://docs.google.com/presentation/d/1v-bMvFSR-cXtAi7MtafoTh-qEXBkH3_6wPId0ZNTv0s/view)]
     *Practical tips on improving your presentations, from storytelling to stage presence.*
 
 ### May
 
 - 2024-05-27/30 | International PHP Conference [**Berlin, Germany**] (EN)
-  - [Practical TDD **Workshop**: Collaborative Pair Programming](https://phpconference.com/agile-culture/practical-tdd-workshop/) ([imgs](https://www.linkedin.com/feed/update/urn:li:activity:7200844992779567104/))
+  - [Practical TDD **Workshop**: Collaborative Pair Programming](https://phpconference.com/agile-culture/practical-tdd-workshop/) ([Photos](https://www.linkedin.com/feed/update/urn:li:activity:7200844992779567104/))
     *Hands-on pair programming workshop building tested code step by step with practical TDD techniques.*
-  - [Bashunit: Testing your bash scripts, inspired by PHPUnit](https://phpconference.com/devops-continuous-delivery/bashunit-testing-bash-scripts/) ([imgs](https://www.linkedin.com/feed/update/urn:li:activity:7201174305655693312/))
+  - [Bashunit: Testing your bash scripts, inspired by PHPUnit](https://phpconference.com/devops-continuous-delivery/bashunit-testing-bash-scripts/) ([Photos](https://www.linkedin.com/feed/update/urn:li:activity:7201174305655693312/))
     *From a simple idea to an award-winning OSS project through quality standards and open collaboration.*
 
 ![Chema in front of the TDD workshop room at International PHP Conference Berlin 2024, attendees working at laptops behind him](/images/talks/2024-05-28/tdd-workshop-ipc-berin-24.webp)
@@ -129,7 +129,7 @@ sort_by = "weight"
 ### October
 
 - 2023-10-24/26 | International PHP Conference [**Munich, Germany**] (EN)
-  - [Building modular applications in PHP with Gacela](https://phpconference.com/software-architecture/modular-applications-php-gacela/) ([imgs](https://www.linkedin.com/feed/update/urn:li:activity:7127206712805056513/))
+  - [Building modular applications in PHP with Gacela](https://phpconference.com/software-architecture/modular-applications-php-gacela/) ([Photos](https://www.linkedin.com/feed/update/urn:li:activity:7127206712805056513/))
     *How Gacela simplifies module communication in PHP with clear entry points and dependency management.*
   - [Introducing Functional Programming in PHP with Phel](https://phpconference.com/php-core-coding/phel-language-a-native-lisp-for-php/)
     *Bringing functional programming to PHP through Phel: persistent data structures, macros, and a REPL.*
@@ -137,9 +137,9 @@ sort_by = "weight"
 ### July
 
 - 2023-07-28 | WeAreDevelopers World Congress [**Berlin, Germany**] (EN)
-  - [Phel, a native Lisp for PHP](https://www.wearedevelopers.com/world-congress) [[slides](https://docs.google.com/presentation/d/1Zc3zxz9VIujh43enXhgTgvm2kCz9aQKSU1nsrtL_HEs)] ([imgs](https://www.linkedin.com/feed/update/urn:li:activity:7091038575588200448/))
+  - [Phel, a native Lisp for PHP](https://www.wearedevelopers.com/world-congress) [[Slides](https://docs.google.com/presentation/d/1Zc3zxz9VIujh43enXhgTgvm2kCz9aQKSU1nsrtL_HEs)] ([Photos](https://www.linkedin.com/feed/update/urn:li:activity:7091038575588200448/))
     *Live demo of Phel showing how functional programming concepts translate to the PHP ecosystem.*
-  - [An Introduction to Extreme Programming](https://www.wearedevelopers.com/world-congress) [[slides](https://docs.google.com/presentation/d/1l-Mxfb6Cc9scPaqiB6j7HORwxRdhv4lqCDWtK7biMzs)] ([imgs](https://www.linkedin.com/feed/update/urn:li:activity:7091038575588200448/))
+  - [An Introduction to Extreme Programming](https://www.wearedevelopers.com/world-congress) [[Slides](https://docs.google.com/presentation/d/1l-Mxfb6Cc9scPaqiB6j7HORwxRdhv4lqCDWtK7biMzs)] ([Photos](https://www.linkedin.com/feed/update/urn:li:activity:7091038575588200448/))
     *How internal tech talks, katas, and continuous feedback help teams embrace change and grow together.*
 
 ![Chema presenting functional programming on the WeAreDevelopers World Congress 2023 stage](/images/talks/2023-07-28/phel-we-are-devs-23.webp)
@@ -169,13 +169,13 @@ sort_by = "weight"
   - [Gacela Framework 1.0](https://www.meetup.com/spryker-user-group/events/289944797/) ([Video](https://youtu.be/oM6CDyWz92o))
     *Announcing Gacela Framework 1.0 and its vision for modular PHP application architecture.*
 - 2023-03-28 | Berlin Hack & Tell [**Berlin, Germany**] (EN)
-  - [Phel in 5 min](https://www.meetup.com/Berlin-Hack-and-Tell/events/292379070) ([Video](https://youtu.be/ZQTann9ItH8)) ([imgs](https://www.linkedin.com/feed/update/urn:li:activity:7046766759197999104/))
+  - [Phel in 5 min](https://www.meetup.com/Berlin-Hack-and-Tell/events/292379070) ([Video](https://youtu.be/ZQTann9ItH8)) ([Photos](https://www.linkedin.com/feed/update/urn:li:activity:7046766759197999104/))
     *Lightning intro to Phel's functional programming world in just five minutes.*
 
 ### February
 
 - 2023-02-08 | Symfony User Group [**Berlin, Germany**] (EN)
-  - [Lazy Objects by Nicolas Grekas & FP with PHP by Chema](https://www.meetup.com/sfugberlin/events/290735168/) ([imgs](https://www.linkedin.com/feed/update/urn:li:activity:7029831557389414401/))
+  - [Lazy Objects by Nicolas Grekas & FP with PHP by Chema](https://www.meetup.com/sfugberlin/events/290735168/) ([Photos](https://www.linkedin.com/feed/update/urn:li:activity:7029831557389414401/))
     *Functional programming with Phel, presented alongside Nicolas Grekas's Lazy Objects talk.*
 
 ![Chema at the lectern beside a slide on Phel's for loop, Symfony User Group Berlin 2023](/images/talks/2023-02-08/phel-sf-group-23.webp)
@@ -193,7 +193,7 @@ sort_by = "weight"
 ### December
 
 - 2022-12-21 | IES Ginés Pérez Chirinos [**Murcia, Spain**] (ES)
-  - Actualiza tu equipo para ser más extremo
+  - **Actualiza tu equipo para ser más extremo**
     *Adapting XP practices for aspiring developers, presented to students in Murcia.*
 
 ### November
@@ -211,7 +211,7 @@ sort_by = "weight"
 ### September
 
 - 2022-09-16 | Code Talks [**Hamburg, Germany**] (EN)
-  - [Update Your Team to be More Extreme](https://web.archive.org/web/20231231183058/https://codetalks.de/) ([imgs](https://www.linkedin.com/feed/update/urn:li:activity:6976595953680015360/))
+  - [Update Your Team to be More Extreme](https://web.archive.org/web/20231231183058/https://codetalks.de/) ([Photos](https://www.linkedin.com/feed/update/urn:li:activity:6976595953680015360/))
     *Encouraging continuous improvement through internal tech talks and team rituals.*
 
 ![A packed cinema auditorium at code.talks 2022, the slide asking what the problem is beside a Comic Agile strip](/images/talks/2022-09-16/update-your-team-code-talks-22.webp)
