@@ -7,8 +7,8 @@
 [header]
 download_pdf.en = "Download PDF"
 download_pdf.es = "Descargar PDF"
-role.en = "Engineering Manager at Kombo"
-role.es = "Engineering Manager en Kombo"
+role.en = "Product Engineer"
+role.es = "Product Engineer"
 
 [places]
 berlin.en = "Berlin, Germany"
