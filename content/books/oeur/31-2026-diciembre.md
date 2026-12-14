@@ -12,156 +12,71 @@ tags = []
 
 ## What was not yet
 
-December 2026.
-December again. The suitcase again.
+It is December 2026, and I am packing my suitcase for Caravaca again.
 
-A year ago this chapter didn't exist. It was the future: a blank page nobody expected, not even me.
+A year ago I didn't know I would write this chapter. The book closed in July 2017 and went eight years without a new chapter. Last December I wrote the one about [nine branches](@/books/oeur/30-2025-diciembre.md) without planning to, and here I am again.
 
-The book closed in July 2017 and stayed quiet for eight years. Last December it grew [nine branches](@/books/oeur/30-2025-diciembre.md) without warning.
-
-The future works like that. It is yet to be, and one day it is in front of you. While you read these lines, it is already turning into the past.
-
-On [the last page of 2017](@/books/oeur/29-2017-julio.md) I hoped "to reread us many years from now to see who we have become". I was thinking of one time, far away. That makes two Decembers in a row.
-
-Some months take me back to the same place, and mine is this one. This year I explained it [on the blog](@/blog/2026-06-01-the-eternal-return.md): "What repeats is not the situation. What repeats is you, inside the situation."
-
-Every December I meet the same two questions: how much time is left, and who I am spending it with.
+Every December brings the same two questions: how much time is left, and who I am spending it with.
 
 ---
 
 ## On time, again
 
-I wrote ["On-time"](@/books/oeur/03-2015-mayo.md) at twenty-one. I called time an examiner and asked us not to be afraid to "enjoy each pause, every moment, any instant". I was repeating what I had heard.
+I wrote ["On-time"](@/books/oeur/03-2015-mayo.md) at twenty-one. I called time an examiner and asked us not to be afraid to "enjoy each pause, every moment, any instant". I was repeating what I had heard, and today I understand it better than I would like.
 
-Today I understand it better than I would like.
-
-I come back to Caravaca and something has changed every time. For us, time passes nine times for every year on the calendar. Of those nine, I only watch mine go by. The other eight I find already lived.
-
-In ["Eyes in a Memory"](@/books/oeur/11-2016-enero.md) I longed for this land "not for the land itself, but for what was in it". What was in it was you, and you have also kept walking your own path.
-
-Every time I come back I have to get to know you a little again.
+In Caravaca I always find something changed. There are nine of us siblings, and every year all of us get a year older. I watch my own year go by; the other eight I find when I arrive. Each of you has gone your own way, and every time I come back I have to get to know you a little again.
 
 ---
 
 ## A hundred times faster
 
-This year I went faster than ever.
+This year I worked faster than ever. With AI I feel I get things done a hundred times faster, and that feeling is addictive.
 
-With AI I feel I work a hundred times faster. The feeling of producing is addictive.
+At work they called me out because I was delegating too much. I kept losing focus on the concrete details, and I wasn't learning the basics of the new technology I work with. They were right.
 
-Last year I published a post with this title: ["AI Gives You Speed, Not Quality"](@/blog/2025-10-10-ai-gives-you-speed-not-quality.md). I wrote it myself. This year, someone had to remind me of it.
+When I was fired from my first company in Berlin, Uncle Cosme told me "you got complacent". This year I had settled in again. I have been very busy and I neglected myself. I miss time without hurry and with people close by, and I would like to slow down.
 
-At work they called me out. I was delegating too much. I kept losing focus on the concrete details, and I wasn't learning the basics of the new technology I work with.
-
-They were right.
-
-Uncle Cosme said "you got complacent" when I was fired from my first company in Berlin. This is close to that. Back then I had settled in. Now I have too, only at high speed.
-
-Learning takes its time, and that time can't be delegated. I have to go back to the basics, slowly.
-
-In ["Living occupied"](@/books/oeur/23-2017-enero.md) I argued for this: "We should not live worried but occupied and not neglectful of ourselves." This year I managed the first half. Occupied I was. Not neglecting myself went worse.
-
-Going a hundred times faster didn't give me a hundred times more life. I miss time that is slow and close.
-
-I would like to slow down.
-
----
-
-## There is only one of me
-
-This summer I wrote on the blog about [the human bottleneck](@/blog/2026-08-10-the-human-bottleneck.md). I have many agents working at once: one reviews, one writes tests, one integrates, and many more. There I said: "You can add more agents. You can't add more of yourself."
-
-There is only one of me. That one lives in Berlin, and when he is in Berlin he is not in Caravaca. No agent sits down to lunch with my uncle and aunt. None of them claps at a finish line.
-
-I have written down [what success means to me](@/blog/2025-09-15-what-success-means-to-me.md): making the people around me happier. The first item on the list was "being present when someone needs you".
-
-By my own measure, this year I produced a lot and I was present very little.
+I wrote that on December 10. On December 14, Kombo laid me off. It is the second time I have lost a job in Berlin.
 
 ---
 
 ## Far away
 
-I would like to be closer. Today I can't.
+I would like to be closer, and today I can't. At work I came to have many AI programs running at the same time, but none of them can go to lunch with my uncle and aunt for me, or clap at a finish line.
 
-I said that physical distance doesn't diminish love. I stand by it. What distance does take is the days.
+This year Ángel and Anica ran the ten kilometers and I wasn't at the finish line. It moves me to see Anica compete. I wasn't at Juan's birthday either. I didn't go up the mountain or out for a walk with Ángel, Anica and Lola, and I didn't sit down to lunch with my uncle and aunt until dinner time.
 
-This year I didn't see Ángel and Anica run the ten kilometers. It moves me to see Anica compete, and this time I wasn't at the finish line.
+In ["Older brother"](@/books/oeur/04-2015-junio.md) I wrote: "We must want to be the older brother we would have liked to have." I still want that, but I don't know how much of an older brother I can be from Berlin.
 
-I wasn't at Juan's birthday.
+I know what I am missing because Jesús lives near me. We meet, we walk through a park for hours, and we head back when the light goes. With the rest of you I can't meet up like that, without a plan.
 
-I didn't go up the mountain or out for a walk with Ángel, with Anica, with Lola.
+My life is in Berlin and today I wouldn't change it. Anna-Lena is there, and in February we will have been together nine years. I have lived there for eleven years.
 
-I didn't sit down to lunch with my uncle and aunt and stay until it was time for dinner.
+For a long time I ruled out going back to Caravaca, because I came from years when I wanted to run away. Now I see that I will go back, in a few years at most. I picture it as a coming and going: a season in Hamelin, where Anna-Lena's family lives, and another in Caravaca, in our flat on Gran Vía, with a flexible remote job that I enjoy.
 
-In ["Older brother"](@/books/oeur/04-2015-junio.md) I put it this way: "We must want to be the older brother we would have liked to have." I still want that. I wonder how much of an older brother you can be from Berlin.
-
-I know what I am missing because with one of you I do have it. Jesús lives near me. We meet, we walk through a park for hours, and we head back when the light goes. That is what distance takes from me with the rest of you: being able to meet up with no plan.
-
-I don't want to mislead you: my life is in Berlin and today I wouldn't change it. Anna-Lena is there, and in February we will have been together nine years. My job is there, and so is what I have built in eleven years.
-
-For a long time I ruled out going back to Caravaca. I came from my years of wanting to run away, and going back wasn't part of any plan.
-
-That has changed. Now I see it as inevitable, in a few years at most.
-
-I picture it with Anna-Lena as a coming and going. A season in Hamelin, where her family lives. Another in Caravaca, in our flat on Gran Vía. And a flexible, remote job to enjoy without end.
-
-At home we say: we listen and we don't judge. So listen.
-
-I find it hard to commit to a date. I could promise you a specific year and look good today. I would rather tell you the truth than promise what I don't know how to keep.
-
-I want to come back.
-
-I still don't know when.
+At home we say: we listen and we don't judge. So listen: I want to come back and I still don't know when. I am not giving you a specific year, because I don't know if I would keep it.
 
 ---
 
 ## Uncertain but certain
 
-"Memories in an uncertain but certain future", I wrote ten years ago. Back then it was a pretty line. Today I know which part is the certain one.
+Ten years ago I wrote "Memories in an uncertain but certain future". Today I know the certain part is that time runs out. I am four years away from turning thirty-seven, and if I get older, so do Dad and my uncle and aunt.
 
-I already said that life is finite, but in general. Now I put a number on it, as in ["Numbers"](@/books/oeur/15-2016-mayo.md): I am four years away from turning thirty-seven.
+In "Numbers" I was talking about losing Mom, an experience that "all, without exception, will end up having sooner or later". One day, sooner rather than later, one of us will be gone.
 
-And if I get older, so does everyone. Dad gets older. My uncle and aunt get older.
+At twenty-two, in ["Your Last Day"](@/books/oeur/09-2015-noviembre.md), I asked two questions: "How would you like to end your last day? Whom would you like to have in mind?" Back then I left them open. Today I answer the second one: you.
 
-In "Numbers" I was talking about losing Mom. I said it is an experience that "all, without exception, will end up having sooner or later". One day, sooner rather than later, we will no longer be with the people we would like to be with. In this room or in others.
-
-At twenty-two, in ["Your Last Day"](@/books/oeur/09-2015-noviembre.md), I asked two questions: "How would you like to end your last day? Whom would you like to have in mind?"
-
-Back then I left them open. Today I answer the second one: you.
-
-I don't know who will be missing or when, and it saddens me to know it will happen. I write it because keeping quiet doesn't make it less true, and because knowing it changes how I look at you.
+I don't know who will go first or when, and it makes me sad. I write it because knowing it changes how I look at you. The time we have left is made of memories that don't exist yet: Anica's next race, Juan's next birthday, or the next lunch with my uncle and aunt that runs on until dinner. I can make it to some of them.
 
 ---
 
-## Memories yet to be born
+## The good old days
 
-["Sweet memories"](@/books/oeur/21-2016-noviembre.md) has a line that I read differently today: "Memories still awaiting their birth."
+After that Christmas I already told you about, I wrote ["The Problem with Christmas"](@/books/oeur/10-2015-diciembre.md). There I said: "I am looking forward to the day when I can see this from another perspective". Eleven years later, that day has come.
 
-That is what the future we have left is made of. Memories that don't exist yet. Anica's next race. Juan's next birthday. The next lunch with my uncle and aunt that runs on until dinner. None of them has happened yet, and I can make it to some.
+These days we are together, in the same place and at the same time. I don't know how many more times we will see each other like this. While it lasts I want to go slowly: close the laptop, listen without judging and stay for dinner. This year no job is waiting for me when I go back, so I have no excuse. I ask the same of you: look at who is next to you.
 
-That text ended by wishing for "a bitter farewell then, but inevitable and abundant sweet memories". I don't choose the farewell. The memories we can keep making.
-
----
-
-## But it won't be today
-
-From that Christmas I already told you about came a text, ["The Problem with Christmas"](@/books/oeur/10-2015-diciembre.md). It has a line I couldn't live up to then: "I am looking forward to the day when I can see this from another perspective".
-
-It took eleven years. That day is this one.
-
-These days we are together. In the same place, at the same time. It is happening now and it is real.
-
-I can't slow time down or promise how many more times we will see each other like this. I can go slowly while it lasts: close the laptop, listen without judging, stay for dinner.
-
-I ask the same of you. Look at who is next to you.
-
-In the last episode of *The Office*, Andy Bernard says: "I wish there was a way to know you're in the good old days". He means before you have left them, and he adds that someone should write a song about that.
-
-I don't have a song of my own, so I am leaving you his at the end. What I do have is this chapter, and it does the same job: these are the good old days and we are still in them.
-
-We will miss these days. I already said it in [another chapter](@/books/oeur/13-2016-marzo.md), and the ending still holds: "But it won't be today."
-
-The chapter for December 2027 doesn't exist yet. It is the future, as this one was a year ago.
+In the last episode of *The Office*, Andy Bernard says: "I wish there was a way to know you're in the good old days". He means before you have left them, and he adds that someone should write a song about that. I am leaving you his song at the end. These are the good old days, and we are still in them.
 
 Work. Love. Dream. Smile.
 
