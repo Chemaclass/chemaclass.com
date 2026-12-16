@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 
-{% block title %}Jose M. Valera Reales, Engineering Manager | {% if lang == 'es' %}Currículum{% else %}CV{% endif %}{% endblock %}
+{% block title %}Jose M. Valera Reales, Product Engineer | {% if lang == 'es' %}Currículum{% else %}CV{% endif %}{% endblock %}
 
 {% block head %}
 {# Enriched ProfilePage + Person schema for the CV (E-E-A-T signal) #}
@@ -18,7 +18,7 @@
     "alternateName": "Chemaclass",
     "url": "{{ config.base_url | safe }}",
     "image": "{{ get_url(path=config.extra.icon) | safe }}",
-    "jobTitle": "Engineering Manager",
+    "jobTitle": "Product Engineer",
     "worksFor": {
       "@type": "Organization",
       "name": "Kombo",
@@ -57,8 +57,8 @@
     ],
     "hasOccupation": {
       "@type": "Occupation",
-      "name": "Engineering Manager",
-      "occupationalCategory": "11-3021.00",
+      "name": "Product Engineer",
+      "occupationalCategory": "15-1252.00",
       "skills": "Engineering management, team building, software architecture, product engineering, API integrations, testing strategy, code review, technical decision making"
     },
     "sameAs": [
@@ -137,10 +137,7 @@
           <span class="cv-row__where">{{ t.places.berlin[lang] | safe }}</span>
         </div>
         <div class="cv-row__main">
-          <h3 class="cv-row__title">Engineering Manager <em>{{ at }}</em> <a href="https://kombo.dev" target="_blank" rel="noopener">Kombo</a></h3>
-          <p class="cv-row__role-dates">{{ <month_year date="2026-11-01" lang={lang} /> }} {{ to }} {{ t.experience.present[lang] | safe }}</p>
-          <p>{{ t.experience.kombo_lead[lang] | safe }}</p>
-          <h4 class="cv-row__subrole">Product Engineer <span class="cv-row__role-dates">{{ <month_year date="2026-06-01" lang={lang} /> }} {{ to }} {{ <month_year date="2026-10-01" lang={lang} /> }}</span></h4>
+          <h3 class="cv-row__title">Product Engineer <em>{{ at }}</em> <a href="https://kombo.dev" target="_blank" rel="noopener">Kombo</a></h3>
           <p>{{ t.experience.kombo[lang] | safe }}</p>
           <p class="cv-row__stack">TypeScript · React · Tailwind · tRPC · Prisma · PostgreSQL · Redis · Terraform</p>
         </div>
