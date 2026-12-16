@@ -347,7 +347,7 @@
           <footer><a href="https://www.linkedin.com/in/annemarschner" target="_blank" rel="noopener"><strong>Anne Christiansen</strong></a> · Marketing &amp; Communications <span class="cv-rec__date">{{ <month_year date="2016-11-01" lang={lang} /> }}</span></footer>
         </blockquote>
       </div>
-      <button type="button" class="btn cv-rec-toggle" onclick="this.previousElementSibling.classList.toggle('cv-recommendations--visible'); this.textContent = this.previousElementSibling.classList.contains('cv-recommendations--visible') ? '{{ t.recommendations.show_less[lang] | safe }}' : '{{ t.recommendations.show_more[lang] | safe }} (15)'">{{ t.recommendations.show_more[lang] | safe }} (15)</button>
+      <button type="button" class="btn cv-rec-toggle" aria-expanded="false">{{ t.recommendations.show_more[lang] | safe }}</button>
     </div>
   </section>
 
@@ -581,21 +581,25 @@
     less: {{ t.recommendations.show_less[lang] | json_encode | safe }}
   };
 
-  function addToggle(rec, wrap) {
+  function addToggle(rec) {
     var footer = rec.querySelector('footer');
     var btn = document.createElement('button');
     btn.className = 'cv-rec__inline-toggle';
     btn.type = 'button';
+    btn.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
     btn.innerHTML = '<span>' + labels.more + '</span><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var labelEl = btn.querySelector('span');
     btn.addEventListener('click', function () {
       var expanded = rec.classList.toggle('cv-rec--expanded');
       labelEl.textContent = expanded ? labels.less : labels.more;
+      btn.setAttribute('aria-expanded', String(expanded));
     });
     rec.insertBefore(btn, footer);
+    return btn;
   }
 
-  var pending = [];
+  var items = [];
 
   document.querySelectorAll('.cv-rec').forEach(function (rec) {
     if (rec.querySelector('.cv-rec__text')) return;
@@ -607,22 +611,41 @@
     var wrap = document.createElement('div');
     wrap.className = 'cv-rec__text';
     paragraphs.forEach(function (p) { wrap.appendChild(p); });
+    rec.insertBefore(wrap, rec.querySelector('footer'));
 
-    var footer = rec.querySelector('footer');
-    rec.insertBefore(wrap, footer);
-
-    pending.push({ rec: rec, wrap: wrap });
+    items.push({ rec: rec, wrap: wrap, btn: addToggle(rec) });
   });
 
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      pending.forEach(function (item) {
-        if (item.wrap.scrollHeight > item.wrap.clientHeight + 1) {
-          addToggle(item.rec, item.wrap);
-        }
-      });
+  {# Hidden blocks measure as zero, so measure again whenever they show or the width changes. #}
+  function measure() {
+    items.forEach(function (item) {
+      if (item.rec.classList.contains('cv-rec--expanded')) return;
+      if (!item.wrap.clientHeight) return;
+      item.btn.hidden = item.wrap.scrollHeight <= item.wrap.clientHeight + 1;
     });
+  }
+
+  requestAnimationFrame(function () { requestAnimationFrame(measure); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(measure, 150);
   });
+
+  var more = document.querySelector('.cv-recommendations--more');
+  var moreBtn = document.querySelector('.cv-rec-toggle');
+  if (more && moreBtn) {
+    var moreLabel = {{ t.recommendations.show_more[lang] | json_encode | safe }} + ' (' + more.querySelectorAll('.cv-rec').length + ')';
+    moreBtn.textContent = moreLabel;
+    moreBtn.addEventListener('click', function () {
+      var visible = more.classList.toggle('cv-recommendations--visible');
+      moreBtn.textContent = visible ? labels.less : moreLabel;
+      moreBtn.setAttribute('aria-expanded', String(visible));
+      if (visible) requestAnimationFrame(measure);
+    });
+  }
 })();
 </script>
 
