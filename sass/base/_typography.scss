@@ -142,8 +142,20 @@ pre {
   box-shadow: var(--shadow-sm);
 }
 
-.dark pre {
-  background-color: #111 !important;
+// A link inside running text: the underline tells it apart without its color.
+@mixin text-link {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, var(--accent-color) 45%, transparent);
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    color: var(--accent-color);
+    border-bottom: none;
+    text-decoration-color: currentColor;
+  }
 }
 
 a {

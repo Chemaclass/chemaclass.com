@@ -57,7 +57,7 @@
         <div class="year-block">
           <div class="year-block__label">
             <h2 class="year-block__year" id="{{ year }}">{{ year }}</h2>
-            <span class="year-block__meta">{{ trans(key="talks_events", lang=lang) | replace(from="{n}", to=event_count ~ "") }}</span>
+            <span class="year-block__meta">{{ trans(key=("talks_event" if event_count == 1 else "talks_events"), lang=lang) | replace(from="{n}", to=event_count ~ "") }}</span>
           </div>
           <div class="year-block__body timeline-content">
             {{ body | safe }}

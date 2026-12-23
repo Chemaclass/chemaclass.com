@@ -41,7 +41,7 @@
     {% endif %}
     <div class="blog-card__content">
       <div class="blog-card__meta">
-        <span class="blog-card__date">{% if lang == "es" %}{{ post.date | date(format="%d/%m/%Y") }}{% else %}{{ post.date | date(format="%b %d, %Y") }}{% endif %}</span>
+        <span class="blog-card__date">{% if lang == "es" %}{{ post.date | date(format="%d/%m/%Y") }}{% else %}{{ post.date | date(format="%b %-d, %Y") }}{% endif %}</span>
         {% set reading_time = post.extra.reading_time | default(value=post.reading_time) %}
         {% if reading_time %}
           <span class="blog-card__reading-time">{{ reading_time }} {{ trans(key="minutes_read", lang=lang) }}</span>

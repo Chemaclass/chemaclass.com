@@ -122,12 +122,9 @@ data-hl-save="{{ trans(key='highlight_save', lang=lang) }}"
           </button>
 {%- endcomponent favorite_toggle %}
 
-{# Table-of-contents switch for the .blog-post__top-row of a post. toc.js binds
-   it by id, so there is exactly one per page. #}
-
-{# Format date based on language (ES: dd/mm/yyyy, EN: Month dd, yyyy) #}
+{# Format date based on language (ES: dd/mm/yyyy, EN: Month d, yyyy) #}
 {% component format_date(date, lang) -%}
-{% if lang == "es" %}{{ date | date(format="%d/%m/%Y") }}{% else %}{{ date | date(format="%B %d, %Y") }}{% endif %}
+{% if lang == "es" %}{{ date | date(format="%d/%m/%Y") }}{% else %}{{ date | date(format="%B %-d, %Y") }}{% endif %}
 {%- endcomponent format_date %}
 
 {# Month and year in the page language: "Jun 2026" in English, "jun 2026" in Spanish.

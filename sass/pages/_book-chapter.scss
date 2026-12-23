@@ -57,14 +57,9 @@
   }
 
   &__content {
-    // Chapter image styling
-    img[alt="book-chapter"] {
-      display: block;
-      max-width: 70%;
-      margin: 2.5rem auto;
-      border-radius: 8px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    }
+    p a:not([class]) { @include text-link; }
+
+    img { border-radius: var(--radius-card); }
 
     // Section dividers
     hr {
@@ -76,7 +71,6 @@
     // Embedded videos
     iframe {
       display: block;
-      margin: 1.5rem auto 2rem;
       border-radius: 8px;
       max-width: 100%;
     }
@@ -172,12 +166,6 @@
   .book-chapter {
     &__meta {
       gap: 0.75rem;
-    }
-
-    &__content {
-      img[alt="book-chapter"] {
-        max-width: 90%;
-      }
     }
 
     &__nav {

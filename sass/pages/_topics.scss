@@ -49,9 +49,8 @@
     font-size: 0.9375rem;
     line-height: 1.9;
 
-    li {
-      display: inline;
-    }
+    // A tag and its dot wrap together.
+    li { display: inline-block; }
 
     li:not(:last-child)::after {
       content: "•";

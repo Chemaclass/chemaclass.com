@@ -43,19 +43,8 @@
   }
 
   // Class-less links only: cards, anchors and pills keep their own look.
-  :where(p, li, td, th, dd, blockquote, figcaption) a:not([class]) {
-    color: var(--accent-color);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-    text-decoration-color: color-mix(in srgb, var(--accent-color) 45%, transparent);
-    transition: text-decoration-color 0.2s ease, color 0.2s ease;
-
-    &:hover {
-      color: var(--accent-color);
-      border-bottom: none;
-      text-decoration-color: currentColor;
-    }
+  :where(p, li, td, th, dd, blockquote, figcaption, h2, h3, h4) a:not([class]) {
+    @include text-link;
   }
 
   :where(blockquote) {
@@ -443,7 +432,20 @@
 .blog-post__top-row .favorite-toggle {
   width: 44px;
   height: 44px;
-  margin-left: auto;
+  // The 16px icon, not its tap area, ends on the cover's edge.
+  margin: 0 -14px 0 auto;
+}
+
+// The clip above hides a leading dot only on left-aligned rows. Centered rows that
+// may wrap use space alone.
+@media (min-width: #{$breakpoint-phone + 1}) and (max-width: 960px) {
+  .blog-post__header .blog-post__meta {
+    gap: 0.25rem 1.5em;
+    margin-left: 0;
+    clip-path: none;
+
+    > *::before { content: none; }
+  }
 }
 
 @media (max-width: $breakpoint-phone) {

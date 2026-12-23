@@ -29,3 +29,9 @@ table tbody tr {
 table tbody tr:nth-of-type(even) {
   background-color: var(--table-bg-even);
 }
+
+// A GitHub gist is a table with one row per line of code.
+.gist tr:nth-of-type(n) {
+  background: none;
+  border: 0;
+}

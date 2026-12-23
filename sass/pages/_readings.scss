@@ -32,7 +32,9 @@
 
   &:hover .blog-card__title { color: var(--accent-color); }
 
+  // _blog.scss flattens this box on desktop, and a flattened box has no padding.
   .blog-card__content {
+    display: block;
     padding-top: 1rem;
   }
 

@@ -47,7 +47,7 @@
 
       {% for related in picked %}
         <a href="{{ related.permalink }}" class="related-card">
-          <span class="related-card__date">{% if lang == "es" %}{{ related.date | date(format="%d/%m/%Y") }}{% else %}{{ related.date | date(format="%b %d, %Y") }}{% endif %}</span>
+          <span class="related-card__date">{% if lang == "es" %}{{ related.date | date(format="%d/%m/%Y") }}{% else %}{{ related.date | date(format="%b %-d, %Y") }}{% endif %}</span>
           <h3 class="related-card__title">{{ related.title }}</h3>
           {% if related.extra.subtitle %}
             <p class="related-card__subtitle">{{ related.extra.subtitle }}</p>

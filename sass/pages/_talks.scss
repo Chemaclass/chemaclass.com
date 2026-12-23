@@ -346,12 +346,7 @@
       }
     }
 
-    a {
-      color: var(--accent-color);
-      text-decoration: none;
-
-      &:hover { text-decoration: underline; border-bottom: none; }
-    }
+    a:not([class]) { @include text-link; }
 
     strong { color: var(--heading-color); }
 

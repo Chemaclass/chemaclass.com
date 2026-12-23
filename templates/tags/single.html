@@ -84,7 +84,7 @@
               {% elif post.path is containing(pat="talks/") %}
               <span class="tag-single__post-type">{{ trans(key="nav_talks", lang=lang) }}</span>
               {% endif %}
-              <span class="tag-single__post-date">{% if lang == "es" %}{{ post.date | date(format="%d/%m/%Y") }}{% else %}{{ post.date | date(format="%B %d, %Y") }}{% endif %}</span>
+              <span class="tag-single__post-date">{{ <format_date date={post.date} lang={lang} /> }}</span>
             </div>
             <h3>{{ post.title }}</h3>
             {% if post.description %}

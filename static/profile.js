@@ -141,6 +141,7 @@
     // either works for all of them or for none. Skipping the odd one silently
     // dropped a post from the lists below, so let a broken permalink throw.
     var key = normalize(new URL(p.permalink).pathname);
+    p._key = key;
     byPath[key] = p;
   }
 
@@ -237,7 +238,7 @@
     var section = el('section', 'profile-card profile-card--favs');
     section.appendChild(el('h2', 'profile-card__title',
       '<svg class="profile-card__icon profile-card__icon--amber" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">' +
-        '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' +
+        '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>' +
       '</svg>' + escapeHTML(t.favorites)));
     section.appendChild(el('p', 'profile-card__hint', escapeHTML(t.favoritesHint)));
 

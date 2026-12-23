@@ -10,6 +10,7 @@
   }
 
   &__item {
+    margin: 0;
     border-top: 1px solid var(--preview-divider-color);
 
     &:last-child { border-bottom: 1px solid var(--preview-divider-color); }

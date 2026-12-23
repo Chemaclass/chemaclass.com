@@ -4,9 +4,6 @@
 // Goal: a quiet, readable "you've already been through this" signal that surfaces
 // the when (via tooltip) without scolding the reader.
 
-$read-accent: #22c55e;
-$read-accent-bg: rgba(34, 197, 94, 0.12);
-
 // Labeled pill surfaced in the card meta row.
 .blog-card__read {
   display: inline-flex;
@@ -14,8 +11,8 @@ $read-accent-bg: rgba(34, 197, 94, 0.12);
   gap: 0.3rem;
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
-  background: $read-accent-bg;
-  color: $read-accent;
+  background: color-mix(in srgb, var(--color-read) 12%, transparent);
+  color: var(--color-read);
   font-size: 0.7rem;
   font-weight: 600;
   line-height: 1;
@@ -59,6 +56,9 @@ $read-accent-bg: rgba(34, 197, 94, 0.12);
 
   .blog-card__read {
     margin-left: auto;
+
+    // The rows put a separator dot before each item; the pill needs none.
+    &::before { content: none; }
   }
 }
 

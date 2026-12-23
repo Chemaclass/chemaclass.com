@@ -365,7 +365,8 @@
   line-height: 1.6;
   color: var(--heading-color);
 
-  li + li::before {
+  // After, not before: a wrapped line must not start with a dot.
+  li:not(:last-child)::after {
     content: "·";
     margin: 0 0.55em;
     color: var(--color-brass);
@@ -687,7 +688,7 @@
     &__label { font-size: 0.62rem; margin-bottom: 0.1rem; }
   }
 
-  .cv-inline-list { font-size: 0.66rem; line-height: 1.35; li + li::before { margin: 0 0.35em; } }
+  .cv-inline-list { font-size: 0.66rem; line-height: 1.35; li:not(:last-child)::after { margin: 0 0.35em; } }
   .cv-writing__lead { font-size: 0.66rem; line-height: 1.35; margin: 0 0 0.1rem; }
 
   .cv-languages { grid-template-columns: minmax(0, 1fr); }

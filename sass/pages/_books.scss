@@ -345,9 +345,13 @@
   pointer-events: none;
 
   .chapter-card__image {
+    flex: 1;
     aspect-ratio: auto;
 
     img {
+      // The art is on pure white, so white fills the rest of the card unseen.
+      object-fit: contain;
+      background: #ffffff;
       border-radius: 3px 8px 8px 3px;
       box-shadow: var(--shadow-book);
     }
