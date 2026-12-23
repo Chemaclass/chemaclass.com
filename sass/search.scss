@@ -79,6 +79,8 @@
     }
   }
 
+  &__close-cross { display: none; }
+
   &__filters {
     flex: 0 0 auto;
     display: flex;
@@ -218,7 +220,6 @@
 
   &__count {
     font-variant-numeric: tabular-nums;
-    opacity: 0.7;
   }
 }
 
@@ -263,6 +264,33 @@
   }
 }
 
+// Touch screens have no Esc or arrow keys: a cross to tap, and no key hints.
+@media (hover: none) and (pointer: coarse) {
+  .search-dialog {
+    &__close {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin: -0.5rem -0.6rem -0.5rem 0;
+      padding: 0;
+      border: none;
+      background: none;
+    }
+
+    &__close-key,
+    &__footer { display: none; }
+
+    &__close-cross { display: block; }
+  }
+
+  .search-chip,
+  .search-filter {
+    min-height: 40px;
+    padding-inline: 0.9rem;
+  }
+}
+
 // Body scroll lock while the dialog is open. showModal() inerts the page but
 // leaves it scrollable behind the backdrop.
 body.search-open {
@@ -301,13 +329,11 @@ body.search-open {
   scrollbar-width: thin;
   scrollbar-color: var(--search-scrollbar-thumb, rgba(0, 0, 0, 0.15)) transparent;
 
-  .theme-dark & {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-  }
-
   &__header {
     padding: 10px 16px 6px;
-    border-bottom: 1px solid var(--search-divider-color, #e8e8e8);
+    border-bottom: 1px solid var(--search-divider-color);
+
+    &:has(.search-results__count:empty) { padding: 0; border: 0; }
   }
 
   &__count {
@@ -515,38 +541,19 @@ input[type="search"]::-webkit-search-results-decoration {
   display: none;
 }
 
-// Light mode
+// Page tokens, so the dialog follows the palette and the theme on its own.
 :root {
-  --search-bg-input: transparent;
-  --search-border-color: #dfe1e5;
-  --search-shortcut-bg: #f1f3f4;
-  --search-shortcut-border: #dadce0;
-  --search-section-color: var(--accent-color, #3a5c88);
-  --search-date-color: #70757a;
-  --search-title-color: var(--accent-color, #3a5c88);
-  --search-body-color: #4d5156;
-  --search-highlight-color: #5f6368;
-  --search-divider-color: #e8e8e8;
-  --search-count-color: #70757a;
-  --search-mark-bg: rgba(45, 90, 142, 0.14);
-  --search-filter-active-bg: rgba(45, 90, 142, 0.12);
-}
-
-// Dark mode
-.theme-dark {
-  --search-bg-input: rgba(255, 255, 255, 0.08);
-  --search-border-color: #4a4a4a;
-  --search-shortcut-bg: #3a3a3a;
-  --search-shortcut-border: #555;
-  --search-section-color: deepskyblue;
-  --search-date-color: #a0a0a0;
-  --search-title-color: #fff;
-  --search-body-color: #c5c5c5;
-  --search-highlight-color: #fff;
-  --search-divider-color: #3c3c3c;
-  --search-count-color: #a0a0a0;
-  --search-scrollbar-thumb: rgba(255, 255, 255, 0.2);
-  --search-scrollbar-thumb-hover: rgba(255, 255, 255, 0.35);
-  --search-mark-bg: rgba(0, 191, 255, 0.22);
-  --search-filter-active-bg: rgba(0, 191, 255, 0.16);
+  --search-shortcut-bg: var(--search-bg-selected-item);
+  --search-shortcut-border: var(--preview-divider-color);
+  --search-section-color: var(--accent-color);
+  --search-date-color: var(--color-subtitle);
+  --search-title-color: var(--heading-color);
+  --search-body-color: var(--color-subtitle);
+  --search-highlight-color: var(--heading-color);
+  --search-divider-color: var(--preview-divider-color);
+  --search-count-color: var(--color-subtitle);
+  --search-mark-bg: color-mix(in srgb, var(--accent-color) 16%, transparent);
+  --search-filter-active-bg: color-mix(in srgb, var(--accent-color) 16%, transparent);
+  --search-scrollbar-thumb: color-mix(in srgb, var(--color-subtitle) 40%, transparent);
+  --search-scrollbar-thumb-hover: color-mix(in srgb, var(--color-subtitle) 65%, transparent);
 }
