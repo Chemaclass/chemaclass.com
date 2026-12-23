@@ -1,119 +1,86 @@
-# Design System Reference
+# Design reference
 
-## SCSS File Structure (based on SMACSS)
+Folders, bundles, breakpoint sizes and link hover: `sass/README.md`. Tokens: `sass/abstracts/_variables.scss`.
 
-```
-sass/
-  abstracts/_variables.scss    # CSS custom properties, breakpoints, layout vars
-  abstracts/_mixins.scss       # Card color mixins, animations
-  base/_global.scss            # Box model, images, smooth scroll
-  base/_typography.scss        # Font stack, headings, links, blockquotes, code
-  base/_reset.scss             # Normalize overrides
-  layouts/_header.scss         # Sticky header with glass-morphism
-  layouts/_footer.scss         # Site footer, page footer
-  layouts/_post.scss           # Blog post layout, reading progress, navigation
-  layouts/_taxonomy.scss       # Tag/category pages
-  components/                  # Reusable UI modules (buttons, tables, dialog, etc.)
-  pages/                       # Page-specific styles (homepage, blog, readings, etc.)
-  themes/_light.scss           # Component-level light overrides
-  themes/_dark.scss            # Component-level dark overrides (dark color tokens live in abstracts/_variables.scss .theme-dark)
-  utils/_responsive.scss       # Responsive utilities
-```
+## Color tokens
 
-## Color Tokens
+| Token | Light | Dark (`html.theme-dark`) | Use |
+| --- | --- | --- | --- |
+| `--body-bg` | #f3f5f6 | #0f141a | Page |
+| `--surface` | #ffffff | #172029 | Cards, sheets |
+| `--search-bg-selected-item` | #eef1f3 | #1d2833 | Hover fill, inline code |
+| `--body-color` | #11161c | #e3e8ec | Text |
+| `--heading-color` | #11161c | #f3f5f7 | Headings, bold |
+| `--color-subtitle` | #55606c | #9aa6b2 | Secondary text |
+| `--accent-color` | #1e4470 | #8db4e2 | Links, main button |
+| `--accent-overlay-color` | #2a5a8f | #a9c7ea | Both on hover |
+| `--accent-ink` | #ffffff | #0f141a | Text on accent |
+| `--preview-divider-color` | #dde2e6 | #26313c | Thin lines, borders |
+| `--rule-strong` | #11161c | #c9d2da | Line above a section |
+| `--color-brass` | #b8862f | #d6a957 | Dots, lines, icons |
+| `--color-brass-text` | #85601c | #e2be78 | Brass text |
+| `--band-bg` | #1e4470 | #1a3557 | Navy band |
+| `--color-brass-on-accent` | #e2be78 | #e2be78 | Brass on the band |
+| `--color-on-accent-muted` | #c3d0de | #c3d0de | Paragraphs on the band |
+| `--color-read` | #15803d | #22c55e | Read, success |
+| `--color-saved` | #b45309 | #f59e0b | Saved, warning |
+| `--color-danger` | #dc2626 | #f87171 | Error, delete |
 
-| Token | Light | Dark | Usage |
-|-------|-------|------|-------|
-| `--accent-color` | `#2d5a8e` | `#5da8e5` | Primary accent, links, buttons |
-| `--accent-color-light` | `#3574b8` | `#e8edf2` | Hover states, borders |
-| `--accent-overlay-color` | `#3574b8` | `#6cb4ee` | Link hover color |
-| `--body-bg` | `#f7f8fa` | `#1a1d21` | Page background |
-| `--body-color` | `#2a2d32` | `#e4e6ea` | Body text |
-| `--heading-color` | `#14171a` | `#f0f1f3` | Headings |
-| `--color-subtitle` | `#5a6370` | `#9ba3ae` | Secondary text |
-| `--preview-divider-color` | `#e2e5ea` | `#2e3238` | Borders, dividers |
-| `--search-input-bg` | `#fff` | `#22262b` | Card/input backgrounds |
-| `--search-bg-selected-item` | `#f5f6f8` | `#282d33` | Hover backgrounds |
+## Shadow, shape, motion
 
-Status colors (`--color-error/success/warning/info/primary/secondary/neutral` variants) and more `--search-*` tokens also live in `abstracts/_variables.scss`. Check there when styling status messages or search UI.
+A shadow has two layers, `rgb(17, 22, 28)` in light and black in dark.
 
-## Shadow Tokens
+| Token | Layers | Light opacity | Dark opacity | Use |
+| --- | --- | --- | --- | --- |
+| `--shadow-sm` | 0 1px 2px, 0 1px 4px | 0.04, 0.03 | 0.3, 0.2 | Small cards |
+| `--shadow-md` | 0 1px 2px, 0 8px 24px | 0.04, 0.06 | 0.3, 0.3 | Sheets |
+| `--shadow-lg` | 0 2px 4px, 0 16px 40px | 0.05, 0.1 | 0.35, 0.4 | Sheets on hover |
 
-```scss
---shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 1px 4px rgba(0,0,0,0.03);
---shadow-md: 0 2px 8px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
---shadow-lg: 0 4px 12px rgba(0,0,0,0.08), 0 8px 28px rgba(0,0,0,0.06);
-```
-
-Dark mode shadows use higher opacity (0.15-0.3 range).
-
-## Easing
-
-```scss
---ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);  // Spring-like for card hovers, lifts
-```
+- Corners: `--radius-sm` 8px (thumbnails), `--radius-card` 12px, `--radius-lg` 16px (panels), `--radius-pill` 999px.
+- Motion: `--ease-out-expo`, `cubic-bezier(0.16, 1, 0.3, 1)`.
 
 ## Typography
 
-- **Font:** Rubik (400, 500) with system-ui fallback
-- **Body:** 18px / 1.7 line-height
-- **Headings:** weight 500, `letter-spacing: -0.01em`
-- **Font smoothing:** antialiased on both webkit and moz
-- **Inline code:** 0.88em, 4px border-radius, light background
-- **Pre blocks:** 10px border-radius, `--shadow-sm`
+- Headings: `--font-display` (Newsreader) weight 500, line height 1.15, letter spacing -0.015em.
+- Text: `--font-body` (Rubik) 18px, line height 1.7. No file is heavier than 500, so the browser fakes 600.
+- Articles: the `prose` mixin in `sass/layouts/_post.scss`.
 
-## Breakpoints
+## Breakpoints and widths
 
-```scss
-$breakpoint-small-phone: 465px;
-$breakpoint-phone: 600px;        // Hamburger menu, fixed header
-$breakpoint-tablet: 880px;       // TOC hidden
-$breakpoint-toc: 1200px;         // TOC sidebar
-$breakpoint-desktop: 1280px;     // Max navbar width
-```
+- `$breakpoint-tablet`: the menu folds, heroes and year blocks stack.
+- `$breakpoint-phone`: the header stops being sticky.
+- Article contents list folds at 1024px.
+- `--content-max` 1312px: page column. `--reading-max` 680px: text column.
+- `--gutter` `clamp(20px, 5vw, 64px)`: side padding. `--section-gap` `clamp(64px, 9vw, 112px)`: space between sections.
 
-## Layout Widths
+## Building blocks
 
-```scss
-$max-width-navbar: 1280px;
-$max-width: 1012px;              // Main content
-$toc-width: 240px;
-$toc-content-width: 700px;       // Content with TOC sidebar
-```
+In `sass/components/_editorial.scss` unless another file is named:
 
-## Card Pattern
+- `.page-hero`: page top with `.eyebrow`, `.display-title` and `.lead`.
+- `.section-head`: section title under a strong line.
+- `.year-block`: label left, content right.
+- `.sheet`: `--surface` box with `--shadow-md`.
+- `.pill`: filter or tag. `aria-current` or `aria-pressed="true"` fills it.
+- `.band`: navy section, light text. `.full-bleed` runs a section edge to edge.
+- `.ordinal`: italic brass number. `.book-cover`: 2:3 cover with `--shadow-book`.
+- `.btn` outlined, `.btn--primary` filled, `.btn--on-band` white: `_buttons.scss`.
+- `.browse-nav`, jump links above a list: `_browse-nav.scss`.
+- `text-link` mixin, link in running text: `sass/base/_typography.scss`.
 
-All clickable cards use this pattern:
-```scss
-background: var(--search-input-bg);
-border: 1px solid var(--preview-divider-color);
-border-radius: 12px;
-box-shadow: var(--shadow-sm);
-transition: transform 0.3s var(--ease-out-expo),
-            box-shadow 0.3s var(--ease-out-expo),
-            border-color 0.2s ease;
+## Patterns
 
-&:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--accent-color);
-}
-```
+- Lifting card: `--surface`, `--radius-card`, `--shadow-sm`, no border. Hover lifts it 2px and sets `--shadow-md`. Copy `.start-here__card`.
+- Outlined card: `--preview-divider-color` border, no shadow. Hover turns the border `--accent-color`. Copy `.talk-card`.
+- Focus ring: 2px `--focus-ring`, 3px away. The variable is the accent, and white on `.band`. A white box inside a band sets it back to the accent, as `.sheet` does.
+- Jumps: `scroll-padding-top` on `html` is 96px, 24px on phones. Scripts read it, so they need no offset.
+- Phone rows: `@include scroll-row(0.5rem)` under `$breakpoint-phone` makes one row that scrolls sideways, edge to edge. Its cards need a width. The row sets its own margins, so space the parent.
+- Theme: the page follows the system until the reader picks one. `setTheme()` in `templates/base.html` is the only place that changes it.
+- Print: dark tokens sit in `@media screen`, so paper stays light. Keep other dark values there.
+- Article images dim to 85% in dark, because white drawings glare.
 
-## Callout Pattern (kudos)
+## Do not
 
-Callouts that are not clickable (`sass/components/_kudos.scss`, component `templates/components/kudos.html`) use a colored bar on the left (accent bar) instead of the card hover pattern:
-```scss
-background: rgba(var(--body-bg-rgb), 0.3);
-border-left: 3px solid var(--accent-color);
-border-radius: 0 8px 8px 0;
-box-shadow: var(--shadow-sm);
-```
-
-## Header Glass Effect
-
-```scss
-background: rgba(var(--body-bg-rgb), 0.85);
-backdrop-filter: blur(12px) saturate(1.5);
--webkit-backdrop-filter: blur(12px) saturate(1.5);
-```
+- Use `--color-brass` for words. On the light page its contrast is about 3:1.
+- Put `--accent-color` or `.btn--primary` on `.band`. In light it is the same blue.
+- Write a `.theme-dark` rule when a token can do it.
