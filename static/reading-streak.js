@@ -32,7 +32,7 @@
 //   'theme' ('dark' | 'light', written by base.html once the reader picks one).
 // ---------------------------------------------------------------------------
 (function () {
-  if (typeof window === 'undefined' || !window.localStorage) return;
+  if (typeof window === 'undefined') return;
 
   var STORAGE_KEY = 'chemaclass:read-posts';
   var READ_SCROLL_PCT = 0.7;

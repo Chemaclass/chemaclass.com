@@ -3,7 +3,7 @@
 // Storage is a plain { [normalizedPath]: timestamp } map, keyed separately from
 // reading-streak so "read" and "saved" don't entangle.
 (function () {
-  if (typeof window === 'undefined' || !window.localStorage) return;
+  if (typeof window === 'undefined') return;
 
   var STORAGE_KEY = 'chemaclass:favorites';
   var SAVED_LABEL = document.body.dataset.savedLabel || 'Saved';

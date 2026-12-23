@@ -46,17 +46,17 @@
 [[b;#3fb950;] | |____| | | |  __/ | | | | | (_| | (__| | (_| \\__ \\__ \\]
 [[b;#3fb950;]  \\_____|_| |_|\\___|_| |_| |_|\\__,_|\\___|_|\\__,_|___/___/]
 
-[[;#6e7681;]Welcome to the terminal interface of chemaclass.com]
-[[;#6e7681;]Type 'help' for available commands or 'ls' to explore.]
-[[;#6e7681;]Press Esc to return to the website.]
+[[;#8b949e;]Welcome to the terminal interface of chemaclass.com]
+[[;#8b949e;]Type 'help' for available commands or 'ls' to explore.]
+[[;#8b949e;]Press Esc to return to the website.]
 `;
 
   const BANNER_MOBILE = `
 [[b;#3fb950;]> Chemaclass]
 
-[[;#6e7681;]Welcome to chemaclass.com]
-[[;#6e7681;]Type 'help' for commands.]
-[[;#6e7681;]Press Esc to return to the website.]
+[[;#8b949e;]Welcome to chemaclass.com]
+[[;#8b949e;]Type 'help' for commands.]
+[[;#8b949e;]Press Esc to return to the website.]
 `;
 
   function getBanner() {
@@ -122,7 +122,7 @@
   [[b;#3fb950;]Fun:]
     matrix         Enter the Matrix
 
-  [[b;#3fb950;]Pager controls (less):] [[;#6e7681;]vim-style]
+  [[b;#3fb950;]Pager controls (less):] [[;#8b949e;]vim-style]
     j / ↓          Scroll down
     k / ↑          Scroll up
     Space / PgDn   Next page
@@ -172,7 +172,7 @@ ${portrait}
 
 [[b;#3fb950;]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━]
 [[b;#ffffff;]Jose Maria Valera Reales (Chemaclass)]
-[[;#6e7681;]Software Developer | Tech Lead | Speaker]
+[[;#8b949e;]Software Developer | Tech Lead | Speaker]
 [[b;#3fb950;]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━]
 
 [[b;#58a6ff;]Location:]   [[;#c9d1d9;]Berlin, Germany]
@@ -182,10 +182,10 @@ ${portrait}
 [[b;#58a6ff;]LinkedIn:]   [[;#39c5cf;]https://linkedin.com/in/chemaclass]
 
 [[b;#a371f7;]Open Source Projects:]
-  [[;#3fb950;]→] bashunit   [[;#6e7681;]- Testing framework for Bash]
-  [[;#3fb950;]→] phel-lang  [[;#6e7681;]- Lisp dialect that compiles to PHP]
+  [[;#3fb950;]→] bashunit   [[;#8b949e;]- Testing framework for Bash]
+  [[;#3fb950;]→] phel-lang  [[;#8b949e;]- Lisp dialect that compiles to PHP]
 
-[[;#6e7681;]Type 'thanks' to see how you can support my work.]
+[[;#8b949e;]Type 'thanks' to see how you can support my work.]
 `;
     },
 
@@ -234,7 +234,7 @@ ${portrait}
           const title = item.entry.title || item.name;
           output += `${date}${item.name}\n`;
           if (item.entry.description) {
-            output += `[[;#6e7681;]  ${truncate(item.entry.description, 70)}]\n`;
+            output += `[[;#8b949e;]  ${truncate(item.entry.description, 70)}]\n`;
           }
         }
       }
@@ -321,7 +321,7 @@ ${portrait}
       }
 
       const lines = target.content.split('\n').slice(0, 20);
-      return formatPostHeader(target) + '\n\n' + lines.join('\n') + '\n\n[[;#6e7681;]... (use cat to see full content)]';
+      return formatPostHeader(target) + '\n\n' + lines.join('\n') + '\n\n[[;#8b949e;]... (use cat to see full content)]';
     },
 
     tree: function(args) {
@@ -393,14 +393,14 @@ ${portrait}
       searchDir(fs, '/');
 
       if (results.length === 0) {
-        return `[[;#6e7681;]No matches found for '${pattern}']`;
+        return `[[;#8b949e;]No matches found for '${pattern}']`;
       }
 
       let output = `[[;#3fb950;]Found ${results.length} match${results.length > 1 ? 'es' : ''}:]\n\n`;
       for (const r of results) {
         output += `[[b;#58a6ff;]${r.path}]\n`;
         if (r.title) output += `  ${r.title}\n`;
-        if (r.description) output += `[[;#6e7681;]  ${truncate(r.description, 65)}]\n`;
+        if (r.description) output += `[[;#8b949e;]  ${truncate(r.description, 65)}]\n`;
         output += '\n';
       }
 
@@ -462,7 +462,7 @@ ${portrait}
       searchDir(fs, '/');
 
       if (results.length === 0) {
-        return `[[;#6e7681;]No results found for '${query}']`;
+        return `[[;#8b949e;]No results found for '${query}']`;
       }
 
       // Sort by score descending
@@ -489,7 +489,7 @@ ${portrait}
         const date = r.date ? `[[;#d29922;]${r.date}]  ` : '';
         output += `${date}[[b;#58a6ff;]${r.path}]\n`;
         if (r.title) output += `  ${highlight(r.title, query)}\n`;
-        if (r.description) output += `[[;#6e7681;]  ${highlight(truncate(r.description, 100), query)}]\n`;
+        if (r.description) output += `[[;#8b949e;]  ${highlight(truncate(r.description, 100), query)}]\n`;
 
         // Show content snippet if match is in content
         const snippet = getSnippet(r.content, query);
@@ -505,7 +505,7 @@ ${portrait}
 
     history: function() {
       if (commandHistory.length === 0) {
-        return '[[;#6e7681;]No commands in history]';
+        return '[[;#8b949e;]No commands in history]';
       }
       return commandHistory.map((cmd, i) => `  ${i + 1}  ${cmd}`).join('\n');
     },
@@ -518,8 +518,8 @@ ${portrait}
     shortcuts: function() {
       return `
 [[b;#58a6ff;]Website Keyboard Shortcuts]
-[[;#6e7681;]These work on the main website (not in this terminal).]
-[[;#6e7681;]Press Esc to return to the website first.]
+[[;#8b949e;]These work on the main website (not in this terminal).]
+[[;#8b949e;]Press Esc to return to the website first.]
 
   [[b;#3fb950;]Movement:]                        [[b;#3fb950;]Go to (g + key):]
     h        Previous post (← left)       gh       Home
@@ -564,18 +564,18 @@ ${portrait}
         'me a sandwich': '[[;#f85149;]What? Make it yourself.]',
         'a sandwich':    '[[;#f85149;]What? Make it yourself.]',
         'sandwich':      '[[;#f85149;]What? Make it yourself.]',
-        'love':          '[[;#a371f7;]Not war?] [[;#6e7681;]make: *** No rule to make target \'war\'. Stop.]',
+        'love':          '[[;#a371f7;]Not war?] [[;#8b949e;]make: *** No rule to make target \'war\'. Stop.]',
         'money':         '[[;#f85149;]Error:] capitalism requires root privileges.',
         'coffee':        '[[;#d29922;]418 I\'m a teapot.] \u2615',
         'sense':         '[[;#f85149;]make: *** No rule to make target \'sense\'. Stop.]',
-        'friends':       '[[;#f85149;]make:] [[;#6e7681;]social compilation failed. Missing dependency: touching grass.]'
+        'friends':       '[[;#f85149;]make:] [[;#8b949e;]social compilation failed. Missing dependency: touching grass.]'
       };
       return makeTargets[target] || `[[;#f85149;]make: *** No rule to make target '${target || 'nothing'}'. Stop.]`;
     },
 
     exit: function() {
       window.location.href = '/';
-      return '[[;#6e7681;]Redirecting to homepage...]';
+      return '[[;#8b949e;]Redirecting to homepage...]';
     },
 
     thanks: function() {
@@ -590,19 +590,19 @@ ${portrait}
 
 [[b;#3fb950;]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━]
 
-  [[b;#0070ba;]⦿ PayPal][[;#6e7681;] ─────────────────────────────────────]
+  [[b;#0070ba;]⦿ PayPal][[;#8b949e;] ─────────────────────────────────────]
     [[;#58a6ff;]https://paypal.me/chemaclass]
 
-  [[b;#f7931a;]⚡ Lightning Network (Bitcoin)][[;#6e7681;] ───────────────]
+  [[b;#f7931a;]⚡ Lightning Network (Bitcoin)][[;#8b949e;] ───────────────]
     [[;#58a6ff;]https://getalby.com/p/chemaclass]
-    [[;#6e7681;]Lightning Address:] [[;#f7931a;]chemaclass@getalby.com]
+    [[;#8b949e;]Lightning Address:] [[;#f7931a;]chemaclass@getalby.com]
 
 [[b;#3fb950;]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━]
 
-[[;#6e7681;]Your support helps me maintain open source projects like:]
-  [[;#a371f7;]→] bashunit  [[;#6e7681;]https://bashunit.com]
-  [[;#a371f7;]→] phel      [[;#6e7681;]https://phel-lang.org]
-  [[;#a371f7;]→] gacela    [[;#6e7681;]https://gacela-project.com]
+[[;#8b949e;]Your support helps me maintain open source projects like:]
+  [[;#a371f7;]→] bashunit  [[;#8b949e;]https://bashunit.com]
+  [[;#a371f7;]→] phel      [[;#8b949e;]https://phel-lang.org]
+  [[;#a371f7;]→] gacela    [[;#8b949e;]https://gacela-project.com]
 
 [[;#d29922;]Thank you for being awesome! 🙏]
 `;
@@ -653,7 +653,7 @@ ${portrait}
           const marker = name === currentTheme ? ' [[;#3fb950;](active)]' : '';
           output += `  ${name}${marker}\n`;
         }
-        output += `\n[[;#6e7681;]Usage: theme <name>]`;
+        output += `\n[[;#8b949e;]Usage: theme <name>]`;
         return output;
       }
 
@@ -701,7 +701,7 @@ ${portrait}
         .sort((a, b) => b[1] - a[1]);
 
       if (sorted.length === 0) {
-        return `[[;#6e7681;]No tags found]`;
+        return `[[;#8b949e;]No tags found]`;
       }
 
       let output = `[[b;#58a6ff;]Tags (${sorted.length} total):]\n\n`;
@@ -736,13 +736,13 @@ ${portrait}
       const recent = posts.slice(0, count);
 
       if (recent.length === 0) {
-        return `[[;#6e7681;]No posts found]`;
+        return `[[;#8b949e;]No posts found]`;
       }
 
       let output = `[[b;#58a6ff;]Recent posts:]\n\n`;
       for (const post of recent) {
         output += `[[;#d29922;]${post.entry.date}]  [[b;#ffffff;]${post.entry.title || post.name}]\n`;
-        output += `[[;#6e7681;]  ${post.path}]\n`;
+        output += `[[;#8b949e;]  ${post.path}]\n`;
       }
 
       return output.trim();
@@ -756,7 +756,7 @@ ${portrait}
       if (section === 'post') section = 'blog';
 
       if (section && !validSections.includes(section)) {
-        return `[[;#f85149;]Invalid section: ${section}]\n[[;#6e7681;]Valid sections: ${validSections.join(', ')}, post]`;
+        return `[[;#f85149;]Invalid section: ${section}]\n[[;#8b949e;]Valid sections: ${validSections.join(', ')}, post]`;
       }
 
       // Collect posts from specified section or all
@@ -789,7 +789,7 @@ ${portrait}
 
     related: function(args) {
       if (!args[0]) {
-        return `[[;#f85149;]related: missing file operand]\n[[;#6e7681;]Usage: related <file>]`;
+        return `[[;#f85149;]related: missing file operand]\n[[;#8b949e;]Usage: related <file>]`;
       }
 
       const target = resolvePath(args[0]);
@@ -804,7 +804,7 @@ ${portrait}
       const relatedReadings = target.related_readings || [];
 
       if (relatedPosts.length === 0 && relatedReadings.length === 0) {
-        return `[[;#6e7681;]No related items found for ${args[0]}]`;
+        return `[[;#8b949e;]No related items found for ${args[0]}]`;
       }
 
       function resolveRelated(refPath) {
@@ -833,7 +833,7 @@ ${portrait}
             output += `  ${date}[[;#58a6ff;]${resolved.path}]\n`;
             output += `    ${resolved.entry.title}\n`;
           } else {
-            output += `  [[;#6e7681;]${ref} (not found)]\n`;
+            output += `  [[;#8b949e;]${ref} (not found)]\n`;
           }
         }
         output += '\n';
@@ -848,7 +848,7 @@ ${portrait}
             output += `  ${date}[[;#58a6ff;]${resolved.path}]\n`;
             output += `    ${resolved.entry.title}\n`;
           } else {
-            output += `  [[;#6e7681;]${ref} (not found)]\n`;
+            output += `  [[;#8b949e;]${ref} (not found)]\n`;
           }
         }
       }
@@ -879,7 +879,7 @@ ${portrait}
       collectPosts(fs, '/');
 
       if (posts.length === 0) {
-        return `[[;#6e7681;]No posts found]`;
+        return `[[;#8b949e;]No posts found]`;
       }
 
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -901,13 +901,13 @@ ${portrait}
         }
 
         if (total === 0) {
-          return `[[;#6e7681;]No posts found for ${yearFilter}]`;
+          return `[[;#8b949e;]No posts found for ${yearFilter}]`;
         }
 
         const maxCount = Math.max(...Object.values(monthCounts));
         const maxBar = 30;
 
-        let output = `[[b;#58a6ff;]Timeline for ${yearFilter}] [[;#6e7681;](${total} posts)]\n\n`;
+        let output = `[[b;#58a6ff;]Timeline for ${yearFilter}] [[;#8b949e;](${total} posts)]\n\n`;
         for (let i = 0; i < 12; i++) {
           const count = monthCounts[i];
           const barLen = maxCount > 0 ? Math.round((count / maxCount) * maxBar) : 0;
@@ -929,7 +929,7 @@ ${portrait}
       const maxCount = Math.max(...Object.values(yearCounts));
       const maxBar = 30;
 
-      let output = `[[b;#58a6ff;]Timeline] [[;#6e7681;](${posts.length} posts, ${years[0]}-${years[years.length - 1]})]\n\n`;
+      let output = `[[b;#58a6ff;]Timeline] [[;#8b949e;](${posts.length} posts, ${years[0]}-${years[years.length - 1]})]\n\n`;
       for (const year of years) {
         const count = yearCounts[year];
         const barLen = maxCount > 0 ? Math.round((count / maxCount) * maxBar) : 0;
@@ -964,7 +964,7 @@ ${portrait}
         .slice(0, n);
 
       if (sorted.length === 0) {
-        return `[[;#6e7681;]No tags found]`;
+        return `[[;#8b949e;]No tags found]`;
       }
 
       let output = `[[b;#58a6ff;]Top ${sorted.length} tags:]\n\n`;
@@ -978,7 +978,7 @@ ${portrait}
 
     find: function(args) {
       if (!args[0]) {
-        return `[[;#f85149;]find: missing tag argument]\n[[;#6e7681;]Usage: find <tag>]`;
+        return `[[;#f85149;]find: missing tag argument]\n[[;#8b949e;]Usage: find <tag>]`;
       }
 
       const searchTag = args.join(' ').toLowerCase();
@@ -1000,13 +1000,13 @@ ${portrait}
       collectPosts(fs, '/');
 
       if (results.length === 0) {
-        return `[[;#6e7681;]No posts found with tag '${searchTag}']`;
+        return `[[;#8b949e;]No posts found with tag '${searchTag}']`;
       }
 
       // Sort by date descending
       results.sort((a, b) => (b.entry.date || '').localeCompare(a.entry.date || ''));
 
-      let output = `[[b;#58a6ff;]Posts tagged '${searchTag}'] [[;#6e7681;](${results.length} found)]\n\n`;
+      let output = `[[b;#58a6ff;]Posts tagged '${searchTag}'] [[;#8b949e;](${results.length} found)]\n\n`;
       for (const r of results) {
         const date = r.entry.date ? `[[;#d29922;]${r.entry.date}]  ` : '';
         output += `${date}[[;#58a6ff;]${r.path}]\n`;
@@ -1018,7 +1018,7 @@ ${portrait}
 
     diff: function(args) {
       if (!args[0] || !args[1]) {
-        return `[[;#f85149;]diff: requires two files]\n[[;#6e7681;]Usage: diff <file1> <file2>]`;
+        return `[[;#f85149;]diff: requires two files]\n[[;#8b949e;]Usage: diff <file1> <file2>]`;
       }
 
       const target1 = resolvePath(args[0]);
@@ -1044,7 +1044,7 @@ ${portrait}
       }
 
       let output = `[[b;#58a6ff;]Comparing two posts:]\n`;
-      output += '[[;#6e7681;]' + '─'.repeat(w) + '──┬──' + '─'.repeat(w) + ']\n';
+      output += '[[;#8b949e;]' + '─'.repeat(w) + '──┬──' + '─'.repeat(w) + ']\n';
 
       // Titles
       const t1 = target1.title || args[0];
@@ -1056,14 +1056,14 @@ ${portrait}
       const d2 = target2.date || 'N/A';
       output += `[[;#d29922;]${pad(d1, w)}]${divider}[[;#d29922;]${pad(d2, w)}]\n`;
 
-      output += '[[;#6e7681;]' + '─'.repeat(w) + '──┼──' + '─'.repeat(w) + ']\n';
+      output += '[[;#8b949e;]' + '─'.repeat(w) + '──┼──' + '─'.repeat(w) + ']\n';
 
       // Descriptions
       const desc1 = truncate(target1.description || 'N/A', w);
       const desc2 = truncate(target2.description || 'N/A', w);
       output += `${pad(desc1, w)}${divider}${pad(desc2, w)}\n`;
 
-      output += '[[;#6e7681;]' + '─'.repeat(w) + '──┼──' + '─'.repeat(w) + ']\n';
+      output += '[[;#8b949e;]' + '─'.repeat(w) + '──┼──' + '─'.repeat(w) + ']\n';
 
       // Tags comparison
       output += `[[b;#a371f7;]Tags:]\n`;
@@ -1077,10 +1077,10 @@ ${portrait}
         output += `  [[;#d29922;]Only in ${truncate(t2, 20)}:] ${onlyIn2.join(', ')}\n`;
       }
       if (commonTags.length === 0 && onlyIn1.length === 0 && onlyIn2.length === 0) {
-        output += `  [[;#6e7681;]No tags on either post]\n`;
+        output += `  [[;#8b949e;]No tags on either post]\n`;
       }
 
-      output += '[[;#6e7681;]' + '─'.repeat(w) + '──┴──' + '─'.repeat(w) + ']';
+      output += '[[;#8b949e;]' + '─'.repeat(w) + '──┴──' + '─'.repeat(w) + ']';
 
       return output;
     },
@@ -1090,7 +1090,7 @@ ${portrait}
       const validSections = ['blog', 'readings', 'talks', 'services'];
 
       if (section && !validSections.includes(section)) {
-        return `[[;#f85149;]Invalid section: ${section}]\n[[;#6e7681;]Valid sections: ${validSections.join(', ')}]`;
+        return `[[;#f85149;]Invalid section: ${section}]\n[[;#8b949e;]Valid sections: ${validSections.join(', ')}]`;
       }
 
       const posts = [];
@@ -1116,7 +1116,7 @@ ${portrait}
       }
 
       if (posts.length === 0) {
-        return `[[;#6e7681;]No posts found]`;
+        return `[[;#8b949e;]No posts found]`;
       }
 
       posts.sort((a, b) => b.words - a.words);
@@ -1179,7 +1179,7 @@ ${portrait}
       collectPosts(fs, '/');
 
       if (posts.length === 0) {
-        return `[[;#6e7681;]No posts found]`;
+        return `[[;#8b949e;]No posts found]`;
       }
 
       // Build set of post dates
@@ -1215,7 +1215,7 @@ ${portrait}
         const name = monthNames[m];
         const padLeft = Math.floor((monthWidth - name.length) / 2);
         lines.push(' '.repeat(padLeft) + `[[b;#ffffff;]${name}]`);
-        lines.push(`[[;#6e7681;]${dayHeaders}]`);
+        lines.push(`[[;#8b949e;]${dayHeaders}]`);
 
         const firstDay = new Date(targetYear, m, 1).getDay();
         const startOffset = firstDay === 0 ? 6 : firstDay - 1;
@@ -1251,8 +1251,8 @@ ${portrait}
       const termCols = term.cols ? term.cols() : 80;
       const monthsPerRow = Math.max(1, Math.floor((termCols + gap.length) / (monthWidth + gap.length)));
 
-      let output = `[[b;#58a6ff;]Calendar ${targetYear}] [[;#6e7681;](${yearPosts.length} posts)]\n`;
-      output += `[[;#6e7681;]Years with posts: ${allYears.join(', ')}]\n\n`;
+      let output = `[[b;#58a6ff;]Calendar ${targetYear}] [[;#8b949e;](${yearPosts.length} posts)]\n`;
+      output += `[[;#8b949e;]Years with posts: ${allYears.join(', ')}]\n\n`;
 
       for (let row = 0; row < 12; row += monthsPerRow) {
         const rowMonths = [];
@@ -1286,7 +1286,7 @@ ${portrait}
       collectPosts(fs, '/');
 
       if (posts.length === 0) {
-        return `[[;#6e7681;]No posts found]`;
+        return `[[;#8b949e;]No posts found]`;
       }
 
       // Sort by date ascending
@@ -1391,26 +1391,26 @@ ${portrait}
       output += `  [[;#3fb950;]Date range:]           ${firstDate} to ${lastDate}\n`;
       output += `  [[;#3fb950;]Avg posts/month:]      ${postsPerMonth}\n\n`;
 
-      output += `[[b;#d29922;]Monthly Streaks] [[;#6e7681;](consecutive months with posts)]\n\n`;
+      output += `[[b;#d29922;]Monthly Streaks] [[;#8b949e;](consecutive months with posts)]\n\n`;
       output += `  [[;#3fb950;]Longest streak:]       ${longestMonthStreak} months\n`;
-      output += `    [[;#6e7681;]${longestMonthStreakStart} to ${longestMonthStreakEnd}]\n`;
+      output += `    [[;#8b949e;]${longestMonthStreakStart} to ${longestMonthStreakEnd}]\n`;
       output += `  [[;#3fb950;]Current streak:]       ${activeMonthStreak} months\n`;
-      output += `    [[;#6e7681;]from ${postMonths[postMonths.length - activeMonthStreak]}]\n\n`;
+      output += `    [[;#8b949e;]from ${postMonths[postMonths.length - activeMonthStreak]}]\n\n`;
 
       output += `[[b;#d29922;]Gaps]\n\n`;
       if (shortestGap < Infinity) {
         output += `  [[;#3fb950;]Shortest gap:]         ${shortestGap} day${shortestGap !== 1 ? 's' : ''}\n`;
-        output += `    [[;#6e7681;]${shortestGapPair[0]} → ${shortestGapPair[1]}]\n`;
+        output += `    [[;#8b949e;]${shortestGapPair[0]} → ${shortestGapPair[1]}]\n`;
       }
       output += `  [[;#3fb950;]Longest gap:]          ${longestGap} days\n`;
-      output += `    [[;#6e7681;]${longestGapPair[0]} → ${longestGapPair[1]}]\n`;
+      output += `    [[;#8b949e;]${longestGapPair[0]} → ${longestGapPair[1]}]\n`;
 
       return output.trim();
     },
 
     similar: function(args) {
       if (!args[0]) {
-        return `[[;#f85149;]similar: missing file operand]\n[[;#6e7681;]Usage: similar <file>]`;
+        return `[[;#f85149;]similar: missing file operand]\n[[;#8b949e;]Usage: similar <file>]`;
       }
 
       const target = resolvePath(args[0]);
@@ -1423,7 +1423,7 @@ ${portrait}
 
       const targetTags = new Set(target.tags || []);
       if (targetTags.size === 0) {
-        return `[[;#6e7681;]${args[0]} has no tags, cannot compute similarity]`;
+        return `[[;#8b949e;]${args[0]} has no tags, cannot compute similarity]`;
       }
 
       const resolvedPath = normalizePath(args[0]);
@@ -1453,7 +1453,7 @@ ${portrait}
       collectPosts(fs, '/');
 
       if (results.length === 0) {
-        return `[[;#6e7681;]No similar posts found for ${args[0]}]`;
+        return `[[;#8b949e;]No similar posts found for ${args[0]}]`;
       }
 
       // Sort by score descending
@@ -1462,7 +1462,7 @@ ${portrait}
       const top = results.slice(0, 10);
 
       let output = `[[b;#58a6ff;]Posts similar to] [[b;#ffffff;]${target.title || args[0]}]\n`;
-      output += `[[;#6e7681;]Tags: ${[...targetTags].join(', ')}]\n\n`;
+      output += `[[;#8b949e;]Tags: ${[...targetTags].join(', ')}]\n\n`;
 
       for (const r of top) {
         const pct = Math.round(r.score * 100);
@@ -1472,11 +1472,11 @@ ${portrait}
 
         output += `  [[;#3fb950;]${bar}] ${pct}%  ${date}[[;#58a6ff;]${r.path}]\n`;
         output += `    ${r.entry.title || r.name}\n`;
-        output += `    [[;#6e7681;]shared: ${r.shared.join(', ')}]\n\n`;
+        output += `    [[;#8b949e;]shared: ${r.shared.join(', ')}]\n\n`;
       }
 
       if (results.length > 10) {
-        output += `[[;#6e7681;]  ... and ${results.length - 10} more]`;
+        output += `[[;#8b949e;]  ... and ${results.length - 10} more]`;
       }
 
       return output.trim();
@@ -1543,13 +1543,13 @@ ${portrait}
       const cmd = args[0].toLowerCase();
       const sudoResponses = [
         '[[;#3fb950;]OK, you\'re the boss now.] But nothing changed.',
-        '[[;#d29922;]With great power comes great responsibility...]\n[[;#6e7681;]Permission granted. Just kidding.]',
+        '[[;#d29922;]With great power comes great responsibility...]\n[[;#8b949e;]Permission granted. Just kidding.]',
         '[[;#f85149;]sudo: nice try.] This incident will be reported.',
-        '[[;#39c5cf;]root@chemaclass]:~# ] [[;#6e7681;]Just kidding, you\'re still a visitor.]',
+        '[[;#39c5cf;]root@chemaclass]:~# ] [[;#8b949e;]Just kidding, you\'re still a visitor.]',
         '[[;#a371f7;]sudo: I appreciate the confidence, but no.]'
       ];
       if (cmd === 'rm' && args.includes('-rf') && (args.includes('/') || args.includes('/*'))) {
-        return '[[;#f85149;]sudo: ABSOLUTELY NOT.] [[;#6e7681;]Nice try though.]]';
+        return '[[;#f85149;]sudo: ABSOLUTELY NOT.] [[;#8b949e;]Nice try though.]]';
       }
       const restArgs = args.slice(1).join(' ');
       if (cmd === 'make') {
@@ -1557,11 +1557,11 @@ ${portrait}
           'me a sandwich': '[[;#3fb950;]OK.] \uD83E\uDD6A',
           'a sandwich':    '[[;#3fb950;]OK.] \uD83E\uDD6A',
           'sandwich':      '[[;#3fb950;]OK.] \uD83E\uDD6A',
-          'love':          '[[;#a371f7;]Not war?] [[;#6e7681;]make: *** No rule to make target \'war\'. Stop.]',
+          'love':          '[[;#a371f7;]Not war?] [[;#8b949e;]make: *** No rule to make target \'war\'. Stop.]',
           'money':         '[[;#f85149;]Error:] capitalism requires root privileges.',
           'coffee':        '[[;#d29922;]418 I\'m a teapot.] \u2615',
           'sense':         '[[;#f85149;]make: *** No rule to make target \'sense\'. Stop.]',
-          'friends':       '[[;#f85149;]make:] [[;#6e7681;]social compilation failed. Missing dependency: touching grass.]'
+          'friends':       '[[;#f85149;]make:] [[;#8b949e;]social compilation failed. Missing dependency: touching grass.]'
         };
         if (makeTargets[restArgs]) return makeTargets[restArgs];
       }
@@ -1622,23 +1622,23 @@ ${portrait}
   function formatFile(name, file) {
     let output = `[[b;#ffffff;]${file.title || name}]`;
     if (file.date) output += `  [[;#d29922;]${file.date}]`;
-    if (file.description) output += `\n[[;#6e7681;]${file.description}]`;
+    if (file.description) output += `\n[[;#8b949e;]${file.description}]`;
     return output;
   }
 
   function formatPostHeader(post) {
-    let header = '[[;#6e7681;]' + '='.repeat(72) + ']\n';
+    let header = '[[;#8b949e;]' + '='.repeat(72) + ']\n';
     header += `[[b;#ffffff;]${post.title || 'Untitled'}]\n`;
-    header += '[[;#6e7681;]' + '='.repeat(72) + ']\n';
+    header += '[[;#8b949e;]' + '='.repeat(72) + ']\n';
 
     if (post.date) header += `[[;#d29922;]Date: ${post.date}]\n`;
     if (post.tags && post.tags.length) {
       header += `[[;#a371f7;]Tags: ${post.tags.join(', ')}]\n`;
     }
     if (post.description) {
-      header += `[[;#6e7681;]${post.description}]\n`;
+      header += `[[;#8b949e;]${post.description}]\n`;
     }
-    header += '[[;#6e7681;]' + '-'.repeat(72) + ']';
+    header += '[[;#8b949e;]' + '-'.repeat(72) + ']';
 
     return header;
   }
@@ -1651,7 +1651,7 @@ ${portrait}
     let content = post.content || '';
 
     // Remove images
-    content = content.replace(/!\[.*?\]\(.*?\)/g, '[[;#6e7681;][image]]');
+    content = content.replace(/!\[.*?\]\(.*?\)/g, '[[;#8b949e;][image]]');
 
     // Convert links to readable format
     content = content.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ([[;#58a6ff;]$2])');
@@ -1671,7 +1671,7 @@ ${portrait}
     // Convert code blocks (simple)
     content = content.replace(/```[\s\S]*?```/g, function(match) {
       const code = match.replace(/```\w*\n?/g, '').trim();
-      return '\n[[;#6e7681;]' + code.split('\n').map(l => '  ' + l).join('\n') + ']\n';
+      return '\n[[;#8b949e;]' + code.split('\n').map(l => '  ' + l).join('\n') + ']\n';
     });
 
     // Convert inline code
@@ -1681,7 +1681,7 @@ ${portrait}
     content = content.replace(/\n{3,}/g, '\n\n');
 
     output += content.trim();
-    output += '\n\n[[;#6e7681;]' + '='.repeat(72) + ']';
+    output += '\n\n[[;#8b949e;]' + '='.repeat(72) + ']';
 
     return output;
   }
@@ -1755,14 +1755,14 @@ ${portrait}
         const vimCommands = {
           'q': function() { window.history.length > 1 ? window.history.back() : (window.location.href = '/'); },
           'q!': function() { window.location.href = '/'; },
-          'wq': function() { self.echo('[[;#3fb950;]Buffer saved.] [[;#6e7681;](just kidding, nothing to save)]'); setTimeout(function() { window.location.href = '/'; }, 1000); },
-          'w': function() { return '[[;#d29922;]E212: Can\'t open file for writing] [[;#6e7681;](this is a read-only universe)]'; },
-          'x': function() { self.echo('[[;#3fb950;]Buffer saved.] [[;#6e7681;](just kidding)]'); setTimeout(function() { window.location.href = '/'; }, 1000); },
-          'help': function() { return '[[;#58a6ff;]VIM - Vi IMproved]\n\n[[;#6e7681;]This is not Vim. But I appreciate the muscle memory.]\n[[;#6e7681;]Type \'help\' (without :) for actual commands.]'; },
-          'set nu': function() { return '[[;#6e7681;]Line numbers? In a terminal? You rebel.]'; },
-          'set nonumber': function() { return '[[;#6e7681;]Line numbers were never on. Well played.]'; },
-          '%s/bug/feature/g': function() { return '[[;#3fb950;]42 substitutions on 42 lines.] [[;#6e7681;]All bugs are now features.]'; },
-          'visual': function() { return '[[;#d29922;]VISUAL mode:] [[;#6e7681;]just kidding, select text with your mouse like everyone else.]'; }
+          'wq': function() { self.echo('[[;#3fb950;]Buffer saved.] [[;#8b949e;](just kidding, nothing to save)]'); setTimeout(function() { window.location.href = '/'; }, 1000); },
+          'w': function() { return '[[;#d29922;]E212: Can\'t open file for writing] [[;#8b949e;](this is a read-only universe)]'; },
+          'x': function() { self.echo('[[;#3fb950;]Buffer saved.] [[;#8b949e;](just kidding)]'); setTimeout(function() { window.location.href = '/'; }, 1000); },
+          'help': function() { return '[[;#58a6ff;]VIM - Vi IMproved]\n\n[[;#8b949e;]This is not Vim. But I appreciate the muscle memory.]\n[[;#8b949e;]Type \'help\' (without :) for actual commands.]'; },
+          'set nu': function() { return '[[;#8b949e;]Line numbers? In a terminal? You rebel.]'; },
+          'set nonumber': function() { return '[[;#8b949e;]Line numbers were never on. Well played.]'; },
+          '%s/bug/feature/g': function() { return '[[;#3fb950;]42 substitutions on 42 lines.] [[;#8b949e;]All bugs are now features.]'; },
+          'visual': function() { return '[[;#d29922;]VISUAL mode:] [[;#8b949e;]just kidding, select text with your mouse like everyone else.]'; }
         };
         const fullVcmd = vcmd + (args.length ? ' ' + args.join(' ') : '');
         if (vimCommands[fullVcmd]) {
