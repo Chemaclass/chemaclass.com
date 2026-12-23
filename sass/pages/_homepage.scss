@@ -213,6 +213,9 @@ main:has(.homepage-container) #scroll-to-top {
     overflow: hidden;
     padding: 0 0 1.5rem;
 
+    // Only the image may take a cell of the phone grid.
+    picture { display: contents; }
+    source { display: none; }
     h3, p { margin-inline: 1.25rem; }
     &:hover h3 { color: var(--accent-color); }
   }

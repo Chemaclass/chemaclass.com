@@ -75,7 +75,11 @@
             <a href="{{ post.permalink }}" class="start-here__card">
                 {% if post.extra.static_thumbnail and not post.extra.static_thumbnail is matching(pat="^http[s]?://") %}
                 {% set cover = resize_image(path=post.extra.static_thumbnail | trim_start(pat="/"), width=640, height=320, op="fill", quality=78, format="webp") %}
-                <img class="start-here__cover" src="{{ cover.url }}" width="640" height="320" alt="" decoding="async">
+                {% set cover_phone = resize_image(path=post.extra.static_thumbnail | trim_start(pat="/"), width=256, height=256, op="fill", quality=75, format="webp") %}
+                <picture>
+                    <source media="(max-width: 600px)" srcset="{{ cover_phone.url }}" width="256" height="256">
+                    <img class="start-here__cover" src="{{ cover.url }}" width="640" height="320" alt="" loading="lazy" decoding="async">
+                </picture>
                 {% endif %}
                 <h3>{{ post.title }}</h3>
                 {% if post.extra.subtitle %}<p class="start-here__subtitle">{{ post.extra.subtitle }}</p>{% endif %}
