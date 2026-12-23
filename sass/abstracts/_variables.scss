@@ -2,6 +2,9 @@
 // Names predate the redesign; components read them, so the values changed and
 // the names stayed. New code prefers the --color-*, --font-* and --radius-* tokens.
 :root {
+    // Native parts (scrollbars, selects, autofill) follow the theme.
+    color-scheme: light;
+
     --link-color: var(--accent-color);
 
     --accent-color: #1e4470;
@@ -78,53 +81,59 @@
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.theme-dark {
-    --accent-color: #8db4e2;
-    --accent-color-light: #b5cdea;
-    --accent-overlay-color: #a9c7ea;
-    --accent-ink: #0f141a;
+// Screens only: paper is white, so a page printed from the dark theme (the CV's
+// Download PDF button prints) must keep dark text.
+@media screen {
+  .theme-dark {
+      color-scheme: dark;
 
-    --color-brass: #d6a957;
-    --color-brass-text: #e2be78;
-    --color-brass-on-accent: #e2be78;
-    --color-on-accent-muted: #c3d0de;
+      --accent-color: #8db4e2;
+      --accent-color-light: #b5cdea;
+      --accent-overlay-color: #a9c7ea;
+      --accent-ink: #0f141a;
 
-    --body-bg: #0f141a;
-    --body-bg-rgb: 15, 20, 26;
-    --body-color: #e3e8ec;
-    --heading-color: #f3f5f7;
-    --surface: #172029;
-    --preview-divider-color: #26313c;
-    --rule-strong: #c9d2da;
-    --table-bg-even: #172029;
-    --table-border-bottom: #2f3b47;
+      --color-brass: #d6a957;
+      --color-brass-text: #e2be78;
+      --color-brass-on-accent: #e2be78;
+      --color-on-accent-muted: #c3d0de;
 
-    --color-subtitle: #9aa6b2;
+      --body-bg: #0f141a;
+      --body-bg-rgb: 15, 20, 26;
+      --body-color: #e3e8ec;
+      --heading-color: #f3f5f7;
+      --surface: #172029;
+      --preview-divider-color: #26313c;
+      --rule-strong: #c9d2da;
+      --table-bg-even: #172029;
+      --table-border-bottom: #2f3b47;
 
-    --color-read: #22c55e;
-    --color-saved: #f59e0b;
-    --color-danger: #f87171;
+      --color-subtitle: #9aa6b2;
 
-    --search-input-bg: #172029;
-    --search-bg-selected-item: #1d2833;
-    --search-bg-results: var(--body-bg);
-    --search-input-color: #e3e8ec;
-    --search-category: #f3f5f7;
-    --search-items-divider: #26313c;
-    --search-result-count: #8b97a3;
+      --color-read: #22c55e;
+      --color-saved: #f59e0b;
+      --color-danger: #f87171;
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(0, 0, 0, 0.2);
-    --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
-    --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.4);
-    --shadow-book: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px rgba(0, 0, 0, 0.45);
+      --search-input-bg: #172029;
+      --search-bg-selected-item: #1d2833;
+      --search-bg-results: var(--body-bg);
+      --search-input-color: #e3e8ec;
+      --search-category: #f3f5f7;
+      --search-items-divider: #26313c;
+      --search-result-count: #8b97a3;
 
-    --selection-bg: rgba(141, 180, 226, 0.25);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 40px rgba(0, 0, 0, 0.4);
+      --shadow-book: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px rgba(0, 0, 0, 0.45);
+
+      --selection-bg: rgba(141, 180, 226, 0.25);
+  }
 }
 
 // The navy band (open source, pricing highlight, talks CTA) stays navy in both
 // themes; in dark mode it lifts slightly so it still reads as a band.
 :root { --band-bg: #1e4470; }
-.theme-dark { --band-bg: #1a3557; }
+@media screen { .theme-dark { --band-bg: #1a3557; } }
 
 $max-width-navbar: 1312px;
 $max-width: 1312px;
