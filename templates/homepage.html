@@ -151,6 +151,7 @@
             {% for reading in readings.pages[:4] %}
             <li>
                 <a href="{{ reading.permalink }}" class="shelf-book latest-card" data-from="{{ reading.date }}">
+                    <span class="shelf-book__frame">
                     {% if reading.extra.static_thumbnail %}
                         {% if reading.extra.static_thumbnail is matching(pat="^http[s]?://") %}
                         <img class="book-cover shelf-book__cover" src="{{ reading.extra.static_thumbnail | safe }}" alt="" loading="lazy" decoding="async" />
@@ -159,10 +160,13 @@
                         <img class="book-cover shelf-book__cover" src="{{ cover.url }}" alt="" width="240" height="368" loading="lazy" decoding="async" />
                         {% endif %}
                     {% endif %}
+                        {# reading-streak.js puts the "Read" pill here. #}
+                        <span class="shelf-book__state latest-date"></span>
+                    </span>
                     <div class="shelf-book__text">
                         <h3 class="shelf-book__title">{{ reading.title }}</h3>
                         {% if reading.extra.author %}<span class="shelf-book__author">{{ reading.extra.author }}</span>{% endif %}
-                        {% if reading.description %}<span class="shelf-book__blurb latest-date">{{ reading.description | split(pat=". ") | first | trim_end(pat=".") }}.</span>{% endif %}
+                        {% if reading.description %}<span class="shelf-book__blurb">{{ reading.description | split(pat=". ") | first | trim_end(pat=".") }}.</span>{% endif %}
                     </div>
                 </a>
             </li>
