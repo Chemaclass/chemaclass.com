@@ -653,19 +653,17 @@
                   <path d="m19.07 4.93-1.41 1.41"></path>
                 </svg>
               </button>
-              {% if current_path is defined %}
+              {# No translation, no twin page: send the reader to the other language's home instead of a 404. #}
+              {% set lang_label = "ES" %}{% set lang_href = "/es/" %}{% set lang_title = trans(key="lang_switch_home_title", lang=lang) %}
+              {% if lang == "es" %}{% set lang_label = "EN" %}{% set lang_href = "/" %}{% endif %}
+              {% if current_path is defined and has_translation %}
                 {% if lang == "es" %}
-                  <a href="{{ current_path | replace(from='/es/', to='/') }}" class="lang-switch" title="{{ trans(key="lang_switch_en_title", lang=lang) }}">EN</a>
+                  {% set lang_href = current_path | replace(from="/es/", to="/") %}{% set lang_title = trans(key="lang_switch_en_title", lang=lang) %}
                 {% else %}
-                  <a href="/es{{ current_path }}" class="lang-switch" title="{{ trans(key="lang_switch_es_title", lang=lang) }}">ES</a>
-                {% endif %}
-              {% else %}
-                {% if lang == "es" %}
-                  <a href="/" class="lang-switch" title="{{ trans(key="lang_switch_en_title", lang=lang) }}">EN</a>
-                {% else %}
-                  <a href="/es/" class="lang-switch" title="{{ trans(key="lang_switch_es_title", lang=lang) }}">ES</a>
+                  {% set lang_href = "/es" ~ current_path %}{% set lang_title = trans(key="lang_switch_es_title", lang=lang) %}
                 {% endif %}
               {% endif %}
+              <a href="{{ lang_href }}" class="lang-switch" title="{{ lang_title }}">{{ lang_label }}</a>
             </div>
           </div>
           <button type="button" class="search-trigger" data-search-trigger aria-controls="search-dialog" title="{{ trans(key='search_toggle_title', lang=lang) }}" aria-label="{{ trans(key='search_toggle_title', lang=lang) }}">

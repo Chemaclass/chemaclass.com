@@ -369,13 +369,9 @@ document.addEventListener('DOMContentLoaded', function() {
     // "i" - Toggle language (i18n)
     if (e.key === 'i') {
       e.preventDefault();
-      var currentPath = window.location.pathname;
-      var isSpanish = currentPath.startsWith('/es/');
-      if (isSpanish) {
-        window.location.href = currentPath.replace(/^\/es\//, '/');
-      } else {
-        window.location.href = '/es' + currentPath;
-      }
+      // The header link knows which pages have no translation.
+      var langSwitch = document.querySelector('.lang-switch');
+      if (langSwitch) window.location.href = langSwitch.href;
       return;
     }
 
