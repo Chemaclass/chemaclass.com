@@ -1,6 +1,25 @@
 // Shared building blocks of the editorial design. Page partials compose these
 // instead of restyling the same eyebrow, title or section rule each time.
 
+// Phone: one row that scrolls sideways and runs off both screen edges, so the
+// cut-off item shows there is more.
+@mixin scroll-row($gap) {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: $gap;
+  // Scrolling clips every side, so leave room for focus rings and shadows. The
+  // matching margins keep the row where it was.
+  padding: 6px var(--gutter) 12px;
+  margin: -6px calc(-1 * var(--gutter)) -12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+  > * { flex-shrink: 0; scroll-snap-align: start; }
+}
+
 // Small uppercase label above a title.
 .eyebrow {
   display: block;

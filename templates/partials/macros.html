@@ -133,6 +133,18 @@ data-hl-save="{{ trans(key='highlight_save', lang=lang) }}"
 {% if lang == "es" %}{{ date | date(format="MMM y", locale="es_ES") }}{% else %}{{ date | date(format="%b %Y") }}{% endif %}
 {%- endcomponent month_year %}
 
+{# Row of pills that jump to each `#year-<year>` block of a long list. #}
+{% component year_nav(years, lang) -%}
+<div class="browse-nav__row">
+  <span class="eyebrow" id="year-nav-label">{{ trans(key="jump_to_year", lang=lang) }}</span>
+  <ul class="browse-nav__links" role="list" aria-labelledby="year-nav-label">
+    {% for year in years %}
+    <li><a class="pill" href="#year-{{ year }}">{{ year }}</a></li>
+    {% endfor %}
+  </ul>
+</div>
+{%- endcomponent year_nav %}
+
 {# Build language-aware path #}
 {% component lang_path(path, lang) -%}
 {% if lang == "es" %}/es{{ path }}{% else %}{{ path }}{% endif %}

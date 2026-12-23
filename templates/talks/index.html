@@ -18,6 +18,10 @@
     | replace(from="(<a ", to="[<a ") | replace(from="</a>)", to="</a>]")
     | replace(from="[<a ", to="<a class=\"pill\" ") | replace(from="</a>]", to="</a>") -%}
   {%- set years = tl | split(pat="<h2 ") -%}
+  {%- set_global year_names = [] -%}
+  {%- for chunk in years[1:] -%}
+    {%- set_global year_names = [...year_names, chunk | split(pat='"') | nth(n=1)] -%}
+  {%- endfor -%}
   <div class="talks-page">
     <header class="page-hero">
       <div class="page-hero__text">
@@ -48,13 +52,17 @@
     </section>
     {% endif %}
 
+    <nav class="browse-nav" aria-label="{{ trans(key='browse_label', lang=lang) }}">
+      {{ <year_nav years={year_names} lang={lang} /> }}
+    </nav>
+
     <section class="talks-timeline" aria-label="{{ trans(key='talks_timeline', lang=lang) }}">
       {% for chunk in years[1:] %}
         {%- set parts = chunk | split(pat="</h2>") -%}
         {%- set year = parts | first | split(pat='"') | nth(n=1) -%}
         {%- set body = parts[1:] | join(sep="</h2>") | replace(from="<hr />", to="") -%}
         {%- set event_count = (body | split(pat="talk-when") | length) - 1 -%}
-        <div class="year-block">
+        <div class="year-block" id="year-{{ year }}">
           <div class="year-block__label">
             <h2 class="year-block__year" id="{{ year }}">{{ year }}</h2>
             <span class="year-block__meta">{{ trans(key=("talks_event" if event_count == 1 else "talks_events"), lang=lang) | replace(from="{n}", to=event_count ~ "") }}</span>

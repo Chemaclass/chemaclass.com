@@ -24,6 +24,7 @@
 @import "components/buttons";
 @import "components/dialog";
 @import "components/tables";
+@import "components/browse-nav";
 @import "components/interactive-list";
 // talks/post.html loads this bundle and also loads static/highlights.js, whose
 // container selectors include .talk-single__content. Without this import the

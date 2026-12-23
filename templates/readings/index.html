@@ -33,6 +33,10 @@
       </div>
     </header>
 
+    <nav class="browse-nav" aria-label="{{ trans(key='browse_label', lang=lang) }}">
+      {{ <year_nav years={seen_years} lang={lang} /> }}
+    </nav>
+
     <div class="blog-list">
       {% if pinned_posts | length > 0 %}
       <section class="year-block">

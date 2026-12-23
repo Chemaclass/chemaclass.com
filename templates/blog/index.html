@@ -55,10 +55,10 @@
     </section>
     {% endif %}
 
-    <nav class="blog-browse" aria-label="{{ trans(key='browse_by_series', lang=lang) }}">
-      <div class="blog-browse__row">
+    <nav class="browse-nav" aria-label="{{ trans(key='browse_label', lang=lang) }}">
+      <div class="browse-nav__row">
         <span class="eyebrow">{{ trans(key="browse_by_series", lang=lang) }}</span>
-        <div class="blog-browse__links">
+        <div class="browse-nav__links">
           {% for key in ["ai", "craftsmanship", "leadership", "agile"] %}
             {% set conf = config.extra.series[key] %}
             <a class="pill" href="{{ series_url }}{{ key }}/">{% if lang == "es" %}{{ conf.title_es }}{% else %}{{ conf.title }}{% endif %}</a>
@@ -66,14 +66,7 @@
         </div>
       </div>
       {% if seen_years | length > 1 %}
-      <div class="blog-browse__row year-nav">
-        <span class="eyebrow year-nav__label">{{ trans(key="jump_to_year", lang=lang) }}</span>
-        <ul class="blog-browse__links year-nav__list">
-          {% for year in seen_years %}
-            <li><a class="pill year-nav__link" href="#year-{{ year }}">{{ year }}</a></li>
-          {% endfor %}
-        </ul>
-      </div>
+      {{ <year_nav years={seen_years} lang={lang} /> }}
       {% endif %}
     </nav>
 

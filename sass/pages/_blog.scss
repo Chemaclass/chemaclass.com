@@ -1,35 +1,13 @@
-.blog-browse {
-  display: grid;
-  gap: 1.25rem;
-  margin-bottom: clamp(48px, 6vw, 80px);
+// Phone: the four starter posts share one row, so the newest post starts one screen down, not two.
+.blog-index .start-here {
+  @media (max-width: $breakpoint-phone) {
+    margin-bottom: 2rem;
 
-  &__row {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 0.75rem 64px;
-    align-items: baseline;
-  }
+    .section-head { margin-bottom: 1rem; }
 
-  &__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
+    &__grid { @include scroll-row(0.75rem); }
 
-  .pill {
-    min-height: 40px;
-    font-size: 0.875rem;
-    padding: 0.375rem 1rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  @media (max-width: $breakpoint-tablet) {
-    &__row {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    &__card { width: min(72vw, 280px); }
   }
 }
 
@@ -179,6 +157,9 @@
     &__thumbnail {
       aspect-ratio: 1;
     }
+
+    // The subtitle says it in one line; the summary fills in when there is none.
+    &__subtitle ~ &__summary { display: none; }
 
     &__summary {
       display: -webkit-box;
