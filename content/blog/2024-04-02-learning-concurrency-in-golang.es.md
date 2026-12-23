@@ -6,7 +6,7 @@ draft = false
 tags = [ "software", "software-design", "clean-code" ]
 [extra]
 subtitle = "Un emulador de carreras de caballos explicado paso a paso"
-static_thumbnail = "/images/blog/2024-04-02/cover.webp"
+static_thumbnail = "/images/blog/2024-04-02/cover-full.webp"
 related_posts = [
   "blog/2023-12-30-great-engineering.md",
   "blog/2020-04-07-the-art-of-testing.md",

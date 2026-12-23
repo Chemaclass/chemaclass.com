@@ -6,7 +6,7 @@ tags = [ "leadership", "team-management", "productivity", "agile" ]
 [extra]
 tldr = "El Red Work ejecuta, el Blue Work piensa. Un equipo necesita ambos, y el lenguaje que usa el líder decide a qué modo se invita a la sala."
 subtitle = "Gestionando los dos tipos de trabajo"
-static_thumbnail = "/images/blog/2021-10-21/cover.webp"
+static_thumbnail = "/images/blog/2021-10-21/cover-full.webp"
 related_posts = [
   "blog/2022-09-25-the-beauty-of-leadership.md",
   "blog/2023-02-27-great-leadership.md",

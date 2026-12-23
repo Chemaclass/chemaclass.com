@@ -6,7 +6,7 @@ tags = [ "leadership", "team-management", "productivity", "agile" ]
 [extra]
 tldr = "Red Work executes, Blue Work thinks. A team needs both, and the language a leader uses decides which mode the room is invited into."
 subtitle = "Managing the two kinds of work"
-static_thumbnail = "/images/blog/2021-10-21/cover.webp"
+static_thumbnail = "/images/blog/2021-10-21/cover-full.webp"
 related_posts = [
   "blog/2022-09-25-the-beauty-of-leadership.md",
   "blog/2023-02-27-great-leadership.md",

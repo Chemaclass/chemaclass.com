@@ -137,7 +137,7 @@ Esto importa para quienes viven bajo gobiernos opresivos, enfrentan presión pol
 
 Estos no son casos extremos:
 
-<div class="interactive-list" data-component="interactive-list" style="--interactive-list-nav-height: 450px;">
+<div class="interactive-list" data-component="interactive-list" style="--interactive-list-nav-height: 490px;">
   <div class="interactive-list__container">
     <nav class="interactive-list__nav" role="tablist" aria-label="Historias reales">
       <button class="interactive-list__tab active" role="tab" aria-selected="true" data-target="wikileaks">
@@ -314,7 +314,7 @@ Estos no son casos extremos:
       </div>
       <div class="interactive-list__panel" role="tabpanel" id="panel-remittances">
         <div class="interactive-list__content">
-          <p>Los trabajadores migrantes envían $700 mil millones a casa cada año. Los servicios tradicionales como Western Union toman 6-10% en comisiones. Para un trabajador enviando $200, eso son $20 que desaparecen. Dinero que su familia necesita desesperadamente. <br> <br>Bitcoin y [Lightning Network](/es/blog/run-your-ln-node/) transfieren valor a través de fronteras por centavos, liquidando en minutos en lugar de días. Empresas como Bitso procesaron $8 mil millones en remesas crypto en 2023. Transferencias más baratas significan más comida en la mesa.</p>
+          <p>Los trabajadores migrantes envían $700 mil millones a casa cada año. Los servicios tradicionales como Western Union toman 6-10% en comisiones. Para un trabajador enviando $200, eso son $20 que desaparecen. Dinero que su familia necesita desesperadamente. <br> <br>Bitcoin y <a href="/es/blog/run-your-ln-node/">Lightning Network</a> transfieren valor a través de fronteras por centavos, liquidando en minutos en lugar de días. Empresas como Bitso procesaron $8 mil millones en remesas crypto en 2023. Transferencias más baratas significan más comida en la mesa.</p>
         </div>
         <a href="https://www.coindesk.com/consensus-magazine/2023/04/17/send-globally-crypto-remittance-service" class="interactive-list__link" target="_blank" rel="noopener">Leer artículo completo →</a>
       </div>

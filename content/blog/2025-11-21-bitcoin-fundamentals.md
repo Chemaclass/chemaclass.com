@@ -137,7 +137,7 @@ This matters for people living under oppressive governments, facing political pr
 
 These aren't edge cases:
 
-<div class="interactive-list" data-component="interactive-list" style="--interactive-list-nav-height: 450px;">
+<div class="interactive-list" data-component="interactive-list" style="--interactive-list-nav-height: 490px;">
   <div class="interactive-list__container">
     <nav class="interactive-list__nav" role="tablist" aria-label="Real Stories">
       <button class="interactive-list__tab active" role="tab" aria-selected="true" data-target="wikileaks">
@@ -314,7 +314,7 @@ These aren't edge cases:
       </div>
       <div class="interactive-list__panel" role="tabpanel" id="panel-remittances">
         <div class="interactive-list__content">
-          <p>Migrant workers send $700 billion home every year. Traditional services like Western Union take 6-10% in fees. For a worker sending $200, that's $20 gone. Money their family desperately needs. <br> <br>Bitcoin and [Lightning Network](/blog/run-your-ln-node/) transfer value across borders for cents, settling in minutes instead of days. Companies like Bitso processed $8 billion in crypto remittances in 2023. Cheaper transfers mean more food on the table.</p>
+          <p>Migrant workers send $700 billion home every year. Traditional services like Western Union take 6-10% in fees. For a worker sending $200, that's $20 gone. Money their family desperately needs. <br> <br>Bitcoin and <a href="/blog/run-your-ln-node/">Lightning Network</a> transfer value across borders for cents, settling in minutes instead of days. Companies like Bitso processed $8 billion in crypto remittances in 2023. Cheaper transfers mean more food on the table.</p>
         </div>
         <a href="https://www.coindesk.com/consensus-magazine/2023/04/17/send-globally-crypto-remittance-service" class="interactive-list__link" target="_blank" rel="noopener">Read full article →</a>
       </div>

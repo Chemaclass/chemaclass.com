@@ -205,7 +205,7 @@ Este script significa que se requieren 2 de 3 claves públicas proporcionadas pa
 
 <div class="status warning-orange">
 <b>NOTA</b>: Hay una rareza en la ejecución de CHECKMULTISIG.
-<small><a href="#hay-una-rareza-en-la-ejecución-de-checkmultisig-arriba">Ver nota al final.</a></small>
+<small><a href="#hay-una-rareza-en-la-ejecucion-de-checkmultisig-arriba">Ver nota al final.</a></small>
 </div>
 
 ---
