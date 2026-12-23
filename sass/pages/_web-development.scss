@@ -40,6 +40,8 @@
     margin: 0;
     color: var(--color-subtitle);
     font-size: 0.9375rem;
+
+    &:hover { border: 0; text-decoration: underline; text-underline-offset: 4px; }
   }
 }
 
@@ -57,7 +59,9 @@
   font-size: 0.9375rem;
   line-height: 1.5;
 
-  i { flex-shrink: 0; }
+  // The icon stays beside the text when the text wraps.
+  > i { flex-shrink: 0; align-self: flex-start; margin-top: 0.25rem; }
+  > span { max-width: calc(100% - 2rem); }
 
   &__link {
     margin-left: auto;

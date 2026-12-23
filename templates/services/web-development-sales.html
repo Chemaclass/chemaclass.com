@@ -377,7 +377,7 @@
         <label for="quote-need">{{ t.form.need[lang] | safe }}</label>
         <textarea id="quote-need" name="need" rows="5" maxlength="2000" required placeholder="{{ t.form.need_placeholder[lang] | safe }}"></textarea>
       </div>
-      <button class="sales-button sales-button--primary sales-button--full" type="submit">{{ t.form.submit[lang] | safe }} <i class="fa-solid fa-envelope" aria-hidden="true"></i></button>
+      <button class="sales-button sales-button--primary sales-button--full" type="submit" data-quote-submit>{{ t.form.submit[lang] | safe }} <i class="fa-solid fa-envelope" aria-hidden="true"></i></button>
       <p class="sales-quote-form__note"><i class="fa-solid fa-lock" aria-hidden="true"></i> {{ t.form.privacy[lang] | safe }}</p>
       <p class="sales-quote-form__alternative">{{ t.form.direct[lang] | safe }} <a href="mailto:web@chemaclass.com">web@chemaclass.com</a></p>
     </form>
@@ -452,6 +452,7 @@
     const startAutoplay = function () {
       stopAutoplay();
       if (slides.length < 2 || stillMotion.matches || document.hidden) return;
+      if (showcase.matches(':hover') || showcase.querySelector(':focus-visible')) return;
       autoplay = window.setInterval(function () { showProject(current + 1, false); }, AUTOPLAY_MS);
     };
 
@@ -492,8 +493,18 @@
   });
 
   if (form) {
-    const submit = form.querySelector('button[type="submit"]');
+    // Not by type="submit": the minifier drops that attribute because it is the default.
+    const submit = form.querySelector('[data-quote-submit]');
     const accessKey = form.dataset.quoteKey;
+
+    // Back returns this page as it was left: button off, still saying "Sending".
+    if (submit) {
+      const label = submit.innerHTML;
+      window.addEventListener('pageshow', function () {
+        submit.disabled = false;
+        submit.innerHTML = label;
+      });
+    }
 
     form.addEventListener('submit', function (event) {
       // No key configured: fall back to the mail client rather than posting
@@ -542,10 +553,12 @@
       heroVisible = entries[0].isIntersecting;
       renderSticky();
     }, { threshold: 0.05 }).observe(hero);
+    // The endless top margin counts the form as reached once it has scrolled past;
+    // otherwise the button comes back over the footer links.
     new IntersectionObserver(function (entries) {
       quoteVisible = entries[0].isIntersecting;
       renderSticky();
-    }, { threshold: 0.1 }).observe(quote);
+    }, { rootMargin: '99999px 0px 0px', threshold: 0.1 }).observe(quote);
   }
 })();
 </script>
