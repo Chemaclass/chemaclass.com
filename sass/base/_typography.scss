@@ -142,6 +142,15 @@ pre {
   box-shadow: var(--shadow-sm);
 }
 
+// Zola writes `color-scheme: light dark` on every code block, which follows the
+// system. Inheriting makes the block follow the page, toggle included.
+.giallo {
+  color-scheme: inherit !important;
+
+  // The dark code theme prints comments at 3:1.
+  span[style*="6a737d" i] { color: var(--color-subtitle) !important; }
+}
+
 // A link inside running text: the underline tells it apart without its color.
 @mixin text-link {
   color: var(--accent-color);

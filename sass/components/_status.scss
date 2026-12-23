@@ -1,46 +1,18 @@
-// General styles for status divs
+// Note boxes in posts: a tinted panel with a colored edge, readable in both themes.
 .status {
+  --tone: var(--accent-color);
+
   padding: 1rem 1.25rem;
-  color: white;
   margin-bottom: 1rem;
-  border-radius: var(--radius-sm);
-}
+  border-left: 3px solid var(--tone);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: color-mix(in srgb, var(--tone) 10%, var(--surface));
+  color: var(--body-color);
 
-// Specific styles for different statuses
-.info {
-  background-color: var(--color-info);
-}
+  &.success { --tone: var(--color-read); }
+  &.warning-yellow,
+  &.warning-orange { --tone: var(--color-saved); }
+  &.error { --tone: var(--color-danger); }
 
-.success {
-  background-color: var(--color-success);
-}
-
-.warning-yellow {
-  background-color: var(--color-warning-yellow);
-  color: black;
-}
-
-.warning-orange {
-  background-color: var(--color-warning-orange);
-}
-
-.error {
-  background-color: var(--color-error);
-}
-
-.info-alt {
-  background-color: var(--color-info-alt);
-}
-
-.neutral {
-  background-color: var(--color-neutral);
-  color: white;
-}
-
-.primary {
-  background-color: var(--color-primary);
-}
-
-.secondary {
-  background-color: var(--color-secondary);
+  a { @include text-link; }
 }

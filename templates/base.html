@@ -8,25 +8,43 @@
 <!DOCTYPE html>
 <html lang="{{ lang }}">
   <head>
+    <meta charset="utf-8" />
+    <meta name="theme-color" content="{{ config.extra.theme_color }}" />
     <script>
-      // Apply theme immediately to prevent flash
+      // Runs before the first paint, so a dark page never flashes white.
       (function() {
-        if (localStorage.theme === 'dark') {
-          document.documentElement.classList.add('theme-dark');
-          document.documentElement.setAttribute('color-theme', 'dark');
-        } else {
-          document.documentElement.setAttribute('color-theme', 'light');
-        }
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        let choice;
+        window.updateTheme = function() {
+          // A browser set to block storage throws here; the choice then lasts for this page.
+          try { choice = localStorage.theme || choice; } catch (e) {}
+          // The reader's own choice wins; until they make one, follow the system.
+          const dark = choice ? choice === 'dark' : systemDark.matches;
+          document.documentElement.classList.toggle('theme-dark', dark);
+          document.documentElement.setAttribute('color-theme', dark ? 'dark' : 'light');
+          document.querySelector('meta[name="theme-color"]').content = dark ? '{{ config.extra.theme_color_dark }}' : '{{ config.extra.theme_color }}';
+        };
+        window.setTheme = function(theme) {
+          choice = theme;
+          try { localStorage.theme = theme; } catch (e) {}
+          const pressed = document.activeElement?.closest('#light-mode, #dark-mode');
+          updateTheme();
+          // The pressed button hides itself, so its twin takes the focus.
+          if (pressed) document.getElementById(theme + '-mode').focus();
+        };
+        updateTheme();
+        systemDark.addEventListener('change', updateTheme);
+        // The choice can change in another tab, or on a later page before Back.
+        window.addEventListener('storage', updateTheme);
+        window.addEventListener('pageshow', updateTheme);
       })();
     </script>
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
-    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
 
-    <meta name="theme-color" content="{{ config.extra.accent }}" />
     <meta name="author" content="{{ config.author }}">
     {# One robots directive per page, and exactly one. Pages that want to stay out
        of the index (the reading profile, the 404) used to add a second meta from
@@ -635,12 +653,12 @@
                   <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
                 </svg>
               </a>
-              <button id="light-mode" onclick="toDarkMode()" title="{{ trans(key="search_light_title", lang=lang) }}" aria-label="{{ trans(key="search_light_title", lang=lang) }}">
+              <button id="light-mode" onclick="setTheme('dark')" title="{{ trans(key="search_light_title", lang=lang) }}" aria-label="{{ trans(key="search_light_title", lang=lang) }}">
                 <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--body-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
                 </svg>
               </button>
-              <button id="dark-mode" onclick="toLightMode()" title="{{ trans(key="search_dark_title", lang=lang) }}" aria-label="{{ trans(key="search_dark_title", lang=lang) }}">
+              <button id="dark-mode" onclick="setTheme('light')" title="{{ trans(key="search_dark_title", lang=lang) }}" aria-label="{{ trans(key="search_dark_title", lang=lang) }}">
                 <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--body-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="4"></circle>
                   <path d="M12 2v2"></path>
@@ -825,35 +843,16 @@
 
     <script>
       // Inlined rather than a separate file, to save a request on every page.
-      window.toDarkMode = function() {
-        localStorage.theme = "dark";
-        localStorage.setItem('preference-theme', "theme-dark");
-        window.updateTheme();
-      }
-      window.toLightMode = function() {
-        localStorage.theme = "light";
-        localStorage.setItem('preference-theme', "theme-light");
-        window.updateTheme();
-      }
-      function updateTheme() {
-        if (localStorage.theme === 'dark') {
-          document.documentElement.classList.add('theme-dark');
-          document.documentElement.setAttribute('color-theme', 'dark');
-        } else {
-          document.documentElement.classList.remove('theme-dark');
-          document.documentElement.setAttribute('color-theme', 'light');
-        }
-      }
-      updateTheme();
 
       // Keyboard shortcut: D to toggle theme
       document.addEventListener('keydown', function(e) {
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) return;
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+        if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+        // The 404 prompt and the game use this key themselves.
+        if (window.disableGlobalShortcuts || document.querySelector('.si-dialog[open]')) return;
         if (e.key === 'd' || e.key === 'D') {
           e.preventDefault();
-          const isDark = document.documentElement.classList.contains('theme-dark');
-          isDark ? toLightMode() : toDarkMode();
+          setTheme(document.documentElement.classList.contains('theme-dark') ? 'light' : 'dark');
         }
       });
     </script>

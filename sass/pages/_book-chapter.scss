@@ -1,5 +1,10 @@
 // Book chapter pages: the reading view for content/books/**
 
+// Pencil on white paper: softer on a dark screen.
+@media screen {
+  .theme-dark .book-chapter__content img { filter: brightness(0.85); }
+}
+
 .book-chapter {
   &__back {
     display: flex;

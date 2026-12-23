@@ -341,6 +341,11 @@
   flex-shrink: 0;
 }
 
+// The Phel logo is a thin dark purple line drawing.
+@media screen {
+  .theme-dark :is(.cv-project__icon, .sponsor-project__icon) [stroke="#512da8"] { stroke: var(--accent-color); }
+}
+
 .cv-talks {
   list-style: none;
   margin: 0;

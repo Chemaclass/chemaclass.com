@@ -411,7 +411,10 @@ profile_small = "icon.jpg"
 profile_large = "profile.jpg"
 default_og_image = "profile.jpg"
 
-accent = "#2d5a8e"
+# Colour of the browser bar on phones. Same values as --body-bg in
+# sass/abstracts/_variables.scss, so the bar and the page read as one.
+theme_color = "#f3f5f6"
+theme_color_dark = "#0f141a"
 
 repo_content_url = "https://github.com/Chemaclass/chemaclass.com/edit/main/content/"
 

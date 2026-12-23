@@ -114,6 +114,11 @@
   :where(strong) { color: var(--heading-color); }
 }
 
+// White drawings and screenshots glare on a dark page. Screens only: paper is white.
+@media screen {
+  .theme-dark :is(.blog-post__hero, .blog-post__content) img { filter: brightness(0.85); }
+}
+
 // Back link and post actions above the header.
 .blog-post {
   min-width: 0;

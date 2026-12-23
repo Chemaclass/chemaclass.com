@@ -340,6 +340,10 @@
   }
 }
 
+@media screen {
+  .theme-dark .chapter-card__image img { filter: brightness(0.85); }
+}
+
 // Cover card (book cover as first grid item)
 .chapter-card--cover {
   pointer-events: none;
@@ -361,10 +365,10 @@
 // Special styling for prologue/index cards
 .chapter-card--special {
   .chapter-card__image--placeholder {
-    background: var(--accent-color);
+    background: var(--band-bg);
 
     i {
-      color: var(--accent-ink);
+      color: #ffffff;
       font-size: 3rem;
     }
   }

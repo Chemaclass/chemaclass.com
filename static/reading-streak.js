@@ -29,8 +29,7 @@
 //     namespaced under 'chemaclass:', and uses the RAW pathname (trailing
 //     slash kept, original case), so its keys never match the two maps above.
 //     profile.js export/import/reset does not cover it.
-//   'theme' ('dark' | 'light', the only one read) and 'preference-theme'
-//     ('theme-dark' | 'theme-light', written by base.html but never read).
+//   'theme' ('dark' | 'light', written by base.html once the reader picks one).
 // ---------------------------------------------------------------------------
 (function () {
   if (typeof window === 'undefined' || !window.localStorage) return;
