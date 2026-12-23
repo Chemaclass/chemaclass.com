@@ -62,7 +62,7 @@
       '.si-dialog { border: none; padding: 0; background: transparent; max-width: 90vw; max-height: 90vh; }',
       '.si-dialog::backdrop { background: rgba(0,0,0,0.85); }',
       '.si-dialog canvas { display: block; border-radius: 6px; image-rendering: pixelated; }',
-      '.si-dialog .si-hint { text-align: center; font-family: monospace; font-size: 11px; color: #555; margin-top: 6px; }'
+      '.si-dialog .si-hint { text-align: center; font-family: monospace; font-size: 11px; color: var(--color-on-accent-muted); margin-top: 6px; }'
     ].join('\n');
     document.head.appendChild(style);
 

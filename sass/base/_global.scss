@@ -8,6 +8,12 @@ html {
   }
 }
 
+// :where() adds no weight, so a component's own ring still wins.
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
 body {
   box-sizing: border-box;
   // .full-bleed bands use 100vw, which counts the scrollbar on desktop.

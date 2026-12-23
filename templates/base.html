@@ -614,10 +614,10 @@
           <span class="site-title">Chemaclass</span>
         </a>
 
-        <nav class="navbar">
+        <nav class="navbar" aria-label="{{ trans(key='menu_label', lang=lang) }}">
           {% set cp = current_path | default(value="/") %}
           {% set lp = "" %}{% if lang == "es" %}{% set lp = "/es" %}{% endif %}
-          <div class="nav-links">
+          <div class="nav-links" id="nav-links">
             {% for item in [["blog", "nav_blog"], ["readings", "nav_readings"], ["talks", "nav_talks"]] %}
               {% set href = lp ~ "/" ~ item[0] ~ "/" %}
               <a href="{{ href }}"{% if cp is starting_with(pat=href) %} class="nav-active" aria-current="page"{% endif %}>{{ trans(key=item[1], lang=lang) }}</a>
@@ -666,7 +666,7 @@
               <a href="{{ lang_href }}" class="lang-switch" title="{{ lang_title }}">{{ lang_label }}</a>
             </div>
           </div>
-          <button type="button" class="search-trigger" data-search-trigger aria-controls="search-dialog" title="{{ trans(key='search_toggle_title', lang=lang) }}" aria-label="{{ trans(key='search_toggle_title', lang=lang) }}">
+          <button type="button" class="search-trigger" data-search-trigger aria-controls="search-dialog" title="{{ trans(key='search_toggle_title', lang=lang) }}">
             <svg width="18" height="18" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
               <path d="m21 21-4.3-4.3"></path>
@@ -674,7 +674,7 @@
             <span class="search-trigger__label">{{ trans(key='search_toggle_title', lang=lang) }}</span>
             <kbd class="search-trigger__hint" data-search-hint aria-hidden="true">⌘K</kbd>
           </button>
-          <button class="hamburger" aria-label="{{ trans(key='menu_label', lang=lang) }}" aria-expanded="false" onclick="toggleMobileMenu(event)">
+          <button class="hamburger" aria-label="{{ trans(key='menu_label', lang=lang) }}" aria-expanded="false" aria-controls="nav-links" onclick="toggleMobileMenu(event)">
             <span></span>
             <span></span>
             <span></span>
@@ -778,7 +778,7 @@
 
         <nav class="page-footer__nav" aria-label="{{ trans(key='footer_label', lang=lang) }}">
           <div class="page-footer__col">
-            <h3 class="page-footer__col-title">{{ trans(key="footer_col_explore", lang=lang) }}</h3>
+            <h2 class="page-footer__col-title">{{ trans(key="footer_col_explore", lang=lang) }}</h2>
             <ul class="page-footer__list">
               <li><a href="{{ lp }}/blog/">{{ trans(key="nav_blog", lang=lang) }}</a></li>
               <li><a href="{{ lp }}/readings/">{{ trans(key="nav_readings", lang=lang) }}</a></li>
@@ -787,7 +787,7 @@
           </div>
 
           <div class="page-footer__col">
-            <h3 class="page-footer__col-title">{{ trans(key="footer_col_creative", lang=lang) }}</h3>
+            <h2 class="page-footer__col-title">{{ trans(key="footer_col_creative", lang=lang) }}</h2>
             <ul class="page-footer__list">
               <li><a href="{{ lp }}/talks/">{{ trans(key="nav_talks", lang=lang) }}</a></li>
               <li><a href="{{ lp }}/books/">{{ trans(key="nav_books", lang=lang) }}</a></li>
@@ -796,7 +796,7 @@
           </div>
 
           <div class="page-footer__col">
-            <h3 class="page-footer__col-title">{{ trans(key="footer_col_about", lang=lang) }}</h3>
+            <h2 class="page-footer__col-title">{{ trans(key="footer_col_about", lang=lang) }}</h2>
             <ul class="page-footer__list">
               <li><a href="{{ lp }}/cv/">{{ trans(key="nav_cv", lang=lang) }}</a></li>
               <li><a href="{{ lp }}/services/">{{ trans(key="nav_services", lang=lang) }}</a></li>
@@ -950,7 +950,6 @@
           <h4>{{ trans(key="shortcuts_actions", lang=lang) }}</h4>
           <div class="shortcuts-dialog__item"><kbd>/</kbd><kbd data-search-hint>⌘K</kbd><span>{{ trans(key="shortcuts_search", lang=lang) }}</span><small class="shortcuts-dialog__mnemonic">vim search</small></div>
           <div class="shortcuts-dialog__item"><kbd>d</kbd><span>{{ trans(key="shortcuts_theme", lang=lang) }}</span><small class="shortcuts-dialog__mnemonic">dark mode</small></div>
-          <div class="shortcuts-dialog__item"><kbd>t</kbd><span>{{ trans(key="shortcuts_toc", lang=lang) }}</span><small class="shortcuts-dialog__mnemonic">table of contents</small></div>
           <div class="shortcuts-dialog__item"><kbd>i</kbd><span>{{ trans(key="shortcuts_lang", lang=lang) }}</span><small class="shortcuts-dialog__mnemonic">i18n</small></div>
           <div class="shortcuts-dialog__item"><kbd>m</kbd><span>{{ trans(key="shortcuts_highlight", lang=lang) }}</span><small class="shortcuts-dialog__mnemonic">mark text</small></div>
         </div>

@@ -83,7 +83,9 @@
             {% endif %}
           </div>
           <div class="chapter-card__content">
-            <h3 class="chapter-card__title">{{ post.title }}</h3>
+            {# These cards come before the first year heading. #}
+            {% set level = "h3" %}{% if is_special %}{% set level = "h2" %}{% endif %}
+            <{{ level }} class="chapter-card__title">{{ post.title }}</{{ level }}>
             {% if is_special and post.extra.subtitle %}
               <span class="chapter-card__subtitle">{{ post.extra.subtitle }}</span>
             {% endif %}

@@ -70,6 +70,9 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+
+    // Nobody can see this link, so Tab should not stop on it.
+    .heading-anchor { display: none; }
   }
 
   > ul {

@@ -156,6 +156,8 @@
 
 // White sheet on the fog background.
 .sheet {
+  --focus-ring: var(--accent-color);
+
   background: var(--surface);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-md);
@@ -203,6 +205,8 @@
 
 // Navy band. Text inside is light in both themes.
 .band {
+  --focus-ring: #ffffff;
+
   background: var(--band-bg);
   color: #ffffff;
 

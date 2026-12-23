@@ -43,6 +43,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
+  min-height: 40px;
   text-decoration: none;
   flex-shrink: 0;
 
@@ -233,6 +234,8 @@
     padding-top: 0.625rem;
     padding-bottom: 0.625rem;
   }
+
+  .header-left { min-height: 44px; }
 
   .site-title { font-size: 1.3125rem; }
 

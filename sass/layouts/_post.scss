@@ -192,6 +192,9 @@
   }
 
   &__kicker {
+    // Taller tap area, same place in the line.
+    padding-block: 0.625rem;
+    margin-block: -0.625rem;
     color: var(--color-brass-text);
     font-weight: 600;
     text-decoration: none;

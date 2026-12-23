@@ -1,23 +1,3 @@
-// Theme toggle buttons
-#dark-mode,
-#light-mode {
-  display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  color: inherit;
-  line-height: 0;
-  align-items: center;
-  margin-right: 0;
-}
-
-html[color-theme=dark] #dark-mode,
-html[color-theme=light] #light-mode {
-  display: flex;
-}
-
-
 // Scroll to top button: same quiet pill as the search trigger.
 #scroll-to-top {
   position: fixed;
@@ -35,22 +15,18 @@ html[color-theme=light] #light-mode {
   color: var(--color-subtitle);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, transform 0.4s var(--ease-out-expo), opacity 0.4s var(--ease-out-expo);
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.4s var(--ease-out-expo), opacity 0.4s var(--ease-out-expo), visibility 0.4s;
 
   &:hover {
     color: var(--accent-color);
     border-color: var(--accent-color);
   }
 
-  &:focus-visible {
-    outline: 2px solid var(--accent-color);
-    outline-offset: 2px;
-  }
-
+  // visibility, not just opacity: otherwise Tab stops on a button nobody can see.
   &.hidden {
     opacity: 0;
+    visibility: hidden;
     transform: translateY(12px);
-    pointer-events: none;
   }
 
   &.show {
@@ -84,7 +60,7 @@ html[color-theme=light] #light-mode {
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
   &:hover { border-bottom: 1px solid var(--rule-strong); background: var(--surface); }
-  &:focus-visible { outline: 3px solid var(--accent-color); outline-offset: 3px; }
+  &:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 }
 
 .btn--primary,

@@ -25,6 +25,9 @@
     &:hover {
       background: var(--search-bg-selected-item);
     }
+
+    // The box clips what sticks out, so the ring goes inside.
+    &:focus-visible { outline-offset: -3px; }
   }
 
   &__icon {

@@ -49,6 +49,8 @@ h6 {
       color: var(--accent-color);
       border-bottom: none;
     }
+
+    &:focus-visible { opacity: 1; }
   }
 
   &:hover .heading-anchor {

@@ -121,6 +121,9 @@ window.toggleMobileMenu = function(e) {
   const isOpen = navbar.classList.toggle('open');
   hamburger.classList.toggle('open');
   hamburger.setAttribute('aria-expanded', isOpen);
+  // The links come before the button in the page, so Tab would walk past them.
+  // A click made with the keyboard has no pointer detail.
+  if (isOpen && e.detail === 0) navbar.querySelector('.nav-links a').focus();
 };
 
 // Close the burger panel when one of its links is tapped
@@ -131,6 +134,11 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+
+// A list counts too: typing a package name there must not run shortcuts.
+function isTyping(e) {
+  return Boolean(e.target.closest?.('input, textarea, select, [contenteditable]'));
+}
 
 // Keyboard shortcuts: vim-style with g-prefix commands
 (function() {
@@ -255,14 +263,17 @@ document.addEventListener('DOMContentLoaded', function() {
     if (e.key === 'Escape') {
       closeSearch();
       closeShortcutsModal();
+      if (document.querySelector('.navbar.open')) {
+        closeMobileMenu();
+        document.querySelector('.hamburger').focus();
+      }
       cancelG();
       clearCardSelection();
       return;
     }
 
     // Skip shortcuts when typing in inputs
-    var isTyping = ['INPUT', 'TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable;
-    if (isTyping) return;
+    if (isTyping(e)) return;
 
     // Skip if modifier keys are pressed
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -459,7 +470,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var buf = '';
   var timer = null;
   document.addEventListener('keydown', function(e) {
-    if (['INPUT', 'TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable) return;
+    if (isTyping(e)) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === '4' || e.key === '2') {
       buf += e.key;
@@ -514,7 +525,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   document.addEventListener('keydown', function(e) {
-    if (['INPUT', 'TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable) return;
+    if (isTyping(e)) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === SEQ[pos]) {
       pos++;
