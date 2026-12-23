@@ -175,11 +175,14 @@
   // ========================================================================
   // Context extraction (20 chars before/after for validation)
   // ========================================================================
-  function getContext(textNode, offset, length) {
-    var full = textNode.textContent || '';
-    var before = full.substring(Math.max(0, offset - 20), offset);
-    var after = full.substring(offset + length, offset + length + 20);
-    return { before: before, after: after };
+  function getContext(range) {
+    var before = document.createRange();
+    before.setStart(content, 0);
+    before.setEnd(range.startContainer, range.startOffset);
+    var after = document.createRange();
+    after.setStart(range.endContainer, range.endOffset);
+    after.setEnd(content, content.childNodes.length);
+    return { before: wordsIn(before).slice(-20), after: wordsIn(after).slice(0, 20) };
   }
 
   // ========================================================================
@@ -188,6 +191,33 @@
   function generateId() {
     var hex = Math.random().toString(16).substring(2, 6);
     return 'hl_' + Date.now() + '_' + hex;
+  }
+
+  // ========================================================================
+  // Text nodes of the post that a range touches, in reading order. The reader's
+  // own notes and the "#" links sit inside the post but are not part of it.
+  // ========================================================================
+  function isArticleText(node) {
+    return content.contains(node) && !node.parentNode.closest('.highlight-note, .heading-anchor, script, style');
+  }
+
+  function textNodesIn(range) {
+    var root = range.commonAncestorContainer;
+    if (root.nodeType === 3) return isArticleText(root) ? [root] : [];
+
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var textNodes = [];
+    while (walker.nextNode()) {
+      var node = walker.currentNode;
+      if (isArticleText(node) && range.intersectsNode(node)) textNodes.push(node);
+    }
+    return textNodes;
+  }
+
+  function wordsIn(range) {
+    return textNodesIn(range).map(function(n) {
+      return n.data.slice(n === range.startContainer ? range.startOffset : 0, n === range.endContainer ? range.endOffset : n.length);
+    }).join('');
   }
 
   // ========================================================================
@@ -206,18 +236,7 @@
 
     // Complex case: multi-node or element-boundary selection
     var marks = [];
-    var root = range.commonAncestorContainer;
-    if (root.nodeType === 3) root = root.parentNode;
-
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-    var textNodes = [];
-
-    while (walker.nextNode()) {
-      var node = walker.currentNode;
-      if (content.contains(node) && range.intersectsNode(node)) {
-        textNodes.push(node);
-      }
-    }
+    var textNodes = textNodesIn(range);
 
     for (var i = 0; i < textNodes.length; i++) {
       var tn = textNodes[i];
@@ -261,55 +280,60 @@
   // ========================================================================
   // Restore highlights on page load
   // ========================================================================
-  function restoreHighlights() {
-    var highlights = loadHighlights();
-    var valid = [];
+  function rangeAtPath(h) {
+    var start = pathToNode(h.anchorPath);
+    var end = pathToNode(h.focusPath);
+    if (!start || !end || start.nodeType !== 3 || end.nodeType !== 3) return null;
+    if (h.anchorOffset > start.length || h.focusOffset > end.length) return null;
+    var range = document.createRange();
+    range.setStart(start, h.anchorOffset);
+    range.setEnd(end, h.focusOffset);
+    return range;
+  }
 
-    highlights.forEach(function(h) {
-      var anchorNode = pathToNode(h.anchorPath);
-      var focusNode = pathToNode(h.focusPath);
+  // Older entries may hold a "#" or a note in the middle, so compare the two ends.
+  function isSameQuote(a, b) {
+    return a.slice(0, 20) === b.slice(0, 20) && a.slice(-20) === b.slice(-20);
+  }
 
-      if (!anchorNode || !focusNode) return;
-      if (anchorNode.nodeType !== 3 || focusNode.nodeType !== 3) return;
-
-      // Validate text content matches
-      var anchorText = anchorNode.textContent || '';
-      var expectedText = h.text;
-
-      // Check if the text can be found at the expected offsets
-      var startText = anchorText.substring(h.anchorOffset, h.anchorOffset + expectedText.length);
-      if (anchorNode === focusNode && startText !== expectedText) {
-        // Try fuzzy match: search for the text in this node
-        var fuzzyIdx = anchorText.indexOf(expectedText);
-        if (fuzzyIdx >= 0) {
-          h.anchorOffset = fuzzyIdx;
-          h.focusOffset = fuzzyIdx + expectedText.length;
-        } else {
-          return; // Cannot restore this highlight
-        }
-      }
-
-      try {
-        var range = document.createRange();
-        range.setStart(anchorNode, Math.min(h.anchorOffset, anchorNode.textContent.length));
-        range.setEnd(focusNode, Math.min(h.focusOffset, focusNode.textContent.length));
-
-        if (range.toString() === '' && expectedText) return;
-
-        var marks = wrapRange(range, h.id);
-        if (h.note) {
-          marks.forEach(function(m) { m.classList.add('user-highlight--noted'); });
-        }
-        valid.push(h);
-      } catch (_) {
-        // Range could not be restored, skip
-      }
+  // A stored position counts the marks around it, so it goes stale when another
+  // highlight is removed or the post is edited. Words found twice are left alone.
+  function rangeOfWords(h) {
+    var all = document.createRange();
+    all.selectNodeContents(content);
+    var nodes = textNodesIn(all);
+    var post = nodes.map(function(n) { return n.data; }).join('');
+    var before = h.contextBefore || '';
+    var at = -1;
+    [before + h.text + (h.contextAfter || ''), before + h.text, h.text].forEach(function(words, i) {
+      var found = post.indexOf(words);
+      if (at < 0 && found >= 0 && found === post.lastIndexOf(words)) at = found + (i < 2 ? before.length : 0);
     });
+    if (at < 0) return null;
 
-    // Keep only highlights that were successfully restored
-    if (valid.length !== highlights.length) {
-      saveHighlights(valid);
-    }
+    var range = document.createRange();
+    var end = at + h.text.length;
+    var from = 0;
+    nodes.forEach(function(n) {
+      var to = from + n.length;
+      if (from <= at && at < to) range.setStart(n, at - from);
+      if (from < end && end <= to) range.setEnd(n, end - from);
+      from = to;
+    });
+    return range;
+  }
+
+  // An entry that finds no place stays stored: it may carry the reader's note.
+  function restoreHighlights() {
+    loadHighlights().forEach(function(h) {
+      var range = rangeAtPath(h);
+      if (!range || !isSameQuote(wordsIn(range), h.text) && !isSameQuote(range.toString().trim(), h.text)) range = rangeOfWords(h);
+      if (!range) return;
+
+      wrapRange(range, h.id).forEach(function(m) {
+        if (h.note) m.classList.add('user-highlight--noted');
+      });
+    });
   }
 
   // ========================================================================
@@ -455,53 +479,26 @@
   };
 
   // ========================================================================
-  // Trim whitespace from range boundaries
+  // Pull both ends in to text the reader can see and select, without the spaces
+  // around it. A triple-click ends past the paragraph, even past a folded section.
   // ========================================================================
+  function isReadable(node) {
+    var el = node.parentNode;
+    return getComputedStyle(el).webkitUserSelect !== 'none' && (!el.checkVisibility || el.checkVisibility());
+  }
+
   function trimRange(range) {
-    var sc = range.startContainer;
-    var so = range.startOffset;
-    var ec = range.endContainer;
-    var eo = range.endOffset;
+    var parts = textNodesIn(range).filter(isReadable).map(function(n) {
+      var from = n === range.startContainer ? range.startOffset : 0;
+      return { node: n, from: from, text: n.data.slice(from, n === range.endContainer ? range.endOffset : n.length) };
+    }).filter(function(p) { return p.text.trim(); });
+    if (!parts.length) return null;
 
-    // Trim leading whitespace
-    if (sc.nodeType === 3) {
-      var txt = sc.textContent;
-      while (so < txt.length && /\s/.test(txt[so])) so++;
-      // If we consumed the entire node, move to the next text node
-      if (so >= txt.length) {
-        var walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT, null, false);
-        walker.currentNode = sc;
-        while (walker.nextNode()) {
-          var n = walker.currentNode;
-          var i = 0;
-          var t = n.textContent;
-          while (i < t.length && /\s/.test(t[i])) i++;
-          if (i < t.length) { sc = n; so = i; break; }
-        }
-      }
-    }
-
-    // Trim trailing whitespace
-    if (ec.nodeType === 3) {
-      var txt = ec.textContent;
-      while (eo > 0 && /\s/.test(txt[eo - 1])) eo--;
-      // If we consumed the entire node, move to the previous text node
-      if (eo <= 0) {
-        var walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT, null, false);
-        walker.currentNode = ec;
-        while (walker.previousNode()) {
-          var n = walker.currentNode;
-          var t = n.textContent;
-          var i = t.length;
-          while (i > 0 && /\s/.test(t[i - 1])) i--;
-          if (i > 0) { ec = n; eo = i; break; }
-        }
-      }
-    }
-
+    var first = parts[0];
+    var last = parts[parts.length - 1];
     var trimmed = document.createRange();
-    trimmed.setStart(sc, so);
-    trimmed.setEnd(ec, eo);
+    trimmed.setStart(first.node, first.from + first.text.search(/\S/));
+    trimmed.setEnd(last.node, last.from + last.text.trimEnd().length);
     return trimmed;
   }
 
@@ -514,11 +511,9 @@
     if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
 
     var range = trimRange(sel.getRangeAt(0));
-    if (!content.contains(range.startContainer) || !content.contains(range.endContainer)) return null;
+    if (!range) return null;
 
-    var text = range.toString().trim();
-    if (!text) return null;
-
+    var text = wordsIn(range);
     var id = generateId();
     var headingId = findNearestHeading(range.startContainer);
 
@@ -528,11 +523,7 @@
     var anchorOffset = range.startOffset;
     var focusOffset = range.endOffset;
 
-    var ctx = getContext(
-      range.startContainer,
-      range.startOffset,
-      text.length
-    );
+    var ctx = getContext(range);
 
     var entry = {
       id: id,
@@ -746,14 +737,7 @@
 
   function formatNoteDate(ts) {
     if (!ts) return '';
-    var d = new Date(ts);
-    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var h = d.getHours();
-    var m = d.getMinutes();
-    var ampm = h >= 12 ? 'PM' : 'AM';
-    h = h % 12 || 12;
-    var mm = m < 10 ? '0' + m : m;
-    return months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + ' ' + h + ':' + mm + ' ' + ampm;
+    return new Date(ts).toLocaleString(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' });
   }
 
   // Render (or remove) the annotation for a highlight
@@ -863,13 +847,13 @@
     var saveBtn = document.createElement('button');
     saveBtn.type = 'button';
     saveBtn.className = 'highlight-note__save';
-    saveBtn.textContent = 'Save';
+    saveBtn.textContent = t('note-save', 'Save');
     actions.appendChild(saveBtn);
 
     var cancelBtn = document.createElement('button');
     cancelBtn.type = 'button';
     cancelBtn.className = 'highlight-note__cancel';
-    cancelBtn.textContent = 'Cancel';
+    cancelBtn.textContent = t('note-cancel', 'Cancel');
     actions.appendChild(cancelBtn);
 
     form.appendChild(actions);
@@ -947,7 +931,7 @@
     var saveBtn = document.createElement('button');
     saveBtn.type = 'button';
     saveBtn.className = 'highlight-note-popover__save';
-    saveBtn.textContent = 'Save';
+    saveBtn.textContent = t('note-save', 'Save');
 
     function doSave() {
       var text = textarea.value.trim();
@@ -978,6 +962,7 @@
     pop.style.top = top + 'px';
     pop.style.left = left + 'px';
 
+    pop.inert = false;
     requestAnimationFrame(function() {
       pop.classList.add('visible');
       textarea.focus();
@@ -1002,6 +987,7 @@
   function hideNotePopover() {
     if (notePopover) {
       notePopover.classList.remove('visible');
+      notePopover.inert = true;
     }
   }
 
@@ -1019,10 +1005,10 @@
   // Show toolbar for new selection
   // ========================================================================
   function showSelectionToolbar(sel) {
-    var text = sel.toString().trim();
-    if (!text) return;
+    var range = trimRange(sel.getRangeAt(0));
+    if (!range) return;
 
-    var range = sel.getRangeAt(0);
+    var text = wordsIn(range);
     var rect = range.getBoundingClientRect();
     var headingId = findNearestHeading(range.startContainer);
 
@@ -1119,9 +1105,9 @@
   }
 
   // ========================================================================
-  // Event: mouseup in content, show toolbar if text selected
+  // Event: mouseup, show toolbar if text of the post is selected
   // ========================================================================
-  content.addEventListener('mouseup', function(e) {
+  document.addEventListener('mouseup', function(e) {
     // Ignore if clicking toolbar
     if (toolbar && toolbar.contains(e.target)) return;
 
@@ -1263,7 +1249,7 @@
   // Keyboard shortcuts: m = toggle highlight, n = highlight + note
   // ========================================================================
   document.addEventListener('keydown', function(e) {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key !== 'm' && e.key !== 'n') return;
 

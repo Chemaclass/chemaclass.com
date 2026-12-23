@@ -44,38 +44,32 @@
     box-shadow: 0 1px 3px rgba(255, 179, 0, 0.25);
   }
 
-  .theme-dark & {
-    background: linear-gradient(
-      168deg,
-      rgba(255, 179, 0, 0.03) 0%,
-      rgba(255, 179, 0, 0.32) 6%,
-      rgba(255, 179, 0, 0.38) 50%,
-      rgba(255, 179, 0, 0.3) 94%,
-      rgba(255, 179, 0, 0.03) 100%
-    );
-    color: #ffe0a0;
-
-    &:hover {
+  @media screen {
+    .theme-dark & {
       background: linear-gradient(
         168deg,
-        rgba(255, 179, 0, 0.06) 0%,
-        rgba(255, 179, 0, 0.45) 6%,
-        rgba(255, 179, 0, 0.5) 50%,
-        rgba(255, 179, 0, 0.42) 94%,
-        rgba(255, 179, 0, 0.06) 100%
+        rgba(255, 179, 0, 0.03) 0%,
+        rgba(255, 179, 0, 0.32) 6%,
+        rgba(255, 179, 0, 0.38) 50%,
+        rgba(255, 179, 0, 0.3) 94%,
+        rgba(255, 179, 0, 0.03) 100%
       );
-    }
+      color: #ffe0a0;
 
-    &.user-highlight--active {
-      background: linear-gradient(
-        168deg,
-        rgba(255, 179, 0, 0.1) 0%,
-        rgba(255, 179, 0, 0.55) 6%,
-        rgba(255, 179, 0, 0.6) 50%,
-        rgba(255, 179, 0, 0.5) 94%,
-        rgba(255, 179, 0, 0.08) 100%
-      );
-      box-shadow: 0 1px 3px rgba(255, 179, 0, 0.35);
+      &:hover,
+      &.user-highlight--active {
+        background: linear-gradient(
+          168deg,
+          rgba(255, 179, 0, 0.06) 0%,
+          rgba(255, 179, 0, 0.45) 6%,
+          rgba(255, 179, 0, 0.5) 50%,
+          rgba(255, 179, 0, 0.42) 94%,
+          rgba(255, 179, 0, 0.06) 100%
+        );
+        color: #fff3d6;
+      }
+
+      &.user-highlight--active { box-shadow: 0 1px 3px rgba(255, 179, 0, 0.35); }
     }
   }
 }
@@ -114,11 +108,10 @@
   }
 
   .theme-dark & {
-    background: #2a2a3e;
+    background: var(--search-bg-selected-item);
+    box-shadow: var(--shadow-lg);
 
-    &::after {
-      border-top-color: #2a2a3e;
-    }
+    &::after { border-top-color: var(--search-bg-selected-item); }
   }
 }
 
@@ -235,7 +228,8 @@
     border-left-color: rgba(255, 179, 0, 0.35);
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
 
-    &:hover {
+    &:hover,
+    &.highlight-note--active {
       background: rgba(255, 179, 0, 0.1);
       border-left-color: rgba(255, 179, 0, 0.6);
     }
@@ -258,7 +252,6 @@
   margin-top: 0.25rem;
   font-size: 0.65rem;
   color: var(--color-subtitle);
-  opacity: 0.6;
 }
 
 .highlight-note__edit {
@@ -386,7 +379,8 @@
   }
 
   .theme-dark & {
-    background: #2a2a3e;
+    background: var(--search-bg-selected-item);
+    box-shadow: var(--shadow-lg);
   }
 }
 
@@ -467,6 +461,10 @@
     height: 40px;
   }
 
+  .highlight-note__save,
+  .highlight-note__cancel,
+  .highlight-note-popover__save { min-height: 40px; }
+
   .highlight-note-popover {
     width: 260px;
   }
@@ -500,15 +498,10 @@
       }
 
       .theme-dark & {
-        background: #1a1a2e;
+        background: var(--search-bg-selected-item);
 
-        &:hover {
-          background: #2a2518;
-        }
-
-        &.highlight-note--active {
-          background: #2a2518;
-        }
+        &:hover,
+        &.highlight-note--active { background: color-mix(in srgb, var(--color-saved) 14%, var(--search-bg-selected-item)); }
       }
 
       // Edit button always visible on mobile (no hover)
@@ -544,8 +537,7 @@
   color: var(--color-subtitle);
   font-size: 0.75rem;
   cursor: pointer;
-  opacity: 0.5;
-  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease;
 
   svg {
     width: 13px;
@@ -554,13 +546,11 @@
 }
 
 .highlight-export:hover {
-  opacity: 1;
   border-color: var(--accent-color);
   color: var(--accent-color);
 }
 
 .highlight-clear-all:hover {
-  opacity: 1;
   border-color: #e53935;
   color: #e53935;
 

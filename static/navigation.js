@@ -332,7 +332,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // "n" - Next heading (blog posts only)
-    if (e.key === 'n' && headings.length > 0) {
+    // With text selected, highlights.js opens a note on this key instead.
+    if (e.key === 'n' && headings.length > 0 && getSelection().isCollapsed) {
       e.preventDefault();
       var current = findCurrentHeadingIndex();
       var next = current + 1;
