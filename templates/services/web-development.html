@@ -28,6 +28,7 @@
   ]
 }
 </script>
+{# No prices in the schema: it has to match what visitors see, and the page hides them without ?prices=1. #}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,12 +44,6 @@
     "@type": "Place",
     "name": {{ t.schema.area[lang] | json_encode | safe }}
   },
-  "offers": {
-    "@type": "AggregateOffer",
-    "priceCurrency": "EUR",
-    "lowPrice": "{{ config.extra.pricing_static_simple_min }}",
-    "offerCount": 2
-  },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "{{ trans(key='svc_web_dev', lang=lang) }}",
@@ -56,24 +51,12 @@
       {
         "@type": "Offer",
         "name": "{{ trans(key='svc_static', lang=lang) }}",
-        "description": {{ t.schema.offer_custom[lang] | json_encode | safe }},
-        "priceCurrency": "EUR",
-        "priceSpecification": {
-          "@type": "PriceSpecification",
-          "priceCurrency": "EUR",
-          "minPrice": "{{ config.extra.pricing_static_simple_min }}"
-        }
+        "description": {{ t.schema.offer_custom[lang] | json_encode | safe }}
       },
       {
         "@type": "Offer",
         "name": "{{ trans(key='svc_static_blog', lang=lang) }}",
-        "description": {{ t.schema.offer_blog[lang] | json_encode | safe }},
-        "priceCurrency": "EUR",
-        "priceSpecification": {
-          "@type": "PriceSpecification",
-          "priceCurrency": "EUR",
-          "minPrice": "{{ config.extra.pricing_static_pro_min }}"
-        }
+        "description": {{ t.schema.offer_blog[lang] | json_encode | safe }}
       }
     ]
   }

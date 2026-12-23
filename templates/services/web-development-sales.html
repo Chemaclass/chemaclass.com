@@ -14,7 +14,7 @@
 <article class="web-development-sales">
   <section class="sales-hero" id="top">
     <div class="sales-hero__copy">
-      <span class="eyebrow">{{ trans(key='svc_web_dev', lang=lang) }} <span class="sales-hero__price">· {{ trans(key='svc_price_from_label', lang=lang) }} {{ trans(key='svc_price_from_simple', lang=lang) }}</span></span>
+      <span class="eyebrow">{{ trans(key='svc_web_dev', lang=lang) }} <span class="sales-hero__price" data-price hidden>· {{ trans(key='svc_price_from_label', lang=lang) }} {{ trans(key='svc_price_from_simple', lang=lang) }}</span></span>
       <h1 class="display-title sales-hero__title">{{ t.hero.title[lang] | safe }}</h1>
       <p class="lead sales-hero__lead">{{ t.hero.lead[lang] | safe }}</p>
       <div class="sales-hero__actions">
@@ -197,7 +197,7 @@
           <span class="sales-package__badge">{{ t.pricing.recommended[lang] | safe }}</span>
           <h3>{{ t.package.custom[lang] | safe }}</h3>
           <p class="sales-package__fit">{{ t.pricing.custom_fit[lang] | safe }}</p>
-          <p class="sales-package__price"><span class="sales-package__price-from">{{ trans(key='svc_price_from_label', lang=lang) }}</span> {{ trans(key='svc_price_from_simple', lang=lang) }}</p>
+          <p class="sales-package__price" data-price hidden><span class="sales-package__price-from">{{ trans(key='svc_price_from_label', lang=lang) }}</span> {{ trans(key='svc_price_from_simple', lang=lang) }}</p>
           <p class="sales-package__price-note">{{ t.pricing.price_note[lang] | safe }}</p>
           <ul class="sales-package__uses">
             <li>{{ t.pricing.custom_use_company[lang] | safe }}</li>
@@ -208,8 +208,8 @@
           <p class="sales-package__consideration"><strong>{{ t.pricing.updates_label[lang] | safe }}</strong> {{ t.pricing.custom_updates[lang] | safe }}</p>
           <div class="sales-package__ongoing">
             <strong>{{ t.pricing.year_two[lang] | safe }}</strong>
-            <span>{% set yearly = config.extra.pricing_static_hosting + config.extra.pricing_domain %}{{ t.pricing.yearly[lang] | replace(from="{price}", to=yearly ~ "") | safe }}</span>
-            <span>{{ t.pricing.care[lang] | replace(from="{price}", to=config.extra.pricing_static_maintenance ~ "") | safe }}</span>
+            <span>{% set yearly = config.extra.pricing_static_hosting + config.extra.pricing_domain %}{{ t.pricing.yearly[lang] | safe }}<span data-price hidden>: {{ t.pricing.per_year[lang] | replace(from="{price}", to=yearly ~ "") | safe }}</span></span>
+            <span>{{ t.pricing.care[lang] | safe }}<span data-price hidden>: {{ t.pricing.per_year[lang] | replace(from="{price}", to=config.extra.pricing_static_maintenance ~ "") | safe }}</span></span>
           </div>
           <a class="sales-button sales-button--primary sales-button--full" href="#quote" data-quote-cta data-package="{{ t.package.custom[lang] | safe }}">{{ t.cta.quote[lang] | safe }}</a>
         </article>
@@ -218,7 +218,7 @@
           <span class="sales-package__badge sales-package__badge--neutral">{{ t.pricing.blog_badge[lang] | safe }}</span>
           <h3>{{ t.package.blog[lang] | safe }}</h3>
           <p class="sales-package__fit">{{ t.pricing.blog_fit[lang] | safe }}</p>
-          <p class="sales-package__price"><span class="sales-package__price-from">{{ trans(key='svc_price_from_label', lang=lang) }}</span> {{ trans(key='svc_price_from_pro', lang=lang) }}</p>
+          <p class="sales-package__price" data-price hidden><span class="sales-package__price-from">{{ trans(key='svc_price_from_label', lang=lang) }}</span> {{ trans(key='svc_price_from_pro', lang=lang) }}</p>
           <p class="sales-package__price-note">{{ t.pricing.price_note[lang] | safe }}</p>
           <ul class="sales-package__uses">
             <li>{{ t.pricing.blog_use_company[lang] | safe }}</li>
@@ -229,8 +229,8 @@
           <p class="sales-package__consideration"><strong>{{ t.pricing.updates_label[lang] | safe }}</strong> {{ t.pricing.blog_updates[lang] | safe }}</p>
           <div class="sales-package__ongoing">
             <strong>{{ t.pricing.year_two[lang] | safe }}</strong>
-            <span>{% set yearly = config.extra.pricing_static_hosting + config.extra.pricing_domain %}{{ t.pricing.yearly[lang] | replace(from="{price}", to=yearly ~ "") | safe }}</span>
-            <span>{{ t.pricing.care_pro[lang] | replace(from="{price}", to=config.extra.pricing_static_pro_maintenance ~ "") | safe }}</span>
+            <span>{% set yearly = config.extra.pricing_static_hosting + config.extra.pricing_domain %}{{ t.pricing.yearly[lang] | safe }}<span data-price hidden>: {{ t.pricing.per_year[lang] | replace(from="{price}", to=yearly ~ "") | safe }}</span></span>
+            <span>{{ t.pricing.care[lang] | safe }}<span data-price hidden>: {{ t.pricing.per_year[lang] | replace(from="{price}", to=config.extra.pricing_static_pro_maintenance ~ "") | safe }}</span></span>
           </div>
           <a class="sales-button sales-button--full" href="#quote" data-quote-cta data-package="{{ t.package.blog[lang] | safe }}">{{ t.cta.quote[lang] | safe }}</a>
         </article>
@@ -412,6 +412,11 @@
   }
 
   track('WebDevelopmentView', { variant: 'sales' });
+
+  // Tested on the whole URL: a pasted #prices?prices=1 counts too, as on the other service pages.
+  if (/[?&]prices=1\b/.test(window.location.href)) {
+    document.querySelectorAll('[data-price]').forEach(function (price) { price.hidden = false; });
+  }
 
   if (showcase) {
     const slides = Array.from(showcase.querySelectorAll('[data-proof-slide]'));

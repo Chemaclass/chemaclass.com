@@ -68,7 +68,6 @@ nav_readings = "Readings"
 nav_services = "Services"
 svc_consulting_nav = "Consulting"
 svc_see_web_dev = "See web development"
-# Display copy for the two tiers; keep in sync with the extra.pricing_*_min numbers.
 svc_price_from_label = "From"
 svc_price_from_simple = "€1,000"
 svc_price_from_pro = "€2,000"
@@ -426,8 +425,6 @@ repo_content_url = "https://github.com/Chemaclass/chemaclass.com/edit/main/conte
 web3forms_key = "d62ec016-0f79-41e6-9b13-6f6d00848fd1"
 
 # Centralized pricing (all values in EUR)
-pricing_static_simple_min = 1000
-pricing_static_pro_min = 2000
 pricing_domain = 15
 pricing_static_hosting = 35
 pricing_static_maintenance = 100
