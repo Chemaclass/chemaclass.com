@@ -1,12 +1,12 @@
 +++
 title = "Trabajar con la Puerta del Garaje Abierta"
-description = "Trabajar en abierto deja que la gente ayude a tiempo. Pero la puerta abierta es pasiva: el skill es empujar la señal correcta."
+description = "Si enseñas tu trabajo cuando todavía puede cambiar, la gente puede ayudarte. Cómo hacerlo y cómo avisar a la gente adecuada."
 draft = false
 [taxonomies]
 tags = [ "communication", "leadership", "career", "mentoring" ]
 [extra]
-tldr = "Trabajar en abierto deja que la gente ayude mientras el trabajo aún puede cambiar. Pero la visibilidad es pasiva: empuja la señal correcta a la sala correcta."
-subtitle = "La visibilidad es pasiva, la señal no"
+tldr = "Enseña tu trabajo mientras aún puede cambiar, para que la gente pueda ayudarte. Luego publícalo donde lo lea la gente adecuada, con suficiente contexto y una pregunta clara."
+subtitle = "Enseña el trabajo pronto y avisa a la gente adecuada"
 static_thumbnail = "/images/blog/2026-07-14/cover.webp"
 series = "leadership"
 series_order = 8
@@ -21,84 +21,70 @@ related_readings = [
 ]
 +++
 
-La mayoría trabaja con la puerta del garaje cerrada. Trabajan en privado y solo la levantan cuando el coche está pulido y aparcado. Los vecinos ven algo terminado. Nunca el trabajo.
+El escritor Robin Sloan tiene una frase para enseñar tu trabajo antes de terminarlo: trabajar con la puerta del garaje abierta. El investigador [Andy Matuschak](https://notes.andymatuschak.org/Work_with_the_garage_door_up) la convirtió en una práctica. Deja sus notas y sus ideas a medio hacer visibles para cualquiera que pase por delante.
 
-La frase viene del escritor Robin Sloan. El investigador [Andy Matuschak](https://notes.andymatuschak.org/Work_with_the_garage_door_up) la convirtió en una práctica: notas e ideas a medio hacer visibles para cualquiera que pase por delante.
+En el trabajo solemos hacer lo contrario. Levantamos la puerta cuando el coche está pulido y aparcado, y entonces ya nadie puede ayudar con él.
 
-Abre la puerta.
+Ábrela antes, y avisa a la gente adecuada de que está abierta.
 
 <!-- more -->
 
-Significa mostrar el trabajo cuando todavía está en marcha. El borrador con los nombres de variables feos. El experimento que llevas a medias. No la demo. El proceso.
+Eso significa enseñar el borrador con los nombres de variables feos, o el experimento que llevas a medias.
 
-## Por qué la mantenemos cerrada
+## Una puerta cerrada da seguridad
 
-Miedo, sobre todo. Una puerta cerrada te protege. Nadie juzga un desorden que no puede ver.
+Una puerta cerrada te protege, porque nadie juzga un desorden que no puede ver. Así que escondes los borradores, y solo subes el código cuando está lo bastante limpio para sobrevivir a una revisión.
 
-Así que escondemos los borradores. Solo subimos código cuando está limpio para sobrevivir a la revisión. Para cuando alguien ve el trabajo, cada decisión de verdad ya se tomó en privado.
+Para entonces, ya has tomado cada decisión importante en privado. También te has perdido los momentos en los que un compañero podría haberte ayudado con alguna.
 
-Ese instinto parece seguro. Te cuesta justo los momentos en los que la ayuda todavía era posible.
+## La gente puede cambiar lo que ve
 
-> Un resultado terminado solo se puede admirar. Un trabajo en marcha se puede moldear.
+Cuando la gente ve el trabajo en marcha, todavía puede cambiarlo. Un compañero detecta el callejón sin salida antes de que le dediques otro día. Un junior hace la pregunta "tonta" que resulta ser el problema de verdad. En el [pair programming](/es/blog/effective-pair-programming/), esto pasa en directo.
 
-## Lo que te da la puerta abierta
+Los juniors también aprenden que los seniors se atascan. Cuando un junior te ve atascado, buscando en Google un error que "deberías" conocer, ve cómo es un día normal.
 
-Cuando la gente ve el proceso, puede cambiarlo. Un compañero detecta el enfoque sin salida antes de que le dediques otro día. Un junior hace la pregunta "tonta" que resulta ser el problema de verdad. El [pair programming](/es/blog/effective-pair-programming/) es esto en estado puro: la puerta abierta, en directo.
+Yo viví esto con [bashunit](/es/blog/bashunit/), mi librería de testing para bash. La publiqué imperfecta, y la gente que miró dentro la moldeó con avisos de bugs, peticiones de features y pull requests. Pasó lo mismo con [Phel](/es/blog/phel-first-release/) y con [mi carpeta `.claude` pública](/es/blog/inside-the-claude-folder/). Es [el espíritu del open source](/es/blog/open-source-software/).
 
-La puerta abierta también mata el mito de que los seniors no sufren. Cuando un junior te ve atascarte y buscar en Google un error que "deberías" saber, aprende cómo es el trabajo real. No los mejores momentos.
+## Una puerta abierta no basta
 
-Yo viví esto con [bashunit](/es/blog/bashunit/), mi librería de testing para bash. La publiqué imperfecta. Todo el que miró dentro del garaje la moldeó: bugs reportados, peticiones de features, pull requests. Igual con [Phel](/es/blog/phel-first-release/) y [mi carpeta `.claude` pública](/es/blog/inside-the-claude-folder/). [El espíritu del open source](/es/blog/open-source-software/).
+Abres un PR, escribes notas en un documento compartido y esperas a que llegue la ayuda. No llega, porque nadie sabe que hay algo que mirar.
 
-## Pero una puerta abierta no basta
+Hacer público tu trabajo es el primer paso. El segundo es elegir quién debería verlo y avisarle.
 
-Aquí está la trampa. Dejas la puerta subida, abres una PR, escribes notas en un documento compartido y esperas.
+## Publica donde lee la gente adecuada
 
-No llega. Nadie se pasea por tu garaje.
+Cada canal tiene sus lectores, y cada uno espera cosas distintas:
 
-La visibilidad es pasiva. "Público por defecto" es el suelo, no la meta.
+- **`#general`.** Lo lee toda la empresa. Publica solo lo que le importa a todo el mundo.
+- **`#engineering`.** Lo lee el equipo técnico. Aquí va un update de trabajo en marcha.
+- **`#insights`.** Se apunta quien tiene interés, para novedades del sector y señales de clientes. Es útil, pero nadie tiene que leerlo.
+- **`#random`.** Nadie tiene que leerlo. Di lo que quieras.
 
-> Dejar la puerta abierta no es lo mismo que invitar a alguien a entrar.
+En el canal equivocado, el mismo update es ruido, o no lo ve nadie.
 
-El skill no es la apertura. Es empujar la señal correcta a la gente correcta, a propósito.
+## Un buen update responde a las primeras preguntas
 
-## Empuja la señal a la sala correcta
+_"Eh, he subido algo"_ no le da a nadie lo suficiente para ayudarte. Añade el contexto que necesita quien lo lee para responder sin preguntarte nada antes.
 
-Cada canal viene con una expectativa de quién lo lee. Ajustar tu update a ella es todo el juego. Publica en la sala equivocada y serás ruido o invisible.
+Digamos que voy por la mitad de un piloto: una nueva forma de trocear y [revisar pull requests](/es/blog/pull-request-vs-pair-prog/), probada en un equipo. No espero al final. Publico un update corto en `#engineering` que dice dónde estoy atascado y pide una sola cosa. _"¿Alguien ha probado esto con un monorepo?"_ recibe respuestas.
 
-- **Toda la empresa lo lee.** `#general`. Publica solo lo que le importa a todo el mundo.
-- **El equipo técnico lo lee.** `#engineering`. Donde va un update de trabajo en marcha.
-- **Quien tiene interés se apunta.** `#insights`: novedades del sector, señales de clientes. Útil, pero nadie tiene que leerlo.
-- **Nadie tiene que leerlo.** `#random`. Di lo que quieras.
-
-Mismo update, cuatro resultados distintos según dónde caiga. Aprende el mapa antes de emitir.
-
-## Cómo es una buena señal
-
-Un buen update no es _"eh, he subido algo"_. Lleva suficiente contexto para engancharse sin hacerte ni una sola pregunta.
-
-Digamos que voy por la mitad de un piloto: una nueva forma de trocear y [revisar pull requests](/es/blog/pull-request-vs-pair-prog/), probada en un equipo. No espero al final. Un update corto va a `#engineering`: dónde estoy atascado, más una petición explícita. _"¿Alguien ha probado esto con un monorepo?"_ recibe respuestas.
-
-Cuando el piloto termina, el resultado va a la misma sala:
+Cuando el piloto termina, publico el resultado en el mismo canal:
 
 - **Qué probé** y por qué importaba.
 - **Qué funcionó**, con un antes y un después concretos.
-- **Qué no**, con honestidad. La parte que falló es la más útil.
-- **Qué harías tú** para probarlo por tu cuenta.
+- **Qué no.** Esta es la parte más útil.
+- **Cómo probarlo** en tu propio equipo.
 
-Ambas son señales, no estados. Convierten el experimento de un equipo en algo que toda la organización puede copiar o tumbar. Esto es [Ship, Show, Ask](/es/blog/ship-show-ask/) aplicado más allá del pull request.
+Con eso, otro equipo puede copiar el experimento o decirme por qué no le va a funcionar. Es [Ship, Show, Ask](/es/blog/ship-show-ask/) aplicado a más cosas que los pull requests.
 
-## Empieza poco a poco
+## Empieza por una cosa esta semana
 
-Elige una cosa esta semana. Un experimento, un borrador, un momento de atasco. Haz dos cosas: deja la puerta abierta y luego sal y dile a la sala correcta que está ahí.
+Elige un experimento, un borrador o algo en lo que estés atascado. Ponlo donde la gente pueda verlo. Luego avisa en el canal adecuado de que está ahí, y haz una pregunta.
 
-Recibirás ayuda que no esperabas. Enseñarás a alguien sin pretenderlo. Y el miedo que mantenía la puerta bajada se verá más pequeño desde el otro lado.
-
-El resultado pulido impresiona a la gente. La señal empujada es lo que mejora el trabajo.
-
-Abre la puerta. Y luego señálala.
+Recibirás ayuda que no esperabas y enseñarás algo a alguien sin pretenderlo. La próxima vez, enseñar trabajo sin terminar te dará menos miedo.
 
 {% <kudos> %}
-Gracias a mi compañero Aike, que inspiró este post en una de nuestras conversaciones sobre hacer visible el trabajo.
+Gracias a mi compañero Aike, que me dio la idea en una de nuestras conversaciones sobre hacer visible el trabajo.
 {% </kudos> %}
 
 ![Dos torres de oficinas de cristal vistas desde abajo, con un cielo nublado entre ellas](/images/blog/2026-07-14/footer.webp)

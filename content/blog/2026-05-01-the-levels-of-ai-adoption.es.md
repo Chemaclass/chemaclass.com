@@ -1,11 +1,11 @@
 +++
 title = "Los Niveles de Adopción de la IA"
-description = "Una escalera de seis niveles de adopción de IA, de prompts copiados a equipos de agentes. Dónde se atascan las empresas."
+description = "Seis niveles de adopción de la IA, desde pegar código en un chat hasta flujos diseñados para agentes. Encuentra el tuyo y mira qué hacer ahora."
 draft = false
 [taxonomies]
 tags = [ "ai", "software", "leadership", "craftsmanship", "productivity", "developer-tools" ]
 [extra]
-tldr = "Seis niveles, desde pegar código en un chat hasta agentes que abren PRs mientras duermes. Localiza el escalón en el que estás de verdad y sube de uno en uno."
+tldr = "Seis niveles, desde pegar código en un chat hasta agentes que abren PRs mientras duermes. Localiza en cuál está tu equipo y sube de uno en uno."
 subtitle = "De prompts copiados a equipos de agentes"
 static_thumbnail = "/images/blog/2026-05-01/cover.webp"
 series = "ai"
@@ -21,150 +21,134 @@ related_readings = [
 ]
 +++
 
-La mayoría de empresas ya usa IA, pero pocas saben en qué punto están de la escalera de adopción. En un extremo, copias código a ChatGPT. En el otro, los agentes abren PRs mientras duermes. Más allá, la IA llega a gente que nunca tocó una terminal. Este post mapea el camino.
+En un extremo de la adopción de la IA, pegas código en ChatGPT. En el otro, los agentes abren pull requests mientras duermes. La mayoría de empresas ya usa IA, y pocas saben en qué punto están entre esos dos extremos.
+
+Yo veo seis niveles. Cada uno se apoya en el anterior, así que un equipo que se salta uno suele fracasar en el siguiente.
 
 <!-- more -->
 
-## De dónde venimos
+## Empezó en una segunda pestaña
 
-Usar IA para programar era tener una segunda pestaña. Escribes una función, te atascas, pegas el error en el chat, pegas la respuesta de vuelta y rezas para que funcione. Lento, torpe, desconectado de tu código.
+Al principio, usar IA para programar era tener una segunda pestaña. Te atascabas con una función, pegabas el error en el chat, pegabas la respuesta de vuelta y rezabas para que funcionara.
 
-[GitHub Copilot](https://github.com/features/copilot), sobre el Codex inicial de OpenAI, metió sugerencias dentro del editor, y a menudo se equivocaba con mucha seguridad. Estaba entrenado con código público, y el código público medio no es gran cosa. Tampoco sabía nada de *tu* dominio, *tus* convenciones ni *tu* arquitectura. Era autocompletado que a veces acertaba.
+[GitHub Copilot](https://github.com/features/copilot), sobre el Codex inicial de OpenAI, metió sugerencias dentro del editor. Estaba entrenado con código público, que en su mayoría no es gran cosa, y no sabía nada de *tu* dominio, *tus* convenciones ni *tu* arquitectura. A menudo se equivocaba, y con mucha seguridad.
 
-> La primera generación de herramientas de IA para programar te daba un loro entrenado con todo internet. Fluido, seguro, y diciendo cosas que no tenían sentido en tu código.
+Esa fue la primera forma del *[vibe-coding](/es/blog/ai-gives-you-speed-not-quality/)*: tú pegabas algo de contexto, y la IA rellenaba código que parecía correcto. Compilaba lo suficiente para parecer útil y se rompía lo suficiente para parecer peligroso.
 
-Esto era *vibe-coding* en su primera forma: tú ponías el *vibe* pegando contexto y la IA rellenaba código que parecía correcto. Compilaba lo suficiente para parecer útil, y se rompía lo suficiente para parecer peligroso.
+## Luego el modelo se mudó al editor
 
-## La generación de los IDEs
+[Cursor](https://cursor.com), [Windsurf](https://windsurf.com) y otros editores parecidos metieron el modelo dentro de tu flujo de programación. El asistente podía leer archivos, seguir imports y ver más de una función a la vez. Podías hablar con tu proyecto, y avanzabas más.
 
-El siguiente paso era obvio: si la IA necesita contexto, dale el editor entero.
+Pero editar archivos es solo una parte del trabajo. También corres tests, lees logs, abres ramas, revisas diffs y averiguas qué hace ya el código. Un asistente que vivía en el editor no sabía llevar una tarea de *"arregla este bug"* a *"PR listo para revisar."*
 
-[Cursor](https://cursor.com), [Windsurf](https://windsurf.com) y otros IDEs parecidos metieron el modelo dentro de tu flujo de programación. El asistente podía leer archivos, seguir imports y ver más de una función a la vez. El *vibe-coding* pasó a ser una conversación con tu proyecto, y la productividad subió. Por un momento pareció el final del juego.
+## Los agentes se quedaron con tareas enteras
 
-No lo era. Editar archivos es solo una parte del trabajo. El resto es correr tests, leer logs, abrir ramas, revisar diffs y entender qué hace ya el código. Los asistentes que solo vivían en el editor te ayudaban a escribir más rápido, pero no sabían llevar una tarea de *"arregla este bug"* a *"PR listo para revisar."*
+OpenAI lanzó [Codex](https://openai.com/index/introducing-codex/) como agente en la nube: le das una tarea, trabaja en una rama y tú vuelves a un PR. Anthropic sacó [Claude Code](https://claude.com/product/claude-code), un agente que corre en tu terminal, sobre tu repo y con tus herramientas.
 
-## El salto agéntico
+Cambió la unidad de trabajo. Antes prompteabas línea a línea, y ahora delegas una tarea: lee el ticket, escribe el cambio, corre los tests, explica lo que hiciste. El agente necesita un objetivo y el contexto adecuado. Tú pasas menos tiempo tecleando código y más tiempo dirigiendo el trabajo.
 
-OpenAI lanzó [Codex](https://openai.com/index/introducing-codex/) como agente en la nube: le das una tarea, trabaja en una rama y tú vuelves a un PR. Anthropic sacó [Claude Code](https://claude.com/product/claude-code), un agente de CLI en tu terminal, sobre tu repo, con tus herramientas.
+Claude Code casi no necesita setup y funciona con cualquier editor. Lo apuntas a tu repo y añades una carpeta `.claude` con tus reglas y convenciones. Lo conté en [Dentro de la Carpeta .claude](https://chemaclass.com/blog/inside-the-claude-folder/).
 
-Este fue el gran salto, y no porque los modelos fueran más listos. Lo que cambió fue la unidad de trabajo. Dejaste de promptear línea a línea y empezaste a delegar tareas: lee el ticket, escribe el cambio, corre los tests, explica lo que hiciste. Un agente no necesita que lo lleves de la mano. Necesita un objetivo y el contexto adecuado.
+El modelo que eliges importa más que antes. Hace un año, un modelo podía esbozar una función. Los mejores de hoy pueden refactorizar un módulo con criterio, y Claude, Codex y Gemini se empujan mutuamente cada mes. Los precios también se acercan, porque todos copian al primero que encuentra un precio sostenible.
 
-> El salto de asistente a agente no es una mejora de velocidad. Es un cambio en la descripción del puesto. Pasas de escribir código a dirigir trabajo.
+## Agentes con su propia máquina
 
-[Claude Code](/es/blog/inside-the-claude-folder/) casi no necesita setup. Sin *lock-in* de editor. Apúntalo a tu repo, suelta una carpeta `.claude` con reglas y convenciones, y se adapta. Lo conté en [Dentro de la Carpeta .claude](https://chemaclass.com/blog/inside-the-claude-folder/).
+El siguiente paso fue darle al agente una máquina propia.
 
-El modelo que eliges importa más que antes. Los modelos frontera de hoy están muy por delante de los de hace un año. La distancia entre *"puede esbozar una función"* y *"puede refactorizar un módulo con criterio"* se cerró más rápido de lo esperado, y sigue cerrándose mientras Claude, Codex y Gemini se empujan mutuamente cada mes. Los precios también se están acercando, lo cual es una forma educada de decir que todos copian al primero que acierta con la versión sostenible.
+[OpenClaw](https://openclaw.ai) es el ejemplo más claro. Es un programa open source que corres en tu propio hardware (un Mac Mini, un portátil viejo, un servidor alquilado). Mantiene un agente encendido todo el día, conectado a tus apps de mensajería, archivos y calendario. Tú eliges el modelo: Opus, GPT o uno local vía [Ollama](https://ollama.com). Cuando un proveedor aprieta límites o sube precios, cambias.
 
-## Agentes con casa propia
+Un agente de programación trabaja dentro de un repo en una tarea. El mío, [Sauron](https://sauronbot.github.io/about/), trabaja a lo largo de días y herramientas. Revisa mis PRs, abre issues, escribe código, saca contribuciones a open source y me lleva la contraria cuando estoy a punto de obsesionarme con algo. Cualquier cosa que yo pueda hacer en un ordenador, él también la hace, y más rápido.
 
-El siguiente salto no fueron modelos más listos, fueron agentes con su propia máquina.
-
-[OpenClaw](https://openclaw.ai) es el ejemplo más claro. Es un gateway open source que corres en tu propio hardware (Mac Mini, portátil viejo, VPS), un agente siempre encendido conectado a tus apps de mensajería, archivos y calendario. Tú pones el cerebro: Opus, GPT o un modelo local vía [Ollama](https://ollama.com). Cuando un proveedor aprieta límites o sube precios, cambias. El setup es tuyo.
-
-Un agente de programación vive dentro de un repo durante una tarea. Un agente estilo OpenClaw vive en *tu vida*, a lo largo de días y herramientas. [Sauron](https://sauronbot.github.io/about/) es el mío. Revisa mis PRs, abre issues, escribe código, saca contribuciones a open source y me lleva la contraria cuando estoy a punto de obsesionarme con algo. Cualquier cosa que yo pueda hacer en un ordenador, él también la hace, solo que más rápido. Deja de ser una herramienta que abres y pasa a ser un sitio donde trabajas.
-
-> Un agente de programación es un compañero al que invitas a una tarea. Un agente *gateway* es un compañero que vive en una máquina y aparece cada día.
-
-Los proveedores cambian planes y límites más rápido de lo que nadie puede seguir, así que la gente monta setups que no dependen de un solo proveedor. El logo del modelo importa menos cada trimestre, y la arquitectura alrededor importa más.
+Los proveedores cambian sus planes y límites más rápido de lo que puedes seguir, así que ayuda tener un setup que no dependa de uno solo.
 
 ## IA más allá de los desarrolladores
 
-La IA para programar fue la historia más ruidosa porque los desarrolladores hablamos alto. La historia más grande es que las herramientas agénticas están llegando a gente que nunca escribió una línea de código.
+La IA para programar se llevó casi toda la atención porque los desarrolladores hablamos alto. El cambio más grande es que los agentes ya llegan a gente que nunca escribió una línea de código.
 
-[El modo agente de ChatGPT](https://openai.com/index/introducing-chatgpt-agent/) y [Cowork de Claude](https://claude.com/product/cowork) son los ejemplos obvios: una IA que lee tus documentos, rellena tus hojas de cálculo, redacta tus slides y corre código por ti en segundo plano. [Claude Design](https://www.anthropic.com/news/claude-design-anthropic-labs) salió el 17 de abril y [tumbó la acción de Figma más de un 7% el día del lanzamiento](https://sherwood.news/tech/anthropic-launches-claude-design-sending-shares-of-figma-down/). El pitch es sencillo: describe lo que quieres, consigue un prototipo que funciona y pásaselo a Claude Code para llevarlo a producción. Un flujo que antes necesitaba un diseñador, un PM, un ingeniero de frontend y tres rondas de revisión queda comprimido en una conversación.
+[El modo agente de ChatGPT](https://openai.com/index/introducing-chatgpt-agent/) y [Cowork de Claude](https://claude.com/product/cowork) leen tus documentos, rellenan tus hojas de cálculo, redactan tus slides y corren código por ti en segundo plano. [Claude Design](https://www.anthropic.com/news/claude-design-anthropic-labs) salió el 17 de abril, y [la acción de Figma cayó más de un 7% ese día](https://sherwood.news/tech/anthropic-launches-claude-design-sending-shares-of-figma-down/). Describes lo que quieres, recibes un prototipo que funciona y se lo pasas a Claude Code para llevarlo a producción. Antes eso pedía un diseñador, un PM, un ingeniero de frontend y tres rondas de revisión.
 
-Lovable, v0, Canva y la propia Figma están bajo presión para repensar su posicionamiento. Si Claude Design "mata" a alguno es la pregunta equivocada. La correcta es qué pasa cuando hacer un prototipo usable baja de *"contrata un diseñador"* a *"descríbelo en voz alta."*
+Lovable, v0, Canva y la propia Figma tienen que repensar lo que venden cuando *"contrata un diseñador"* pasa a ser *"descríbelo en voz alta."*
 
-Las empresas que lo sienten primero no son las herramientas de diseño. Son los negocios pequeños que no podían pagar diseño, los *founders* montando un *pitch deck* a las tantas de la noche, los PMs probando una idea antes de convocar una reunión. Habrá una minoría de casos donde alguien sí hubiera pagado a un diseñador y ahora no lo hace, y ese coste es real. Pero en la mayoría, la IA no reemplazó a nadie: rellenó un hueco donde nunca iba a haber uno.
+Los primeros en notarlo son los negocios pequeños que no podían pagar diseño, los *founders* que montan un *pitch deck* a las tantas de la noche y los PMs que prueban una idea antes de convocar una reunión. Unos pocos habrían pagado a un diseñador y ahora no lo hacen, y ese coste es real. Para la mayoría, nunca iba a haber un diseñador.
 
 ![Pequeña biblioteca con estanterías de madera y pilas de libros](/images/blog/2026-05-01/middle.webp)
 
 ## Los niveles de adopción de la IA
 
-Cada empresa con la que hablo está en algún punto de esta escalera. Los niveles no van de cuánto pagas en licencias, sino de cuán metida está la IA en cómo se hace el trabajo, y no solo en ingeniería.
+Cada empresa con la que hablo está en algún punto de esta escalera. Los niveles miden cuán metida está la IA en tu forma de trabajar, en ingeniería y fuera de ella. Lo que pagas en licencias te dice poco.
 
 ### Nivel 0: Negación
 
-*Postura a nivel empresa.* Nada de IA, oficialmente. Algunas personas usan ChatGPT en su portátil personal y no lo mencionan. A la dirección le preocupan las fugas de propiedad intelectual, o no lo ha puesto como prioridad. La conversación se queda en *"deberíamos mirarlo algún día."*
+*Postura a nivel empresa.* Oficialmente, no hay IA. Algunas personas usan ChatGPT en su portátil personal y no lo mencionan. A la dirección le preocupa que se filtren el código y los documentos de la empresa, o no ha hecho de la IA una prioridad. La conversación se queda en *"deberíamos mirarlo algún día."*
 
-El riesgo aquí no es la tecnología, es el tiempo. Cada mes en el Nivel 0 es un mes en el que tu competencia aumenta su ventaja.
+Cada mes que pasas en el Nivel 0, tu competencia aumenta su ventaja.
 
 ### Nivel 1: Productividad personal
 
-*Adopción individual.* La IA se tolera, quizá hasta se anima. Cada uno la usa a su manera: ChatGPT en una pestaña, Copilot en el IDE, Claude para lo más peliagudo, una herramienta de diseño para los mockups. La producción sube, pero el *know-how* se queda dentro de cada cabeza. Dos ingenieros, dos PMs o dos diseñadores del mismo equipo sacan resultados muy distintos porque promptean distinto.
+*Adopción individual.* La IA se permite, quizá hasta se fomenta, y cada uno la usa a su manera: ChatGPT en una pestaña, Copilot en el IDE, Claude para lo más peliagudo, una herramienta de diseño para los mockups. La producción sube, pero el *know-how* se queda dentro de cada cabeza. Dos ingenieros del mismo equipo sacan resultados muy distintos porque promptean distinto, y lo mismo les pasa a dos PMs o a dos diseñadores.
 
-La mayoría de empresas están aquí a principios de 2026. Es una mejora real frente al Nivel 0, y es donde nace el mito de *"la IA te da velocidad"*. Como ya [defendí antes](https://chemaclass.com/blog/ai-gives-you-speed-not-quality/), velocidad sin dirección compartida es caos más rápido.
+La mayoría de empresas están aquí a principios de 2026, y es una mejora real frente al Nivel 0. Pero, como ya [defendí antes](https://chemaclass.com/blog/ai-gives-you-speed-not-quality/), un equipo sin una dirección compartida usa esa producción extra para liarla más rápido.
 
 ### Nivel 2: Prácticas compartidas
 
-El equipo acuerda cómo usar la IA: convenciones compartidas, prompts que la gente reutiliza, reglas en el repo, un criterio común sobre cuándo fiarse del output y cuándo discutirlo. Las *code reviews* pillan los errores de IA igual que pillan los humanos, y las *design reviews* también. Se exigen tests tanto si escribió el código una persona como si lo escribió un modelo.
+El equipo acuerda cómo usar la IA. Tiene convenciones compartidas, prompts que la gente reutiliza y reglas en el repo, y sabe cuándo fiarse del output y cuándo discutirlo. Las *code reviews* y las *design reviews* pillan los errores de la IA igual que los de una persona. Se exigen tests tanto si el código lo escribió una persona como si lo escribió un modelo.
 
-Este es el primer nivel en el que la IA pasa a ser una capacidad de equipo en vez de un hábito personal. Techo más alto, suelo más alto. La gente nueva se pone al día más rápido porque los prompts y las reglas capturan cómo trabaja el equipo.
+A partir de este nivel, la IA es una capacidad del equipo. La gente nueva se pone al día más rápido, porque los prompts y las reglas enseñan cómo trabaja el equipo.
 
 ### Nivel 3: Herramientas con contexto
 
-El equipo invierte en contexto: archivos de reglas, convenciones, docs de arquitectura que los agentes pueden leer y [servidores MCP](https://chemaclass.com/blog/mcp-giving-your-ai-agent-the-right-context/) que conectan a los agentes con las bases de datos, APIs y herramientas internas que necesitan. La IA deja de ser un asistente genérico y se parece más a un compañero que se ha leído los docs de onboarding.
+El equipo pone por escrito lo que los agentes necesitan saber: archivos de reglas, convenciones, docs de arquitectura. Los [servidores MCP](https://chemaclass.com/blog/mcp-giving-your-ai-agent-the-right-context/) conectan a los agentes con las bases de datos, las APIs y las herramientas internas. La IA empieza a trabajar como un compañero que se ha leído los docs de onboarding.
 
-A este nivel, la calidad depende menos del modelo y más del contexto que lo rodea. Un modelo más flojo con buen contexto le gana a un modelo frontera sin él. Una buena documentación y una arquitectura limpia rinden el doble: ayudan tanto a humanos como a agentes.
+A este nivel, la calidad depende más del contexto que del modelo. Un modelo más flojo con buen contexto le gana al mejor modelo sin él. Una buena documentación y una arquitectura limpia ahora rinden el doble, porque las usan los humanos y los agentes.
 
 ### Nivel 4: Equipos de agentes
 
-En vez de un asistente, tienes un escuadrón: un *coach* de [TDD](/es/blog/test-driven-development/), un revisor de *clean code*, un arquitecto de dominio, alguien que mantiene la documentación. Fuera de ingeniería, la misma idea aplica con agentes de *research*, diseño y *ops*. Cubrí el lado de desarrollo en [Construye tu Propio Equipo de Agentes](https://chemaclass.com/blog/build-your-own-team-of-agents/), y el *leverage* es real.
+Tienes varios agentes con trabajos distintos: un *coach* de [TDD](/es/blog/test-driven-development/), un revisor de *clean code*, un arquitecto de dominio, uno que mantiene la documentación. Fuera de ingeniería, la misma idea se aplica con agentes de *research*, diseño y *ops*. Cubrí el lado de desarrollo en [Construye tu Propio Equipo de Agentes](https://chemaclass.com/blog/build-your-own-team-of-agents/).
 
-Los humanos dejan de competir con la IA en velocidad y empiezan a dirigirla. Revisas, decides y marcas el listón. Los agentes se encargan de teclear, y cada vez más de pensar. El *[pair programming](/es/blog/effective-pair-programming/)* con una persona sigue ganando en los *trade-offs* complejos, pero siempre tienes un agente disponible para el resto.
+Tú revisas, decides y marcas el listón. Los agentes se encargan de teclear y, cada vez más, de pensar. El *[pair programming](/es/blog/effective-pair-programming/)* con una persona sigue ganando en los *trade-offs* complejos, y para el resto siempre tienes un agente disponible.
 
-A nivel empresa, el organigrama, los roles y los procesos siguen siendo los de antes. Lo que cambia es que cada persona produce mucho más, y eso se nota en los resultados del equipo. El Nivel 4 multiplica el *output* dentro de la estructura existente. El Nivel 5 cambia la estructura.
+El organigrama, los roles y los procesos siguen siendo los mismos. Cada persona produce mucho más dentro de ellos.
 
 ### Nivel 5: Flujos nativos de IA
 
-El cambio final es sobre cómo funciona la empresa. Los procesos se diseñan *alrededor* de los agentes en vez de encajarlos a la fuerza. Los tickets se redactan para que un agente pueda actuar sobre ellos, y las revisiones asumen que parte del trabajo lo escribió una máquina. Las decisiones de arquitectura tienen en cuenta lo que los agentes hacen bien y lo que no. Incluso cambia la contratación: un IC senior en el Nivel 5 se parece más a un *tech lead* orquestando un equipo mixto de personas y agentes que a un contribuidor individual clásico.
+En este nivel, la empresa cambia su forma de funcionar y diseña sus procesos alrededor de los agentes. Los tickets se redactan para que un agente pueda actuar sobre ellos, y las revisiones asumen que una máquina escribió parte del trabajo. Las decisiones de arquitectura tienen en cuenta lo que los agentes hacen bien y lo que no. También cambia la contratación: un contribuidor individual senior en el Nivel 5 trabaja más como un *tech lead*, con un equipo de personas y agentes.
 
-Pocas empresas están del todo aquí en 2026, pero la dirección es lo bastante evidente como para que ignorarla sea, en sí misma, una decisión.
+Pocas empresas están del todo aquí en 2026, pero ya se ve la dirección.
 
-> No subes de nivel comprando mejores herramientas. Subes cambiando cómo se organiza y se revisa el trabajo.
+Para subir de nivel, cambia cómo se organiza y se revisa el trabajo. Unas herramientas mejores no lo harán por ti.
 
-## La IA no te está robando el trabajo
+## La IA cambia más trabajos de los que quita
 
-Sigo oyendo a gente contar esto como una historia de despidos. Ese encuadre es vago.
+Sigo oyendo a gente contar esto como una historia de despidos, y me parece un análisis perezoso.
 
-La revolución industrial no acabó con el trabajo. Acabó con tipos concretos de trabajo y creó otros. Los que más perdieron se negaron a reciclarse. Los que más ganaron aprendieron a manejar las máquinas nuevas en lugar de competir con ellas.
+La revolución industrial acabó con tipos concretos de trabajo y creó otros. Los que se negaron a aprender las máquinas nuevas fueron los que más perdieron, y los que aprendieron a manejarlas fueron los que más ganaron.
 
-El patrón es el mismo. La IA no te quita el trabajo, está cambiando en qué consiste tu trabajo. Un desarrollador que aprende a dirigir agentes entrega más que uno que se niega. Una diseñadora que hace diez versiones antes de comer con Claude Design diseña más que una que sigue abriendo Figma desde cero. Un PM que envía prototipos prioriza mejor que uno que escribe *specs* que nadie lee.
+Ahora veo el mismo patrón. Un desarrollador que aprende a dirigir agentes entrega más que uno que se niega. Una diseñadora que hace diez versiones antes de comer con Claude Design llega más lejos que una que sigue abriendo Figma desde cero. Un PM que entrega prototipos prioriza mejor que uno que escribe *specs* que nadie lee.
 
-> La IA no reemplaza al trabajador con habilidades. Reemplaza al trabajador que cree que la habilidad es un activo fijo en vez de un objetivo móvil.
+Con la formación, el modelo y el setup adecuados para tu contexto, la IA te da 10x de velocidad sin perder calidad. Lo he visto. Solo pasa cuando ya sabes cómo es un buen resultado. Sin esa base, tienes 10x más de trabajo mediocre.
 
-Con la formación, el modelo y el setup adecuados para tu contexto, la IA te da 10x de velocidad sin perder calidad. Lo he visto, y no es marketing. Pero el 10x solo aparece cuando ya sabes qué es "bueno". Sin esa base, la IA produce encantada 10x más de trabajo mediocre.
+## Solo puedes dirigir lo que entiendes
 
-Esa es la versión honesta de la promesa: la IA puede producir basura diez veces más rápido, *y* trabajo excelente diez veces más rápido. Cuál te toca depende de ti.
+Tu atención pasa de los detalles a la dirección: qué construyes, para quién y qué *trade-offs* aceptas. Los agentes hacen la mayor parte de la implementación mientras tú proteges la calidad y la coherencia.
 
-## A dónde cambia tu atención
+Es una buena noticia si prefieres la arquitectura a teclear. Pero solo puedes trabajar en el nivel alto si conoces el nivel bajo lo bastante bien como para pillar los errores. El agente te va a entregar un test que pasa por la razón equivocada, un refactor que cambia el comportamiento bajo carga o un diseño que se rompe en móvil. Si no lo ves, estás dando el visto bueno a lo que aparezca.
 
-Dejas de pensar primero en los detalles y empiezas a pensar en la dirección: qué estamos construyendo, para quién, con qué forma y con qué *trade-offs*. Los agentes hacen luego la mayor parte de la implementación mientras tú proteges la calidad y la coherencia.
+## Los equipos que se saltan niveles fracasan
 
-Esto suena a buenas noticias para quien prefiera la arquitectura a teclear, y lo es. Pero hay una trampa: solo puedes trabajar en el nivel alto si conoces el nivel bajo lo bastante bien como para pillar las desviaciones. Cuando el agente produce algo sutilmente mal (un test que pasa por la razón equivocada, un refactor que cambia el comportamiento bajo carga, un diseño que se rompe en móvil), necesitas verlo al instante. Si no puedes, no estás dirigiendo. Estás dando el visto bueno a lo que aparezca.
+Lo veo pasar. Un equipo salta del Nivel 1 al Nivel 4 porque la dirección leyó un post sobre escuadrones de agentes. Entonces los agentes producen montañas de código malo, porque el equipo nunca acordó qué significa calidad.
 
-> La IA te deja dedicar más tiempo a la dirección, pero solo si ya te ganaste el derecho a ignorar los detalles. Ese derecho se gana dominándolos antes.
+El orden importa. Las prácticas compartidas van antes que el contexto, el contexto antes que los equipos de agentes, y los equipos de agentes antes que los flujos nativos de IA. Cada nivel necesita el anterior, igual que el *clean code* necesita buenos nombres, y para poner buenos nombres tienes que saber qué estás modelando.
 
-## Por qué importa la escalera
+Un gran presupuesto en IA no te deja saltarte las partes aburridas. En los próximos años, espero que salgan ganando las empresas que suban un nivel cada vez.
 
-Veo equipos que se saltan niveles y fracasan. Un equipo salta del Nivel 1 al Nivel 4 porque la dirección leyó un post sobre escuadrones de agentes, y los agentes producen montañas de código malo porque nadie acordó qué significa calidad. Los agentes no son el problema. Lo es la base que falta.
+## Tu siguiente paso depende de tu nivel
 
-La escalera es un orden que importa. Prácticas compartidas antes que *context engineering*, *context engineering* antes que equipos de agentes, y equipos de agentes antes que flujos nativos de IA. Cada nivel se construye sobre el anterior, igual que el *clean code* se construye sobre el *naming* y el *naming* sobre saber qué estás modelando.
+En Nivel 0 o 1, decide en equipo cómo usar estas herramientas antes de comprar más licencias. Escríbelo, commitéalo al repo y revísalo cada semana o cada mes, según cambien las herramientas.
 
-Las empresas que van a ganar los próximos años no son las que tienen el mayor presupuesto en IA. Son las que suben esta escalera con intención, un nivel cada vez, sin saltarse las partes que parecen aburridas.
+En Nivel 2 o 3, busca el contexto que falta. Piensa en qué aprendería una persona nueva la primera semana sobre tu *codebase*, tu producto o tu marca que tu IA no sabe. Escríbelo. Una tarde de reglas y docs te rinde durante meses.
 
-## Por dónde empezar
+Más arriba, mira al equipo. Pregúntate cómo tiene que cambiar para que la IA amplifique lo que ya hacéis bien. Esa pregunta es para quien lidera, y una herramienta nueva no la contesta.
 
-En Nivel 0 o 1, el siguiente paso no es comprar más licencias. Es decidir, como equipo, cómo usar estas herramientas. Escríbelo, commitéalo al repo y revísalo cada pocos meses a medida que las herramientas cambian.
-
-En Nivel 2 o 3, mira dónde falta contexto. ¿Qué no sabe tu IA de tu *codebase*, tu producto o tu marca que una persona recién contratada aprendería la primera semana? Escríbelo. Una tarde de reglas y docs te rinde durante meses.
-
-Más arriba, la pregunta se invierte. Dejas de preguntarte *"¿cómo uso mejor la IA?"* y empiezas a preguntarte *"¿cómo tiene que cambiar mi equipo para que la IA amplifique lo que ya hacemos bien?"* Esa es una pregunta de liderazgo, no de *tooling*.
-
-> La IA va rápido, pero el trabajo de adoptarla sigue siendo lento y humano. Las herramientas son la parte fácil. La parte difícil es decidir qué es "bueno", escribirlo y sostener la línea.
-
-La IA puede ejecutar, pero no sabe a dónde vas. Puede producir, pero no sabe qué vale la pena producir. Esa parte sigue siendo nuestra. La velocidad es un regalo, la dirección es una responsabilidad. Del ingeniero en solitario del Nivel 1 a la organización nativa de IA del Nivel 5, la misma verdad se mantiene: el humano supervisa, entiende y da sentido. La máquina hace el resto.
-
-Cuando se relaje el *hype* (y se relajará), la pregunta no va a ser *"¿usaste IA?"*, todo el mundo lo habrá hecho. La pregunta va a ser *"¿a qué nivel, y con qué dirección?"*
+Estés en el nivel que estés, escribe qué es un buen resultado y exígelo en tu equipo.
 
 ![Sala de lectura con un libro abierto sobre una mesa de madera](/images/blog/2026-05-01/footer.webp)

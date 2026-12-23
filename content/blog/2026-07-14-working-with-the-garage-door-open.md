@@ -1,12 +1,12 @@
 +++
 title = "Working With the Garage Door Open"
-description = "Working in the open lets people help while the work is still shapeable. The real skill is pushing the right signal to the right room."
+description = "If you show your work while it can still change, people can help you. How to do it, and how to tell the right people that it's there."
 draft = false
 [taxonomies]
 tags = [ "communication", "leadership", "career", "mentoring" ]
 [extra]
-tldr = "Working in the open lets people help while the work can still change. But visibility is passive, so push the right signal to the right room."
-subtitle = "Visibility is passive, signal is not"
+tldr = "Show your work while it can still change, so people can help. Then post it where the right people will read it, with enough context and one clear question."
+subtitle = "Show the work early, and tell the right people"
 static_thumbnail = "/images/blog/2026-07-14/cover.webp"
 series = "leadership"
 series_order = 8
@@ -21,81 +21,67 @@ related_readings = [
 ]
 +++
 
-Most people work with the garage door closed. They work in private and raise it only when the car is polished and parked. The neighbors see a finished thing. Never the work.
+The writer Robin Sloan has a phrase for showing your work before it's finished: working with the garage door open. The researcher [Andy Matuschak](https://notes.andymatuschak.org/Work_with_the_garage_door_up) turned it into a practice. He leaves his notes and half-baked ideas visible to anyone walking past.
 
-The phrase comes from writer Robin Sloan. Researcher [Andy Matuschak](https://notes.andymatuschak.org/Work_with_the_garage_door_up) turned it into a practice: notes and half-baked ideas visible to anyone walking past.
+At work, we usually do the opposite. We raise the door once the car is polished and parked, when nobody can help with it anymore.
 
-Open the door.
+Open it earlier, and tell the right people that it's open.
 
 <!-- more -->
 
-It means showing the work while it's still in progress. The draft with the ugly variable names. The experiment you're halfway through. Not the demo. The middle.
+That means showing the draft with the ugly variable names, or the experiment you're halfway through.
 
-## Why we keep it closed
+## A closed door feels safe
 
-Fear, mostly. A closed door protects you. Nobody judges a mess they can't see.
+A closed door protects you, because nobody judges a mess they can't see. So you hide the drafts, and you only push the code once it's clean enough to survive a review.
 
-So we hide the drafts. We only push code once it's clean enough to survive review. By the time anyone sees the work, every real decision was made in private.
+By then, you've made every real decision in private. You also missed the moments when a colleague could have helped you with one.
 
-That instinct feels safe. It costs you the exact moments where help was still possible.
+## People can change what they can see
 
-> A finished result can only be admired. A work in progress can be shaped.
+When people see the work in progress, they can still change it. A teammate spots the dead end before you sink another day into it. A junior asks the "dumb" question that turns out to be the real problem. In [pair programming](/blog/effective-pair-programming/), this happens live.
 
-## What the open door gives you
+Juniors also learn that seniors struggle. When a junior watches you get stuck and google an error you "should" know, they see what a normal day looks like.
 
-When people see the middle, they can change it. A teammate spots the dead-end approach before you sink another day into it. A junior asks the "dumb" question that turns out to be the real problem. [Pair programming](/blog/effective-pair-programming/) is this at its purest: the door open, live.
+I lived this with [bashunit](/blog/bashunit/), my bash testing library. I shipped it imperfect, and the people who looked inside shaped it with bug reports, feature requests, and pull requests. The same happened with [Phel](/blog/phel-first-release/) and [my public `.claude` folder](/blog/inside-the-claude-folder/). It's [the open-source way](/blog/open-source-software/).
 
-The open door also kills the myth that seniors don't struggle. When a junior watches you get stuck and google an error you "should" know, they learn what real work looks like. Not the highlight reel.
+## An open door isn't enough
 
-I lived this with [bashunit](/blog/bashunit/), my bash testing library. I shipped it imperfect. Everyone who looked inside the garage shaped it: bug reports, feature requests, pull requests. Same with [Phel](/blog/phel-first-release/) and [my public `.claude` folder](/blog/inside-the-claude-folder/). [The open-source way](/blog/open-source-software/).
+You open a PR, write notes in a shared doc, and wait for help to arrive. It doesn't, because nobody knows there's something to look at.
 
-## But an open door isn't enough
+Making your work public is the first step. The second is to choose who should see it and tell them.
 
-Here's the trap. You leave the door up, open a PR, write notes in a shared doc, and wait for help to arrive.
+## Post where the right people read
 
-It doesn't. Nobody wanders into your garage.
+Each channel has its own readers, and they expect different things from it:
 
-Visibility is passive. "Public by default" is the floor, not the goal.
+- **`#general`.** The whole company reads it. Post only what matters to everyone.
+- **`#engineering`.** The tech team reads it. This is where a work-in-progress update belongs.
+- **`#insights`.** Interested people opt in, for industry news and customer signals. It's useful, but nobody has to read it.
+- **`#random`.** Nobody has to read it. Say whatever you want.
 
-> Leaving the door open is not the same as inviting someone in.
+In the wrong channel, the same update is noise, or nobody sees it.
 
-The skill isn't openness. It's pushing the right signal to the right people, on purpose.
+## A good update answers the first questions
 
-## Push signal to the right room
+_"Hey, I pushed something"_ doesn't give anyone enough to help you. Add the context a reader needs to answer without asking you anything first.
 
-Every channel comes with an expectation of who reads it. Matching your update to it is the whole game. Post in the wrong room and you're noise or invisible.
+Say I'm halfway through a pilot: a new way to slice and [review pull requests](/blog/pull-request-vs-pair-prog/), tested on one team. I don't wait for the end. I post a short update in `#engineering` that says where I'm stuck and asks for one thing. _"Has anyone tried this with a monorepo?"_ gets answers.
 
-- **The whole company reads it.** `#general`. Post only what matters to everyone.
-- **The tech team reads it.** `#engineering`. Where a work-in-progress update belongs.
-- **Interested people opt in.** `#insights`: industry news, customer signals. Useful, but nobody has to read it.
-- **Nobody has to read it.** `#random`. Say whatever.
-
-Same update, four different outcomes depending on where it lands. Learn the map before you broadcast.
-
-## What a good signal looks like
-
-A good update is not _"hey, I pushed something."_ It carries enough context that a reader can engage without asking you a single question.
-
-Say I'm halfway through a pilot: a new way to slice and [review pull requests](/blog/pull-request-vs-pair-prog/), tested on one team. I don't wait for the end. A short update goes to `#engineering`: where I'm stuck, plus one explicit ask. _"Has anyone tried this with a monorepo?"_ gets answers.
-
-When the pilot ends, the result goes to the same room:
+When the pilot ends, I post the result in the same channel:
 
 - **What I tried** and why it mattered.
 - **What worked**, with a concrete before and after.
-- **What didn't**, honestly. The failed part is the most useful part.
-- **What you'd do** to try it yourself.
+- **What didn't.** This is the most useful part.
+- **How to try it** on your own team.
 
-Both are signals, not statuses. They turn one team's experiment into something the whole org can copy or shoot down. This is [Ship, Show, Ask](/blog/ship-show-ask/) applied past the pull request.
+With that, another team can copy the experiment or tell me why it won't work for them. It's [Ship, Show, Ask](/blog/ship-show-ask/) applied to more than pull requests.
 
-## Start small
+## Start with one thing this week
 
-Pick one thing this week. One experiment, one draft, one stuck moment. Do two things: leave the door open, then walk out and tell the right room it's there.
+Pick one experiment, one draft, or one thing you're stuck on. Put it where people can see it. Then tell the right channel that it's there, and ask one question.
 
-You'll get help you didn't expect. You'll teach someone without meaning to. And the fear that kept the door down will look smaller from the other side.
-
-The polished result impresses people. The pushed signal is how the work gets better.
-
-Open the door. Then point at it.
+You'll get help you didn't expect, and you'll teach someone without meaning to. The next time, showing unfinished work will feel less scary.
 
 {% <kudos> %}
 Thanks to my colleague Aike, who gave me the idea in one of our conversations about making work visible.

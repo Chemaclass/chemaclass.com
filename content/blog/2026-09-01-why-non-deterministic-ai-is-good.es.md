@@ -1,12 +1,12 @@
 +++
-title = "Por qué es bueno que la IA no sea determinista"
-description = "Mismo prompt, respuesta distinta. Esa impredecibilidad es lo que hace útil a la IA generativa."
+title = "Por Qué Es Bueno que la IA No Sea Determinista"
+description = "El mismo prompt te da una respuesta distinta cada vez. Cómo usar esa variedad y cómo limitarla cuando solo hay una respuesta correcta."
 draft = true
 [taxonomies]
 tags = [ "ai", "software", "psychology" ]
 [extra]
-tldr = "Mismo prompt, respuesta distinta: eso es la función, no el fallo. La varianza es lo que hace útil la generación, así que abrázala donde ayuda y acótala donde duele."
-subtitle = "La aleatoriedad es el precio de la creatividad"
+tldr = "El mismo prompt te da respuestas distintas, y puedes aprovecharlo. Lánzalo varias veces y quédate con la mejor, y limita la variedad cuando solo haya una respuesta correcta."
+subtitle = "Cómo usar la variedad y cuándo limitarla"
 static_thumbnail = "/images/blog/2026-09-01/cover.webp"
 series = "ai"
 series_order = 10
@@ -21,59 +21,51 @@ related_readings = [
 ]
 +++
 
-Lancé el mismo prompt dos veces y obtuve dos respuestas distintas. Mi primer instinto fue pensar que estaba roto. Me llevó un rato darme cuenta de lo contrario: esa diferencia es donde vive casi todo el valor.
+Lancé el mismo prompt dos veces y obtuve dos respuestas distintas. Mi primer instinto fue pensar que estaba roto. Me llevó un rato ver que la diferencia entre las dos era la parte útil.
 
 <!-- more -->
 
-> El no-determinismo es el precio de la creatividad, y vale la pena pagarlo.
+## Los programadores esperamos siempre la misma salida
 
-## El instinto de esperar determinismo
+Como programadores nos enseñan a confiar en la repetibilidad: la misma entrada da la misma salida. Cuando un test pasa una vez y falla la siguiente, o un build sale distinto, lo tratamos como un bug. Así que cuando un [LLM](/es/blog/the-levels-of-ai-adoption/) (un modelo de lenguaje de gran tamaño) lo dice de otra forma en la segunda llamada, también queremos llamarlo bug.
 
-Como programadores nos enseñan a confiar en la repetibilidad. Misma entrada, misma salida. Los tests inestables fallan. Los builds no reproducibles fallan. Así que cuando un LLM devuelve una frase distinta en la segunda llamada, el reflejo es decir que está roto.
+Funciona así por diseño.
 
-No lo está. Es la forma de la herramienta.
+## La aleatoriedad permite al modelo encontrar alternativas
 
-> Si querías una tabla de lookup, la habrías escrito.
+Un modelo escribe un token cada vez (una palabra, o un trozo de una). Si siempre elige el token más probable, el texto sale plano y repetitivo. Así que elige al azar entre los probables, y así llega a otras respuestas plausibles.
 
-## La creatividad exige una tirada de dados
+Un ajuste llamado _temperatura_ controla cuánto azar hay en esa elección. Cerca de cero, las respuestas son más consistentes, y pierdes variedad.
 
-Un modelo que siempre elige el token más probable produce texto plano y repetitivo. El muestreo introduce aleatoriedad, y esa aleatoriedad es lo que le permite explorar completados plausibles. Baja la temperatura hacia cero y cambias rango por consistencia.
+## Lanza un prompt tres veces y compara
 
-Pregúntate: ¿quieres una herramienta que siempre te dé la misma respuesta, o una que pueda sorprenderte de forma útil?
+Cuando lanzo el mismo prompt tres veces, obtengo tres formas de estructurar una función, o tres tonos para el mismo texto. Es una forma barata de explorar varias opciones a la vez.
 
-## No-determinismo como búsqueda
+Antes preguntaba una vez y aceptaba la respuesta. Ahora pregunto varias veces y elijo.
 
-Cuando lanzo el mismo prompt tres veces, obtengo tres ángulos del problema. Tres formas de estructurar una función. Tres tonos. Tres encuadres. Eso no es ruido. Es exploración paralela barata.
+## Algunas tareas tienen una sola respuesta correcta
 
-Un modelo determinista me da una opción. Uno no-determinista me da una distribución de la que elegir.
+La variedad estorba cuando solo una respuesta es correcta, como en matemáticas, extracción de datos, formatos estrictos o llamadas a herramientas. Ahí puedes limitarla:
 
-> Mi flujo pasó de "pregunta y acepta" a "muestrea y elige."
+- Pon una temperatura baja.
+- Pide una salida estructurada que siga un schema.
+- Valida el resultado y reintenta cuando falle.
+- Puntúa muchas ejecuciones con evals, porque un solo assert solo comprueba una.
 
-## Dónde duele y qué hacer
+Recorre tu pipeline y decide qué partes necesitan ese control y cuáles ganan con la variedad.
 
-El no-determinismo rompe tareas con una única respuesta correcta: matemáticas, extracción, formato estricto, llamadas a herramientas. La solución no es pelear contra él, sino acotarlo.
+## Un setup más cuidado te da mejores respuestas
 
-- Temperatura baja.
-- Salidas estructuradas y schemas.
-- Reintentos con validación.
-- Evals en lugar de asserts.
+No puedo elegir qué respuesta me toca, pero sí lo que el modelo ve antes. En el agentic coding, eso importa más que el modelo: `CLAUDE.md`, convenciones del proyecto, skills, slash commands, plantillas, ejemplos, herramientas conectadas y los límites de `settings.json`.
 
-Saber qué partes del pipeline necesitan control y cuáles se benefician de la varianza.
+Con un setup flojo, las respuestas van en todas direcciones. Con uno cuidado, se quedan cerca de lo que es buen código en este repo. La aleatoriedad es la misma, pero aprovecho más respuestas.
 
-## El contexto es cómo guías los dados
+Por eso sigo trabajando en la [carpeta `.claude/`](/es/blog/inside-the-claude-folder/), en guías de estilo y ficheros de memoria, y en [skills bien acotados](/es/blog/skills-over-agents/).
 
-Si la salida es una distribución, mi trabajo es darle forma. No puedo elegir la semilla, pero sí el setup. En el agentic coding, el resultado depende menos del modelo y más de lo que el modelo ve: `CLAUDE.md`, convenciones del proyecto, skills, slash commands, plantillas, ejemplos, herramientas conectadas, barandillas en `settings.json`.
+## Un LLM se parece más a un colega que a una función
 
-Setup flojo, distribución ancha y ruidosa. Setup cuidado, distribución estrecha centrada en lo que significa "bueno" en este repo. La misma aleatoriedad, mejores muestras.
+Una función da una salida por entrada. Un colega te da un borrador distinto cada mañana, y a eso no lo llamas bug.
 
-> No elimino el no-determinismo. Hago que cada tirada caiga dentro de la diana.
-
-Por eso sigo invirtiendo en la [carpeta `.claude/`](/es/blog/inside-the-claude-folder/), en guías de estilo, en ficheros de memoria, en [skills bien acotadas](/es/blog/skills-over-agents/). Los retornos son compuestos.
-
-## Dejar de tratar la IA como una función
-
-Una función da una salida por entrada. Un colaborador me da un borrador distinto cada mañana. Un LLM es lo segundo. Juzgarlo con las reglas de lo primero es cómo los equipos acaban bloqueados en la "reproducibilidad," persiguiendo seeds que nunca van a necesitar.
-
-Abraza la varianza donde ayuda. Acótala donde estorba. Ese es el juego entero.
+Si tu equipo está bloqueado con la "reproducibilidad" y persigue seeds (el número que fija el azar), comprueba primero si la tarea tiene una sola respuesta correcta. Si la tiene, limita la variedad. Si no la tiene, lanza el prompt tres veces y quédate con la mejor.
 
 ![Árboles altos de distintas formas y tonos de verde en un parque iluminado por el sol](/images/blog/2026-09-01/footer.webp)

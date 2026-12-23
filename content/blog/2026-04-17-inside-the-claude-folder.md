@@ -6,7 +6,7 @@ updated = 2026-10-01
 [taxonomies]
 tags = [ "ai", "software", "tutorial", "craftsmanship", "developer-tools", "productivity" ]
 [extra]
-tldr = "A tour of the .claude folder: what rules, skills, agents, hooks and settings each do. Treat it like infrastructure, version it, and keep one spec when your team uses more than one AI tool."
+tldr = "A tour of the .claude folder: what rules, skills, agents, hooks and settings each do. Keep it in git, review changes to it like code, and use one spec when your team has more than one AI tool."
 subtitle = "A tutorial through rules, skills, agents, hooks, and settings"
 static_thumbnail = "/images/blog/2026-04-17/cover.webp"
 series = "ai"
@@ -28,11 +28,9 @@ faq = [
 ]
 +++
 
-Every project I work on has a `.claude/` folder at the root. Its source lives in git, like the rest of the code.
+Every project I work on has a `.claude/` folder at the root. Its source lives in git, like the rest of the code, so everyone who clones the repo gets the same setup.
 
-That folder turns Claude Code from a generic assistant into a project-aware teammate. Everyone who clones the repo inherits the same setup.
-
-Agentic coding is only as good as the context you give the agent. The `.claude/` folder is where that context lives.
+Claude Code reads that folder to learn how your project works. The better you describe the project there, the less you explain in each session.
 
 <!-- more -->
 
@@ -51,27 +49,25 @@ your-project/
     └── agents/             # specialized roles
 ```
 
-Six layers, one folder. Context, safety, procedures, guardrails, automation, specialists.
+You only need `CLAUDE.md` and `settings.json` to start. Add the rest when you have a reason to.
 
 ## The foundation
 
 ### CLAUDE.md: where everything starts
 
-Claude Code reads `CLAUDE.md` on every boot. The onboarding doc.
+Claude Code reads `CLAUDE.md` every time it starts. It's the onboarding doc for your project.
 
-In [Phel](https://github.com/phel-lang/phel-lang), mine covers the compiler pipeline (Lexer → Parser → Analyzer → Emitter), module structure, conventions, and key commands.
+In [Phel](https://github.com/phel-lang/phel-lang), mine covers the compiler pipeline (Lexer → Parser → Analyzer → Emitter), the module structure, the conventions, and the key commands.
 
 A global `~/.claude/CLAUDE.md` applies to _all_ your projects. The project file says _how this codebase works_. The global file says _how I work_.
 
-Every byte ships in every prompt. Keep it short. Past one screen, move detail into `rules/` or `skills/`.
-
-> A good `CLAUDE.md` is a good onboarding doc. The better it is, the less you repeat yourself.
+The whole file goes into every prompt, so keep it short. When it grows past one screen, move the detail into `rules/` or `skills/`.
 
 ### settings.json: safety before leverage
 
-Before giving the agent more power, lock down what it must never do.
+Before you give the agent more power, lock down what it must never do.
 
-`.claude/settings.json` holds three things: **permissions** (allow/deny), **hooks** (event commands), and **env** (variables). A gitignored `settings.local.json` keeps personal overrides separate.
+`.claude/settings.json` holds three things: **permissions** (allow/deny), **hooks** (event commands), and **env** (variables). Your personal overrides go in `settings.local.json`, which stays out of git.
 
 {% <deep_dive title="Permissions example from Phel"> %}
 
@@ -94,15 +90,13 @@ Before giving the agent more power, lock down what it must never do.
 
 {% </deep_dive> %}
 
-Allow unlocks flow. Deny stops the obvious mistakes, but it matches the command text, not what the command does. `find . -delete` walks past a `rm` deny rule. For a hard block, use a [hook](#hooks-automation-at-the-edges).
-
-> Deny rules catch the obvious. Hooks enforce the rest.
+The agent runs an allowed command without asking you. Deny rules stop the obvious mistakes, but they match the text of the command, so `find . -delete` walks past a rule that denies `rm`. For a hard block, use a [hook](#hooks-automation-at-the-edges).
 
 ## Procedures and guardrails
 
 ### Skills: procedures you can run
 
-Next pain after onboarding: repetition. Skills solve that.
+After onboarding, the next problem is repetition: you type the same procedure in every session. With a skill, you write it once.
 
 A skill is a folder in `.claude/skills/` with a `SKILL.md` inside: a short description plus the steps. Only the description sits in context. Claude loads the full skill when you call it with a slash, or on its own when the task matches the description.
 
@@ -115,19 +109,17 @@ A few from Phel:
 
 {% <deep_dive title="Skills vs rules vs raw prompting"> %}
 
-- **Raw prompt**: _"fix issue #42"_. Agent improvises. Different every time.
-- **Rule**: _"use conventional commits"_. Shapes output, not procedure.
-- **Skill**: _"`/gh-issue 42`"_. The procedure _is_ the instruction.
+- **Raw prompt**: _"fix issue #42"_. The agent improvises, and the result is different every time.
+- **Rule**: _"use conventional commits"_. It shapes the output and leaves the procedure open.
+- **Skill**: _"`/gh-issue 42`"_. The agent follows the procedure you wrote.
 
 Skills turn team habits into steps anyone can run.
 
 {% </deep_dive> %}
 
-> Skills capture what to do. Rules capture what not to do.
-
 ### Rules: the guardrails
 
-`CLAUDE.md` loads every session. Rules load only when they match. Files in `.claude/rules/` target code areas with glob patterns, so the context stays lean.
+`CLAUDE.md` loads in every session. A rule loads only when Claude works on files that match it. Each file in `.claude/rules/` targets a part of the code with a glob pattern (a path with wildcards), and that keeps the context short.
 
 {% <deep_dive title="Glob-targeted rules in practice"> %}
 
@@ -138,11 +130,11 @@ Rule files in [Phel](/blog/phel-first-release/):
 - **`phel.md`**: kebab-case, `defn-` private, `:doc`/`:example` required.
 - **`integration-tests.md`**: `--PHEL--` / `--PHP--` fixture sections.
 
-Compiler rules don't fire when editing Phel source. Phel rules don't fire when editing PHP infrastructure.
+The compiler rules don't load when Claude edits Phel source, and the Phel rules don't load when it edits the PHP infrastructure.
 
 {% </deep_dive> %}
 
-Rules are not suggestions. A convention change and its rule ship in the same commit. No drift, no outdated wiki.
+When you change a convention, change its rule in the same commit. A stale rule misleads the agent the way an outdated wiki page misleads a new colleague.
 
 ![Looking up at the steel trusses of an old bridge, with its concrete pillar in the meadow](/images/blog/2026-04-17/middle.webp)
 
@@ -150,9 +142,9 @@ Rules are not suggestions. A convention change and its rule ship in the same com
 
 ### Hooks: automation at the edges
 
-Rules tell the agent what to do. Hooks make sure it happens even if the agent forgets.
+The agent can forget a rule. A hook runs anyway, because Claude Code starts it.
 
-Hooks are shell commands triggered by Claude Code events (`PreToolUse`, `PostToolUse`, `Stop`), wired through `settings.json`. In Phel, `PreToolUse` blocks edits to critical files (`build/release.sh`, `.github/*`, `composer.lock`). `PostToolUse` auto-formats PHP via `php-cs-fixer`.
+Hooks are shell commands tied to Claude Code events (`PreToolUse`, `PostToolUse`, `Stop`) and configured in `settings.json`. In Phel, `PreToolUse` blocks edits to critical files (`build/release.sh`, `.github/*`, `composer.lock`), and `PostToolUse` formats PHP with `php-cs-fixer`.
 
 {% <deep_dive title="Hooks wiring"> %}
 
@@ -173,55 +165,43 @@ Hooks are shell commands triggered by Claude Code events (`PreToolUse`, `PostToo
 
 {% </deep_dive> %}
 
-> Rules are what the agent should know. Hooks are what the system enforces anyway.
-
 ### Agents: specialized roles
 
-Everything so far shapes one agent. Agents add specialists the main agent can delegate to, each with its own tools, permissions, and model. The most advanced piece, so add it last.
+Everything so far shapes one agent. In `.claude/agents/` you add specialists that the main agent can delegate to, each with its own tools, permissions, and model. It's the most advanced piece, so add it last.
 
 A few from Phel:
 
-- **Explorer** (Sonnet, read-only): files, structure mapping.
-- **[Clean Code](/readings/clean-code/) Reviewer**: SOLID and naming on diffs.
-- **TDD Coach**: red-green-refactor enforcement.
-- **Domain Architect**: module boundaries, compiler pipeline.
-- **Debugger**: compiler errors across all phases.
+- **Explorer** (Sonnet, read-only): finds files and maps the structure.
+- **[Clean Code](/readings/clean-code/) Reviewer**: checks SOLID and naming on diffs.
+- **TDD Coach**: enforces red-green-refactor.
+- **Domain Architect**: looks after module boundaries and the compiler pipeline.
+- **Debugger**: traces compiler errors across all phases.
 
-Each agent runs in its own context window, so the main session stays clean while the specialist digs deep. The win is focus, not only cost. An agent with only read and grep cannot rewrite your codebase by mistake.
-
-> Right model for the right job. Fast and cheap for exploration. Deep and careful for architecture.
+Each agent runs in its own context window, so the main session stays clean while the specialist works through the details. An agent that can only read and search can't rewrite your codebase by mistake. You can also choose the model by the job: a fast, cheap one to explore, and a stronger one for architecture.
 
 ## Start small, grow with friction
 
-Do not build all of this on day one.
-
-The order, driven by real friction:
+Don't build all of this on day one. Add each piece when you hit the problem it solves:
 
 1. Start with [`CLAUDE.md`](#claude-md-where-everything-starts).
 2. Lock down [`settings.json`](#settings-json-safety-before-leverage) permissions.
-3. First time you repeat yourself, write a [skill](#skills-procedures-you-can-run).
-4. First time the agent breaks a convention, add a [rule](#rules-the-guardrails).
-5. First time something bad almost gets committed, add a [hook](#hooks-automation-at-the-edges).
-6. First time a generalist is wrong for the job, define a [specialist](#agents-specialized-roles).
+3. The first time you repeat yourself, write a [skill](#skills-procedures-you-can-run).
+4. The first time the agent breaks a convention, add a [rule](#rules-the-guardrails).
+5. The first time something bad almost gets committed, add a [hook](#hooks-automation-at-the-edges).
+6. The first time a generalist is wrong for the job, define a [specialist](#agents-specialized-roles).
 
-Each step fixes a problem you actually had. Not one you imagined.
+If the folder is empty, let the agent start it. `/init` drafts a `CLAUDE.md` from your repo. Then ask: _"Which conventions do I repeat in this codebase? Propose rules and skills for them."_
 
-Empty folder? Let the agent start it. `/init` drafts a `CLAUDE.md` from your repo. Then ask: _"Which conventions do I repeat in this codebase? Propose rules and skills for them."_
-
-Already have one? Ask the agent to audit it: _"Check `.claude/` against the current Claude Code docs. What is stale, unused, or wrong?"_ Tools change fast, and your setup ages with them. That's how this post got its last update.
-
-Commit the folder. Share it. When someone joins, their session inherits everything.
+If you already have one, ask the agent to audit it: _"Check `.claude/` against the current Claude Code docs. What is stale, unused, or wrong?"_ Tools change fast, and your setup gets old with them. This post got its last update that way.
 
 ## One spec for teams with more than one AI tool
 
 If your team uses only Claude Code, you can stop here.
 
-`.claude/` has one limit: only Claude Code reads it. Codex reads `AGENTS.md`, Cursor reads `.cursor/rules/`. On a mixed team, the same rules get copied into each format, and the copies drift.
+Only Claude Code reads `.claude/`. Codex reads `AGENTS.md`, and Cursor reads `.cursor/rules/`. On a mixed team, you copy the same rules into each format, and the copies drift apart.
 
-That's why I built [agnostic-ai](https://agnostic-ai.org/). Write your rules, skills, agents, and hooks once. `agnostic-ai sync` turns them into the files each tool reads. You commit the spec, and the generated folders stay out of git. This site and Phel both run on it.
+I built [agnostic-ai](https://agnostic-ai.org/) for that. You write your rules, skills, agents, and hooks once, and `agnostic-ai sync` turns them into the files each tool reads. You commit the spec, and the generated folders stay out of git. This site and Phel both run on it.
 
-> `.claude/` teaches one tool your project. One spec teaches all of them.
-
-Treat your agent setup like infrastructure. Version it. Review it. Evolve it with the codebase.
+Whichever way you store it, treat your agent setup like the rest of your code: keep it in git, and review its changes in pull requests.
 
 ![The underside of a rusty steel bridge over a green meadow under dark clouds](/images/blog/2026-04-17/footer.webp)

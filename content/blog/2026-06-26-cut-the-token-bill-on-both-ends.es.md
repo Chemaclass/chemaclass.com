@@ -1,12 +1,12 @@
 +++
 title = "Recorta la Factura de Tokens"
-description = "Caveman recorta lo que responde el agent, RTK lo que devuelve la terminal. Más espacio en el mismo context window."
+description = "Caveman acorta lo que responde el agente, y RTK acorta lo que devuelve la terminal. Cabe más trabajo en la misma ventana de contexto."
 draft = false
 [taxonomies]
 tags = [ "ai", "productivity", "developer-tools" ]
 [extra]
-tldr = "Dos fugas, dos parches: Caveman recorta lo que el agente escribe de vuelta, RTK lo que la terminal mete dentro. Mismo modelo, mismos prompts, más espacio para trabajar."
-subtitle = "Dos fugas, dos parches"
+tldr = "Caveman recorta lo que el agente te responde, y RTK lo que la terminal le manda. Mantienes el mismo modelo y los mismos prompts, y te cabe más trabajo en una sesión."
+subtitle = "Respuestas más cortas y comandos con menos ruido"
 static_thumbnail = "/images/blog/2026-06-26/cover.webp"
 series = "ai"
 series_order = 8
@@ -21,24 +21,22 @@ related_readings = [
 ]
 +++
 
-Toda sesión agéntica quema tokens en dos direcciones a la vez. El agent te responde, y la terminal escupe su output. Las dos cosas pasan por el mismo context window, y las dos tienen fugas.
+Cada sesión con un agente de código gasta tokens en dos direcciones. El agente te escribe sus respuestas, y la terminal le manda su output al agente. Las dos cosas llenan la misma ventana de contexto, la cantidad de texto que el modelo puede manejar a la vez.
 
-Estira la sesión lo suficiente y chocas con el muro. Las respuestas empeoran y la factura sube.
+Estira la sesión lo suficiente y la ventana se llena. Las respuestas empeoran y la factura sube. Dos herramientas pequeñas recortan lo que sobra, una en cada lado.
 
 <!-- more -->
 
-> Mismo modelo. Mismos prompts. Factura más ligera.
+Abre cualquier transcripción de sesión y mira los bloques más grandes. Tus prompts son pequeños al lado de estos:
 
-Abre cualquier transcripción de sesión y los bloques más grandes no son tus prompts:
-
-- Respuestas del agent: cháchara, vacilaciones, repeticiones, "Sure! Happy to help...".
+- Respuestas del agente: cháchara, vacilaciones, repeticiones, "Sure! Happy to help...".
 - Output de herramientas: logs de `npm install`, muros de texto de `git status`, volcados de `grep` con rutas completas.
 
-Las dos herramientas de abajo atacan una de esas cosas cada una. Caveman se ocupa de lo que el agent responde. RTK se ocupa de lo que la shell manda de vuelta.
+Caveman acorta lo primero, y RTK acorta lo segundo.
 
 ## Caveman recorta la salida
 
-**[Caveman](https://github.com/JuliusBrussee/caveman)** es un Agent Skill. Ejecuta `/caveman full` una vez y el agent deja de rellenar sus respuestas: sin artículos, sin relleno, sin cháchara. Los fragmentos están bien, y los términos técnicos se mantienen exactos.
+**[Caveman](https://github.com/JuliusBrussee/caveman)** es un Agent Skill. Ejecuta `/caveman full` una vez y el agente deja de rellenar sus respuestas. Escribe con fragmentos y mantiene exactos los términos técnicos.
 
 Instalación:
 
@@ -46,17 +44,17 @@ Instalación:
 curl -fsSL https://raw.githubusercontent.com/JuliusBrussee/caveman/main/install.sh | bash
 ```
 
-Lo que muere:
+Quita:
 
 - Artículos: a, an, the.
 - Rellenos: just, really, basically, actually, simply.
 - Cháchara: sure, of course, happy to.
 - Vacilaciones: might, perhaps, it depends.
 
-Lo que sobrevive:
+Mantiene:
 
 - Bloques de código, errores exactos, rutas de archivo, comandos.
-- Avisos de seguridad y operaciones destructivas (el skill se aclara solo).
+- Avisos de seguridad y operaciones destructivas, que sigue escribiendo con frases completas.
 
 {% <deep_dive title="Antes y después"> %}
 
@@ -68,17 +66,15 @@ Modo caveman:
 
 > Bug in auth middleware. Token expiry check use `<` not `<=`. Fix:
 
-Mismo fix, y el bloque de código que viene después es idéntico. Lo único que encoge es la prosa de alrededor, hasta más o menos un cuarto.
+El fix es el mismo, y el bloque de código que viene después también. La prosa de alrededor se quedó más o menos en un cuarto.
 
 {% </deep_dive> %}
 
 Hay tres niveles: `lite`, `full` y `ultra`. Empieza en `full`, porque `ultra` se lee como un telegrama. Si una respuesta te queda demasiado seca, escribe `normal mode` y se relaja.
 
-> El agent no pierde inteligencia cuando le quitas la cháchara.
-
 ## RTK recorta la entrada
 
-**[RTK](https://github.com/rtk-ai/rtk)** (Rust Token Killer) envuelve los comandos que ejecuta tu agent. Un hook reescribe `git status` como `rtk git status` por detrás, así que no hay nada extra que teclear ni overhead que notar.
+**[RTK](https://github.com/rtk-ai/rtk)** (Rust Token Killer) envuelve los comandos que ejecuta tu agente. Un hook reescribe `git status` como `rtk git status` por detrás, así que no tecleas nada extra.
 
 Instalación:
 
@@ -89,7 +85,7 @@ rtk init -g    # instala el hook que reescribe los comandos
 
 Si más tarde `rtk gain` da error, se ha colado otra herramienta con el mismo nombre; instala desde el [repo](https://github.com/rtk-ai/rtk).
 
-La versión envuelta quita el ruido antes de que llegue al agent: códigos de color, separadores repetidos, banners de `npm install`, timestamps verbosos.
+La versión envuelta quita el ruido antes de que llegue al agente: códigos de color, separadores repetidos, banners de `npm install`, timestamps largos.
 
 Aquí tienes el mismo `git status`, en crudo y luego envuelto:
 
@@ -112,7 +108,7 @@ $ rtk git status
    content/blog/new-draft.md
 ```
 
-La misma información en la mitad de líneas. En un repo con movimiento la diferencia solo crece, porque decenas de untracked files, pistas de rama y líneas de instrucciones colapsan en un solo bloque pequeño.
+Es la misma información en la mitad de líneas. En un repo con movimiento, con decenas de archivos sin seguimiento, la diferencia es mayor.
 
 ```bash
 rtk gain              # ver cuántos tokens te ha ahorrado
@@ -120,24 +116,22 @@ rtk gain --history    # desglose por comando
 rtk discover          # escanea tu historial de agente buscando ganancias
 ```
 
-RTK reporta [60-90% menos tokens](https://github.com/rtk-ai/rtk) en los comandos de desarrollo habituales. Ejecuta `rtk gain` tras un uso real para ver tu propio número.
+RTK reporta [60-90% menos tokens](https://github.com/rtk-ai/rtk) en los comandos de desarrollo habituales.
 
-Nunca toca el payload, solo el ruido a su alrededor, así que los errores y los stack traces salen exactamente como son. Si algún filtro alguna vez se come algo que de verdad necesitas, sáltatelo en esa llamada con `rtk proxy <cmd>`.
+Deja los errores y los stack traces exactamente como son. Si un filtro quita algo que necesitas, ejecuta ese comando con `rtk proxy <cmd>`.
 
-> El output que tú no lees sigue siendo output que el modelo tiene que leer.
+## Las dos suman en cada turno
 
-## Por qué la combinación suma
+Cada herramienta ayuda un poco por separado. Juntas cubren las dos mitades de un turno: tú escribes el prompt, el agente ejecuta un comando, la terminal responde, el agente lo lee y luego te contesta. RTK encoge la mitad de la terminal y Caveman encoge la respuesta, así que cada turno cuesta menos y te caben más en una ventana.
 
-Por separado, cada herramienta ayuda un poco. Júntalas y el efecto se multiplica, porque atacan mitades distintas del mismo bucle. Un turno va así: tú escribes el prompt, el agent piensa, ejecuta un comando, la terminal responde, el agent lo lee y luego te contesta. RTK encoge la mitad de la terminal y Caveman encoge la respuesta, así que cada turno sale más barato y caben más en una misma ventana.
+Yo tengo un plan de 100 $/mes. Antes de añadirlas llegaba al límite semanal continuamente, a veces con un solo proyecto. Ahora corro varios proyectos en paralelo, y el límite casi no aparece.
 
-Aquí está la prueba real, en un plan de 100 $/mes. Antes de añadirlas llegaba al límite semanal continuamente, a veces con un solo proyecto. Ahora corro varios proyectos en paralelo y el límite casi no aparece. El plan no se hizo más grande; las sesiones se hicieron más pequeñas.
+## Instálalas una vez
 
-## Instálalas una vez y olvídate
+Las dos instalaciones son globales. A partir de ahí sigues escribiendo `git status`, `grep` y `npm install` igual que siempre. El hook los reescribe por ti y Caveman se activa solo, así que no hay [hábitos](/es/readings/atomic-habits/) nuevos que aprender.
 
-Las dos instalaciones son globales, y las haces una sola vez. A partir de ahí sigues escribiendo `git status`, `grep` y `npm install` igual que siempre. El hook los reescribe por ti y Caveman se activa solo, así que no hay [hábitos](/es/readings/atomic-habits/) nuevos que aprender.
+Si lo que más te molesta son las respuestas largas en cada arreglo, empieza por Caveman. Si son las inundaciones de output de `grep` y `npm install`, empieza por RTK. Puedes añadir la otra más tarde, que no se estorban entre sí.
 
-¿No sabes por dónde empezar? Elige la fuga que más te duela ahora mismo. Si el problema son las respuestas largas en cada arreglo, empieza por Caveman. Si son las inundaciones de output de `grep` y `npm install`, empieza por RTK. Añade la otra cuando te apetezca, que no se estorban entre sí.
-
-> No mejoraste el modelo. Dejaste de malgastar su [atención](/es/readings/digital-minimalism/).
+Tras un tiempo de uso real, ejecuta `rtk gain` y mira tu propio número.
 
 ![Un tronco cortado cubierto de hiedra junto a un lago, rodeado de árboles verdes](/images/blog/2026-06-26/footer.webp)

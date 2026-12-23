@@ -1,12 +1,12 @@
 +++
-title = "Why non-deterministic AI is a feature, not a bug"
-description = "Same prompt, different answer. That unpredictability is what makes generative AI useful."
+title = "Why Non-Deterministic AI Is Good"
+description = "The same prompt gives you a different answer each time. How to use that variety, and how to limit it when only one answer is right."
 draft = true
 [taxonomies]
 tags = [ "ai", "software", "psychology" ]
 [extra]
-tldr = "Same prompt, different answer is the feature. Variance is what makes generation useful, so embrace it where it helps and constrain it where it hurts."
-subtitle = "Randomness is the cost of creativity"
+tldr = "The same prompt gives you different answers, and you can use that. Run it a few times and pick the best one, and limit the variety when only one answer is right."
+subtitle = "How to use the variety, and when to limit it"
 static_thumbnail = "/images/blog/2026-09-01/cover.webp"
 series = "ai"
 series_order = 10
@@ -21,59 +21,51 @@ related_readings = [
 ]
 +++
 
-I ran the same prompt twice and got two different answers. My first instinct was to call it broken. It took me a while to realize the opposite: that difference is where most of the value lives.
+I ran the same prompt twice and got two different answers. My first instinct was to call it broken. It took me a while to see that the difference between the two was the useful part.
 
 <!-- more -->
 
-> Non-determinism is the price of creativity, and it's worth paying.
+## Programmers expect the same output every time
 
-## The instinct to expect determinism
+As programmers, we're trained to trust repeatability: the same input gives the same output. When a test passes once and fails the next time, or a build comes out different, we treat it as a bug. So when an [LLM](/blog/the-levels-of-ai-adoption/) (a large language model) phrases things differently on the second call, we want to call that a bug too.
 
-As programmers, we're trained to trust repeatability. Same input, same output. Flaky tests fail. Non-reproducible builds fail. So when an [LLM](/blog/the-levels-of-ai-adoption/) phrases things differently on the second call, the reflex is to call it a bug.
+It works that way by design.
 
-It's not. It's the shape of the tool.
+## Randomness lets the model find alternatives
 
-> If you wanted a lookup table, you'd have built one.
+A model writes one token at a time (a word, or a piece of one). If it always picks the most likely token, the text comes out flat and repetitive. So it picks at random among the likely ones, and that's how it reaches other plausible answers.
 
-## Creativity needs a roll of the dice
+A setting called _temperature_ controls how random that pick is. Near zero, the answers get more consistent, and you lose variety.
 
-A model that always picks the most likely next token produces flat, repetitive text. Sampling adds randomness, and that randomness is what lets the model explore plausible completions. Drop the temperature toward zero and you trade range for consistency.
+## Run a prompt three times and compare
 
-Ask yourself: do you want a tool that always gives you the same answer, or one that can surprise you in a useful way?
+When I run the same prompt three times, I get three ways to structure a function, or three tones for the same text. It's a cheap way to explore several options at once.
 
-## Non-determinism as a search
+I used to ask once and accept the answer. Now I ask a few times and choose.
 
-When I run the same prompt three times, I get three angles on the problem. Three ways to structure a function. Three tones. Three framings. That's not noise. It's cheap parallel exploration.
+## Some tasks have one right answer
 
-A deterministic model hands me one option. A non-deterministic one hands me a distribution to pick from.
+Variety hurts when only one answer is right, as in math, data extraction, strict formats, or tool calls. You can limit it there:
 
-> My workflow stopped being "ask and accept" and became "sample and choose."
+- Set a low temperature.
+- Ask for structured output that follows a schema.
+- Validate the result, and retry when it fails.
+- Score many runs with evals, since a single assertion only checks one.
 
-## Where it hurts, and what to do
+Go through your pipeline and decide which parts need that control and which ones gain from variety.
 
-Non-determinism breaks tasks with a single right answer: math, extraction, strict formatting, tool calls. The fix isn't to fight it, but to constrain it.
+## A tighter setup gives you better answers
 
-- Low temperature.
-- Structured outputs and schemas.
-- Retries with validation.
-- Evals instead of assertions.
+I can't choose which answer I get, but I can choose what the model sees first. In agentic coding, that matters more than the model: `CLAUDE.md`, project conventions, skills, slash commands, templates, examples, connected tools, and the limits in `settings.json`.
 
-Know which parts of your pipeline need control and which benefit from variance.
+With a loose setup, the answers go in every direction. With a tight one, they stay close to what good code looks like in this repo. The randomness is the same, but more of the answers are usable.
 
-## Context is how you steer the dice
+That's why I keep working on the [`.claude/` folder](/blog/inside-the-claude-folder/), on style guides and memory files, and on [well-scoped skills](/blog/skills-over-agents/).
 
-If the output is a distribution, my job is to shape it. I can't pick the seed, but I can pick the setup. In agentic coding, the outcome depends less on the model and more on what the model sees: `CLAUDE.md`, project conventions, skills, slash commands, templates, examples, wired-up tools, guardrails in `settings.json`.
+## An LLM works more like a colleague than a function
 
-Loose setup, wide noisy distribution. Tight setup, narrow distribution centered on what "good" looks like in this repo. Same randomness, better samples.
+A function gives you one output per input. A colleague gives you a different draft each morning, and you don't call that a bug.
 
-> I'm not removing non-determinism. I'm making every roll land inside the target.
-
-This is why I keep investing in the [`.claude/` folder](/blog/inside-the-claude-folder/), in style guides, in memory files, in [well-scoped skills](/blog/skills-over-agents/). The returns compound.
-
-## Stop treating AI like a function
-
-A function has one output per input. A collaborator gives me a different draft each morning. An LLM is the second. Judging it by the rules of the first is how teams end up blocked on "reproducibility," chasing seeds they'll never need.
-
-Embrace variance where it helps. Constrain it where it hurts. That's the whole game.
+If your team is blocked on "reproducibility" and chasing seeds (the number that fixes the randomness), check first whether the task has one right answer. If it does, limit the variety. If it doesn't, run the prompt three times and pick the best one.
 
 ![Tall trees of different shapes and shades of green in a sunlit park](/images/blog/2026-09-01/footer.webp)

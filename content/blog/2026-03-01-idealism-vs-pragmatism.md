@@ -1,12 +1,12 @@
 +++
 title = "Idealism vs Pragmatism"
-description = "Doing things right against getting things done. TDD, pair programming, AI: the best results hold both ends of the rope."
+description = "Doing things right against getting things done. What TDD, pair programming, and AI cost in practice, and how I choose under a deadline."
 draft = false
 [taxonomies]
 tags = [ "ai", "software", "craftsmanship", "leadership" ]
 [extra]
-tldr = "The ideal version of every practice lives in books, the pragmatic one lives in your codebase under pressure. Good engineering holds both ends of the rope."
-subtitle = "Holding both ends of the rope"
+tldr = "Books describe the ideal version of each practice, and your codebase gets the one you had time for. Test first when you can, test after when you can't, and know which corners you cut."
+subtitle = "Doing it right and getting it done"
 static_thumbnail = "/images/blog/2026-03-01/cover.webp"
 series = "ai"
 series_order = 4
@@ -23,134 +23,122 @@ related_readings = [
 ]
 +++
 
-You believe in clean architecture, comprehensive tests, disciplined processes. You also shipped an ugly fix at 11pm last month because the system was down and users were waiting.
+You believe in clean architecture, thorough tests, and disciplined processes. You also shipped an ugly fix at 11pm last month, because the system was down and users were waiting.
 
-Both of those are you. The tension between them isn't a contradiction. It's how this work actually gets done.
+Both of those are you. This work needs the idealist and the pragmatist, and you have to choose which one leads each time.
 
 <!-- more -->
 
-## Two forces, one decision
+## Each side fails without the other
 
-**Idealism** is the compass. Clean code, tested behavior, shared understanding, principled design. Without it, you drift. Every shortcut compounds, every hack breeds another hack, and eventually you're maintaining a system nobody wants to touch. Poor software quality cost US companies [$2.41 trillion in 2022](https://web.archive.org/web/20240110163603/https://www.it-cisq.org/the-cost-of-poor-quality-software-in-the-us-a-2022-report/), with technical debt as a major driver. That's what "we'll fix it later" looks like at scale.
+**Idealism** means clean code, tested behavior, shared understanding, and principled design. When you drop it, each shortcut makes the next one easier, and you end up maintaining a system you'd rather not touch. Poor software quality cost US companies [$2.41 trillion in 2022](https://web.archive.org/web/20240110163603/https://www.it-cisq.org/the-cost-of-poor-quality-software-in-the-us-a-2022-report/), with technical debt as a major driver.
 
-**Pragmatism** is the engine. Deadlines, incomplete information, limited resources, shifting requirements. Without it, you never ship. You spend weeks perfecting an abstraction that the business abandoned two sprints ago.
+**Pragmatism** means working with deadlines, incomplete information, limited resources, and changing requirements. When you drop it, you spend weeks perfecting an abstraction that the business abandoned two sprints ago.
 
-> The goal isn't to pick a side. It's to know when each one should lead.
-
-Idealism without pragmatism produces beautiful code that nobody uses. Pragmatism without idealism produces a product that works today and collapses tomorrow.
+With idealism alone, you write beautiful code that nobody uses. With pragmatism alone, you ship something that works today and falls apart later.
 
 ## TDD: the benefit and the cost
 
-I believe in [test-driven development](/blog/test-driven-development/). Red, green, refactor. The rhythm forces you to think before you code, to specify what you want before building it. It produces better designs, shorter feedback loops, and code you can refactor with confidence.
+I believe in [test-driven development](/blog/test-driven-development/): write a failing test, make it pass, then clean up the code. It makes me decide what I want before I build it, and I can refactor the result with confidence.
 
-That's the ideal. And it's not just a feeling. A [study across four teams at Microsoft and IBM](https://www.microsoft.com/en-us/research/wp-content/uploads/2009/10/Realizing-Quality-Improvement-Through-Test-Driven-Development-Results-and-Experiences-of-Four-Industrial-Teams-nagappan_tdd.pdf) found TDD reduced defect density by 40-90%, with a 15-35% increase in development time. Both sides of the tension, measured.
+A [study across four teams at Microsoft and IBM](https://www.microsoft.com/en-us/research/wp-content/uploads/2009/10/Realizing-Quality-Improvement-Through-Test-Driven-Development-Results-and-Experiences-of-Four-Industrial-Teams-nagappan_tdd.pdf) measured both the benefit and the cost. With TDD, defect density went down by 40-90%, and development time went up by 15-35%.
 
 {% <deep_dive title="More on the study"> %}
 
 The [study](https://www.microsoft.com/en-us/research/wp-content/uploads/2009/10/Realizing-Quality-Improvement-Through-Test-Driven-Development-Results-and-Experiences-of-Four-Industrial-Teams-nagappan_tdd.pdf) covered four teams: three at Microsoft (Windows, MSN, Visual Studio) and one at IBM working on device drivers. Each TDD team was compared against a similar team on the same product, using the same languages and tools, under the same senior manager. The only difference was TDD.
 
-The IBM team saw a 40% defect density reduction. The Microsoft teams ranged from 60% to 90%. As Nagappan noted, "over a development cycle of 12 months, 35 percent is another four months, which is huge." Every manager still considered it worth it because the reduction in post-release maintenance costs more than compensated.
+The IBM team saw a 40% reduction in defect density. The Microsoft teams ranged from 60% to 90%. As Nagappan, one of the authors, noted, "over a development cycle of 12 months, 35 percent is another four months, which is huge." Every manager still considered it worth it, because the savings in maintenance after the release more than made up for it.
 
-No one was forced into TDD. The teams adopted it voluntarily, which likely matters: people who choose a practice tend to apply it better than people who are told to.
+The teams adopted TDD voluntarily. That may explain part of the result, because you apply a practice better when you chose it yourself.
 
 {% </deep_dive> %}
 
-TDD is a discipline, and discipline costs something. When you're exploring a new domain and don't yet know what the right abstractions are, writing tests first can feel like drawing a map before you've seen the territory. Sometimes you need to write throwaway code, spike a solution, feel your way through the problem space. Discovery doesn't always follow a red-green-refactor rhythm.
+The cost is higher when you explore. In a new domain, before you know the right abstractions, writing the tests first is like drawing a map of a place you haven't seen. Sometimes you need throwaway code to understand the problem.
 
 {% <deep_dive title="When test-first meets the unknown"> %}
 
-There's a difference between _"I know what this should do and I'll specify it first"_ and _"I'm not sure what this should do yet."_ TDD shines in the first scenario. In the second, a test-last approach (or even no tests during exploration) can be more honest.
+TDD works best when you can say _"I know what this should do and I'll specify it first."_ When all you can say is _"I'm not sure what this should do yet,"_ write the tests after, or skip them while you explore.
 
-The key is what happens after discovery. Once you understand the problem, go back and write the tests. Codify what you learned. The pragmatic detour doesn't mean abandoning the ideal; it means reaching it through a different path.
+Once you understand the problem, go back and write the tests, so that what you learned stays in the code. You reach the ideal by a longer path.
 
-As I discussed in [TDD vs BDD](/blog/tdd-vs-bdd/), the power of TDD is its feedback loop. But a feedback loop requires knowing what feedback you're looking for. When you're still figuring that out, forcing the loop can slow you down more than it helps.
+As I discussed in [TDD vs BDD](/blog/tdd-vs-bdd/), the strength of TDD is its feedback loop, and you need to know what feedback you're looking for. While you're still working that out, forcing the loop can slow you down more than it helps.
 
 {% </deep_dive> %}
 
-The mistake isn't choosing test-first or test-last. The mistake is making it a religious decision instead of a contextual one. The idealist says _"always test first."_ The pragmatist says _"test when it makes sense."_ I say: test first when I can, test after when I must, but always test.
-
-> TDD is a compass, not a cage. Follow it when you can see the path. When you can't, find the path first and mark it after.
+The idealist says _"always test first."_ The pragmatist says _"test when it makes sense."_ I test first when I can and after when I can't, and either way the tests get written.
 
 ## Pair programming: the ideal and the overhead
 
-[Effective pair programming](/blog/effective-pair-programming/) is one of the best practices a team can adopt. Two people, one problem, continuous code review. Knowledge spreads, design improves, blind spots shrink.
+[Pair programming](/blog/effective-pair-programming/) is one of the best practices a team can adopt. Two people work on one problem and review each other's code as they go. Knowledge spreads, and each of you catches what the other misses.
 
-That's the ideal. And in many contexts, it's the right call.
-
-But pairing has a cost. It demands synchronous time, shared focus, and compatible energy levels. In a distributed team across time zones, finding overlap windows is already hard. Filling those windows with pairing sessions leaves little room for deep individual work. Some problems benefit from one person going deep for three hours, not two people going medium-deep for six.
+It also has a cost. You both need the same free hours, the same focus, and a similar level of energy. In a team spread across time zones, the shared hours are already few. If you fill them with pairing, there's little room left for deep work on your own. Some problems go better with one person concentrating for three hours than with two people half concentrating for six.
 
 {% <deep_dive title="Pairing patterns and their trade-offs"> %}
 
-There are multiple pairing patterns: Driver-Navigator, Ping-Pong, Tourist Guide. Each fits different contexts.
+There are several pairing patterns, such as Driver-Navigator, Ping-Pong, and Tourist Guide, and each one fits a different context.
 
-The anti-patterns matter too. The Silent Partner who lets the other person do all the work. The Dictator who won't let go of the keyboard. The Philosophical Pair who spends the entire session debating naming conventions instead of writing code.
+There are also habits that ruin a session. The Silent Partner lets the other person do all the work. The Dictator won't let go of the keyboard. The Philosophical Pair spends the whole session debating names and writes no code.
 
-Pairing works best when both people are engaged, the problem benefits from two perspectives, and the session has a clear scope. When any of those conditions is missing, pairing becomes a ritual instead of a practice. And rituals without purpose are just overhead.
+Pairing works best when both people are engaged, the problem gains from two points of view, and the session has a clear scope. If one of those is missing, you're pairing out of habit.
 
-[Pull requests and pair programming](/blog/pull-request-vs-pair-prog/) aren't mutually exclusive. They serve different needs. Sometimes asynchronous review is enough. Sometimes you need the real-time back-and-forth. The pragmatic choice depends on the problem, the people, and the moment.
+[Pull requests and pair programming](/blog/pull-request-vs-pair-prog/) can live in the same team. Sometimes an asynchronous review is enough, and sometimes you need to talk it through in real time. It depends on the problem, the people, and the moment.
 
 {% </deep_dive> %}
 
-> The goal of pairing isn't to pair. It's to build shared understanding and catch mistakes early. If another approach achieves that in your context, use it.
+You pair to build shared understanding and to catch mistakes early. If another approach gives you that in your context, use it.
 
 ![A hand-cut stone tunnel opening onto a dirt path lined with olive trees](/images/blog/2026-03-01/middle.webp)
 
 ## AI: from skeptic to squad leader
 
-A year ago, I was skeptical about AI coding assistants. My concern: an AI that doesn't understand architecture, doesn't care about maintainability, and optimizes for speed over quality will produce code that looks impressive and decays fast. I wrote about this in [AI gives you speed, not quality](/blog/ai-gives-you-speed-not-quality/), and I stand by the core message.
+A year ago, I was skeptical about AI coding assistants. I expected a tool that doesn't understand architecture or care about maintenance to produce code that looks impressive and decays fast. I wrote about it in [AI gives you speed, not quality](/blog/ai-gives-you-speed-not-quality/).
 
-My concern didn't change. What changed is how I use them, and what they're capable of now.
+I still have that concern. Since then, the tools have improved, and I use them differently.
 
-### The resistance
+### Other engineers resist it, and I get why
 
-The reactions from other engineers surprise me more than the technology. Fear, skepticism, flat-out rejection. I get it. I was there. Something you spent years mastering suddenly has a machine doing parts of it. That feels personal. But holding on to how things were doesn't protect the craft. It just delays your own growth.
+The reactions from other engineers surprise me more than the technology: fear, skepticism, flat-out rejection. I was there too. You spend years mastering something, and now a machine does part of it. That feels personal. But holding on to how things were won't protect the craft, and it will slow down your own growth.
 
-### A team, not an assistant
+### I treat agents as a team
 
-Most engineers treat AI agents like autocomplete on steroids. One assistant, one chat, one stream of generated code. I started treating them like a team. Not one chatty assistant. An actual squad. One thinks architecture. One writes the first draft. One reviews and spots bugs. One writes tests. When they [collaborate](/blog/build-your-own-team-of-agents/), the output isn't just faster. It's structurally better.
+You can use AI as a better autocomplete, with one assistant, one chat, and one stream of code. I started treating agents as a team. One thinks about architecture, one writes the first draft, one reviews it and spots bugs, and one writes tests. When they [collaborate](/blog/build-your-own-team-of-agents/), I get the code faster, and it's better structured.
 
-Speed is the easy part, and everyone's obsessing over it. AI can spit out a ton of code in seconds. It still doesn't care about readability, edge cases, or what the codebase looks like in six months. You're still the one who has to own it, understand it, and feel good pushing it live.
+AI writes a lot of code in seconds. It doesn't care about readability, edge cases, or what the codebase will look like in six months. You still have to own that code, understand it, and feel good about shipping it.
 
-I used to think AI couldn't write clean code. Then I tried it on my terms: [proper context](/blog/mcp-giving-your-ai-agent-the-right-context/), rules, conventions, specialized roles, quality gates. With the right setup, AI can write genuinely good code. Sometimes it needs a few iterations, but so do we.
+I used to think AI couldn't write clean code. Then I tried it on my terms, with [proper context](/blog/mcp-giving-your-ai-agent-the-right-context/), rules, conventions, specialized roles, and quality gates. With that setup, it can write good code. Sometimes it needs a few iterations, but so do we, and it doesn't get tired between them. The result is often better than what I'd write alone under time pressure.
 
-The difference is that AI gets there faster, and it doesn't get tired between iterations. Given good context and clear constraints, the results have been better than I expected. Often better than what I'd produce solo under time pressure.
+None of this works if you don't know what good architecture looks like. You need to have read the books, tried things, failed, and learned what a design decision means for your project. With that experience, you can tell when the AI gets it wrong. Without it, you get garbage that looks confident, and you don't notice.
 
-But none of this works if you don't know what good architecture looks like. You have to have read the books, experimented, failed, learned. You need to understand what high and low level design decisions mean for your project. AI amplifies whatever you bring to the table. If you bring solid foundations, you get solid output. If you don't, you get confident-looking garbage that you won't even recognize as garbage.
+### AI lets me keep my ideals under a deadline
 
-We are still the ones responsible for keeping the system in good shape. AI helps us get there. But only if we hold up our end.
+AI made me more idealistic. TDD and pair programming used to compete with deadlines, and now they don't have to.
 
-### Where idealism meets AI
+I like to practice TDD, and recently I tried a dedicated agent to help me with the tests. It's surprisingly good. My [TDD coach](/blog/build-your-own-team-of-agents/) guides the red-green-refactor cycle, and an explorer reads the codebase before I touch it. I also have a clean code reviewer, a domain architect, a React reviewer, and a docs maintainer.
 
-AI made me more idealistic, not less. The practices I described earlier, TDD and pair programming, used to compete with deadlines. Now they don't have to.
+If I add logic without a test, the TDD agent catches it. 100% code coverage used to be a goal you set in a retro and abandoned by sprint three. With an agent enforcing it, the project keeps it.
 
-I like to practice TDD, but recently I experimented with a dedicated agent to help me with tests, and it's surprisingly good. A [TDD coach](/blog/build-your-own-team-of-agents/) that guides the red-green-refactor cycle. An explorer that reads the codebase before I touch it. A clean code reviewer, a domain architect, a React reviewer, a docs maintainer. Each one specialized, each one supporting my way of thinking and my flow. If new logic gets added without coverage, the TDD agent catches it. 100% code coverage used to be the kind of goal you'd set in a retro and quietly abandon by sprint three. With a dedicated agent enforcing it, it's just how the project works.
+I still pair with real people on complex topics. That conversation has a depth AI doesn't reach, especially when a trade-off needs experience and judgment. Day to day, I always have a pairing agent with me. I bounce ideas off it, challenge an approach, talk through edge cases, and explore a design before I commit to it.
 
-I still practice pair programming with real people for complex topics. The human back-and-forth has depth that AI doesn't reach, especially when you're navigating trade-offs that require experience and judgment. But on the daily basis, I always have a pair buddy agent with me. I bounce ideas off it, challenge an approach, talk through edge cases, explore a design before committing to it. It supports my thoughts, speeds up the progress, and keeps the quality bar where I want it.
-
-The pragmatist in me used to drop TDD when deadlines got tight. The pragmatist in me with the right AI setup keeps it running.
+When deadlines got tight, I used to drop TDD. With this setup, I keep it.
 
 {% <deep_dive title="My setup"> %}
 
-I use Claude for everything. [Claude Code](/blog/inside-the-claude-folder/) with Opus or Sonnet as the agentic coder: full development workflows, reading the codebase, following conventions, running tests, creating PRs. Claude app and Claude as a coworker for the chat side: brainstorming, architecture discussions, explaining code, drafting documentation. For inline assistance, the plugins I already have in my IDE are enough. I tried Copilot and Cursor, they're not for me. Claude covers what I need.
+I use Claude for everything. [Claude Code](/blog/inside-the-claude-folder/) with Opus or Sonnet writes the code: it reads the codebase, follows the conventions, runs the tests, and opens the PRs. For brainstorming, architecture discussions, and documentation drafts, I use the Claude app and Claude as a coworker. Inside my IDE, the plugins I already have are enough. I tried Copilot and Cursor, and they're not for me.
 
-Different modes for different tasks. An agentic assistant following my TDD commands is a different workflow from chatting about design patterns. Both are useful. Neither replaces the other.
+An agent that follows my TDD commands and a chat about design patterns are two different workflows, and I use both.
 
-The market right now is intense. Claude, Codex, Gemini and others are strong players with similar products, and they're all getting better on a monthly basis. The results are impressive and only accelerating. That's the beauty of competition: it forces everyone to improve or become irrelevant, and the consumer wins either way. As of today, Claude Code seems to be the strongest option for how I work. But I have no loyalty to a brand. If Anthropic stopped pushing forward and a competitor became clearly better, I'd switch without hesitation. What matters is the capability, not the logo.
+Claude, Codex, Gemini, and others have similar products, and they get better every month. That competition is good for us as users. As of today, Claude Code seems to be the strongest option for how I work. I have no loyalty to a brand, though. If Anthropic stopped pushing forward and a competitor became clearly better, I'd switch without hesitation.
 
 {% </deep_dive> %}
 
-> I was wrong about AI in the way that idealists are often wrong: I measured the tool against the ideal outcome and found it lacking, instead of measuring it against the realistic alternative.
+I was wrong about AI in the way idealists often are. I measured it against perfect code and found it lacking. The realistic comparison is the same team writing the same imperfect code, more slowly.
 
-The alternative to AI-assisted development isn't a team of senior architects writing perfect code. It's the same team writing the same imperfect code, just slower.
+It's still early, and engineers who learn to lead agents will have an advantage over those who race against them.
 
-The engineers who learn to lead agents instead of racing against them will have a real advantage. And this is still early.
+## Know which corners you cut
 
-> The question was never _"can AI write perfect code?"_ It was _"can I lead AI to write better code, faster?"_ And the answer, with the right setup, is yes.
+TDD, pairing, and AI follow the same pattern. The ideal version is in the books, and the pragmatic version is in your codebase, written under pressure. You need both.
 
-## The whole game
-
-Every practice in this post follows the same pattern. The ideal version exists in books. The pragmatic version exists in your codebase under pressure. You need both.
-
-> Next time you're shipping that 11pm fix, you'll know which corners you cut and why. That's the whole game. Not perfection. Not speed. Knowing which one should lead.
+The next time you ship a fix at 11pm, you'll know which corners you cut, why, and what to go back for.
 
 ![Olive branches heavy with black olives, with the sun shining through the leaves](/images/blog/2026-03-01/footer.webp)

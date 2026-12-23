@@ -24,7 +24,7 @@ related_readings = [
 
 Thorsten Ball [compartió un mensaje de Slack](https://x.com/thorstenball/status/2066907538499506349) sobre ownership. Usa la palabra a menudo con su equipo, pero llevaba tiempo sin explicar qué quería decir con ella.
 
-Eso me hizo pensar. Yo también la he usado en posts sobre [seniority](/es/blog/the-path-to-seniority-in-software/), [calidad](/es/blog/dedicated-qa-teams/) y [liderazgo](/es/blog/the-beauty-of-leadership/). Pero ¿qué significa en la práctica?
+Yo también la he usado, en posts sobre [seniority](/es/blog/the-path-to-seniority-in-software/), [calidad](/es/blog/dedicated-qa-teams/) y [liderazgo](/es/blog/the-beauty-of-leadership/). Su mensaje me llevó a escribir qué quiero decir con ella.
 
 Para mí, significa hacerse cargo de un problema hasta que la solución funcione para quienes la necesitan.
 
@@ -42,21 +42,21 @@ Un manager puede poner tu nombre en un ticket. El ownership empieza cuando acuer
 
 "Necesitamos pasar de X a Y."
 
-¿Por qué? ¿El sistema actual es lento? ¿Falla para algunos clientes? ¿Es difícil de modificar?
+Pregunta por qué. ¿El sistema actual es lento? ¿Falla para algunos clientes? ¿Es difícil de modificar?
 
-La respuesta importa. Una migración puede ser lo adecuado, pero quizá un cambio más pequeño resuelva el mismo problema. Antes de elegir una solución, explica qué falla y a quién afecta.
+Una migración puede ser lo adecuado, pero quizá un cambio más pequeño resuelva el mismo problema. Antes de elegir una solución, explica qué falla y a quién afecta.
 
 Escribí sobre esto en [El Camino hacia la Seniority](/es/blog/the-path-to-seniority-in-software/): si no lo puedes explicar, todavía no tienes el ownership.
 
 ## Sigue hasta el final, también después del merge
 
-Imagina que un cliente avisa de que una exportación falla. Corriges el código, añades un test y haces merge del PR. Todavía queda trabajo.
+Imagina que un cliente avisa de que una exportación falla. Corriges el código, añades un test y haces merge del PR.
 
-Comprueba que el cambio ha llegado a producción y que la exportación funciona para el cliente afectado. Avísale de que está solucionado. Revisa los logs más adelante para ver si el error vuelve a aparecer.
+Después comprueba que el cambio ha llegado a producción y que la exportación funciona para el cliente afectado. Avísale de que está solucionado. Revisa los logs más adelante para ver si el error vuelve a aparecer.
 
 Lo mismo ocurre con una funcionalidad nueva. ¿Está activada? ¿La gente puede usarla? ¿Resuelve el problema inicial?
 
-Los tests te ayudan a publicar con confianza. Usar la funcionalidad y comprobar cómo se comporta en producción te ayuda a detectar lo que se te pasó por alto.
+Los tests te ayudan a publicar con confianza. Para ver lo que se te pasó por alto, usa tú la funcionalidad y comprueba cómo se comporta en producción.
 
 ## Mantén informadas a las personas implicadas
 
@@ -78,13 +78,13 @@ Pedir ownership no resuelve la falta de personal. La gente necesita tiempo y apo
 
 ## Pide ayuda
 
-El ownership no significa hacerlo todo tú solo. Trabaja en pareja con un compañero. Pide una revisión. Cuenta con alguien que conozca mejor el sistema.
+No tienes que hacerlo todo tú solo. Trabaja en pareja con un compañero, pide una revisión o cuenta con alguien que conozca mejor el sistema.
 
 Puedes delegar partes del trabajo y acordar quién se encarga de qué. Lo mismo ocurre al trabajar con agentes: [sigues siendo responsable de lo que llega a producción](/es/blog/the-human-bottleneck/).
 
 Si traspasas el ownership, asegúrate de que la otra persona lo acepta y tiene el contexto necesario para continuar.
 
-Lo importante es dejar esos acuerdos claros. Si no has comprobado quién se encarga de algo, no des por hecho que está cubierto.
+Deja esos acuerdos claros. Si no has comprobado quién se encarga de algo, no des por hecho que está cubierto.
 
 En tu próxima tarea, mira más allá del merge. ¿Qué tiene que pasar para que la persona que avisó del problema pueda darlo por resuelto? Ocúpate de que ocurra.
 

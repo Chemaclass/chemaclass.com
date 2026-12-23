@@ -24,7 +24,7 @@ related_readings = [
 
 Thorsten Ball [shared a Slack message](https://x.com/thorstenball/status/2066907538499506349) about ownership. He uses the word often with his team, but hadn't explained what he meant by it in a while.
 
-That made me think. I've used it in posts about [seniority](/blog/the-path-to-seniority-in-software/), [quality](/blog/dedicated-qa-teams/), and [leadership](/blog/the-beauty-of-leadership/) too. But what does it mean in practice?
+I've used it too, in posts about [seniority](/blog/the-path-to-seniority-in-software/), [quality](/blog/dedicated-qa-teams/), and [leadership](/blog/the-beauty-of-leadership/). His message made me write down what I mean by it.
 
 For me, it means following a problem through until the solution works for the people who need it.
 
@@ -42,21 +42,21 @@ A manager can put your name on a ticket. Ownership starts when you agree on the 
 
 "We need to move from X to Y."
 
-Why? Is the current system slow? Does it fail for some customers? Is it hard to change?
+Ask why. Is the current system slow? Does it fail for some customers? Is it hard to change?
 
-The answer matters. A migration might be right, but a smaller change might solve the same problem. Before choosing a solution, explain what is wrong and who is affected.
+A migration might be right, but a smaller change might solve the same problem. Before choosing a solution, explain what is wrong and who is affected.
 
 I wrote about this in [The Path to Seniority](/blog/the-path-to-seniority-in-software/): if you can't explain it, you don't own it yet.
 
 ## Follow through after the merge
 
-Imagine a customer reports a broken export. You fix the code, add a test, and merge the PR. There is still work to do.
+Imagine a customer reports a broken export. You fix the code, add a test, and merge the PR.
 
-Check that the change reached production and that the export works for the affected customer. Let them know it's fixed. Check the logs later to see whether the error returns.
+Then check that the change reached production and that the export works for the affected customer. Let them know it's fixed. Check the logs later to see whether the error returns.
 
 The same applies to a new feature. Is it enabled? Can people use it? Does it solve the problem you started with?
 
-Tests help you ship with confidence. Using the feature and checking its behavior in production help you see what you missed.
+Tests help you ship with confidence. To see what you missed, use the feature yourself and check how it behaves in production.
 
 ## Keep people informed
 
@@ -78,13 +78,13 @@ Asking for ownership doesn't solve understaffing. People need time and support t
 
 ## Ask for help
 
-Ownership doesn't mean doing everything yourself. Pair with a colleague. Ask for a review. Bring in someone who knows the system better.
+You don't have to do everything yourself. Pair with a colleague, ask for a review, or bring in someone who knows the system better.
 
 You can delegate parts of the work and agree on who handles what. The same applies when working with agents: [you remain responsible for what ships](/blog/the-human-bottleneck/).
 
 If you hand over ownership, make sure the other person accepts it and has the context to continue.
 
-The important part is making those agreements explicit. If you haven't checked who's handling something, don't assume it's covered.
+Make those agreements explicit. If you haven't checked who's handling something, don't assume it's covered.
 
 For your next task, look beyond the merge. What needs to happen before the person who reported the problem can consider it solved? Follow through on that.
 

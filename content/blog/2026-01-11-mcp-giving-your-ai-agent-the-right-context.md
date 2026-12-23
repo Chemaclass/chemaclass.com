@@ -1,12 +1,12 @@
 +++
 title = "MCP: Giving Your AI Agent the Right Context"
-description = "MCP connects AI agents to your dev tools, databases, and APIs through a standard protocol. Give your agent the context it actually needs."
+description = "MCP connects AI agents to your dev tools, databases, and APIs through one standard protocol. How it works, and what to connect first."
 draft = false
 [taxonomies]
 tags = [ "ai", "architecture", "developer-tools", "craftsmanship" ]
 [extra]
-tldr = "MCP is a standard protocol connecting an agent to your tools, databases and APIs. Context, not the model, is what decides the quality of the answer."
-subtitle = "Why context is the real superpower"
+tldr = "MCP is a standard protocol that connects an agent to your tools, databases and APIs. The agent uses whatever you connect, good or bad, so start with one or two servers and keep your docs current."
+subtitle = "One standard way to connect an agent to your tools"
 static_thumbnail = "/images/blog/2026-01-11/cover.webp"
 series = "ai"
 series_order = 2
@@ -21,33 +21,27 @@ related_readings = [
 ]
 +++
 
-Modern AI coding assistants are remarkably good at understanding context. Models like Claude Opus with large context windows (~200k tokens) can hold substantial portions of your codebase in mind, reason about architecture, and maintain coherence across long conversations. Not the entire project for large codebases, but enough to work effectively.
+You ask your AI agent for a database query, and first you have to paste the table definitions. For the next question, you paste a config file and the comments from a pull request.
 
-But understanding isn't the same as access.
+A model like Claude Opus can hold around 200,000 tokens (pieces of words) at once, enough for a good part of your codebase. It can reason about your schema and your architecture, but only about the parts you give it.
 
-The AI can reason about your database schema if you paste it. It can suggest changes to files you share. It knows patterns from code you show it. The limitation isn't intelligence. It's reach.
-
-That's where MCP comes in.
+With MCP, the Model Context Protocol, the agent fetches that information itself.
 
 <!-- more -->
 
-## What MCP enables
+## One protocol replaces many integrations
 
-Modern AI can understand your codebase when you share it. But understanding and acting are different things.
+Assistants built into an editor, like VS Code Copilot or Cursor, already read your project files through their own index. Each tool had to build that integration for itself.
 
-Many IDE-integrated assistants like VS Code Copilot or Cursor already access your project files through their own indexing. So file access itself isn't new. What MCP brings is standardization. Instead of each tool building its own integration, MCP provides a common protocol. You configure a server once, and any MCP-compatible client can use it. It's portable, configurable, and extends beyond just files to databases, APIs, and custom tools.
+MCP is the shared version. You configure a server once, and any client that supports MCP can use it. It also covers more than files: the same protocol connects databases, APIs, and tools you wrote yourself.
 
-> MCP turns AI from a conversation partner into an active participant in your development environment.
+Once it's set up, the agent can read files, run commands, query a database, and fetch documentation without you pasting anything.
 
-With MCP, you give the AI direct access to tools and resources. It can read files, run commands, query databases, fetch documentation. The intelligence was always there. MCP gives it hands.
+## A server offers tools and a client uses them
 
-## What MCP actually is
+MCP is an open standard with two sides. An MCP server offers a set of actions, such as "read this file" or "run this query". An AI client, the program you talk to, calls them. Claude Desktop and [Claude Code](/blog/inside-the-claude-folder/) support it officially, and more tools are adding it.
 
-MCP is a protocol, not a product. It's an open standard that defines how AI agents can connect to external data sources and tools. Think of it as a bridge between the AI model and your development environment.
-
-The architecture is simple: MCP servers expose capabilities, and AI clients consume them. Claude Desktop and [Claude Code](/blog/inside-the-claude-folder/) officially support MCP, with more tools adopting the protocol as it matures.
-
-For example, in Claude Code you can add servers to a `.mcp.json` file at your project root. Claude Code reads this file when you open the project and starts the configured servers automatically:
+In Claude Code, you list your servers in a `.mcp.json` file at the root of the project. Claude Code reads the file when you open the project and starts them for you:
 
 ```json
 {
@@ -70,72 +64,53 @@ For example, in Claude Code you can add servers to a `.mcp.json` file at your pr
 }
 ```
 
-Each server gives the AI different capabilities:
+Each of these servers gives the agent something different:
 
-- **filesystem**: Read and navigate your project files. The AI can explore your codebase, check existing patterns, and understand your directory structure before suggesting changes.
-- **github**: Access issues, [pull requests](/blog/pull-request-vs-pair-prog/), and repository metadata. Ask the AI to summarize open issues, check PR comments, or understand what your team is working on.
-- **postgres**: Query your database directly. The AI can inspect your schema, run read queries, and understand your data model without you copying table definitions.
+- **filesystem**: Reads your project files. The agent can check the existing patterns and the directory structure before it suggests a change.
+- **github**: Reads issues, [pull requests](/blog/pull-request-vs-pair-prog/), and repository metadata. Ask the agent to summarize the open issues or the comments on a PR.
+- **postgres**: Queries your database. The agent can inspect the schema and run read queries, so you don't copy table definitions.
 
-Different tools, same protocol. You configure once, and any MCP-compatible client can use these servers.
+## Connect your code, your docs, and your team's tools
 
-## Where MCP shines
+### Code, history, and schema
 
-### Working with your codebase
+File access is the first thing you notice. The agent opens the files around a change and follows the patterns it finds there.
 
-The most immediate benefit is filesystem access. The AI can navigate your project, read source files, understand your directory structure. When it suggests code, it can check existing patterns first.
+Connect Git, and it can see what changed recently in the code it's about to edit. Connect the database schema, and it knows your tables and column types. You stop explaining how two tables relate, and the queries it writes match the schema.
 
-Git integration takes this further. The AI can see your commit history, understand what changed recently, and suggest modifications that align with how your codebase evolves.
+### Documentation
 
-Database schema access means the AI understands your data model. No more explaining table relationships or column types. It sees the structure and generates queries that actually work.
+Connect your API specifications, architecture documents, and coding guidelines, and the agent knows what your team has already decided. The code it generates starts to fit your project.
 
-### Documentation and knowledge
+### Issues and conversations
 
-Connect your internal documentation and the AI becomes aware of your team's decisions. API specifications, architecture documents, coding guidelines. All available as context.
+With GitHub connected, the agent reads the issues and the discussion on a PR, so it knows what your team is working on. Slack can add the decisions that are still being made.
 
-This is where MCP starts feeling different. The AI isn't just generating generic code anymore. It's generating code that fits your project.
+You can also write your own server for an internal tool, because the protocol allows custom integrations.
 
-> The best AI assistance comes from understanding not just what you're building, but how your team builds it.
+## Connect little, and keep it up to date
 
-### External integrations
+MCP amplifies whatever you connect. If your documentation is outdated, the agent uses outdated information. If your code is messy, it learns the messy patterns.
 
-GitHub integration means the AI can read issues, understand PR discussions, and see the broader context of what your team is working on. Slack or other communication tools can provide even more context about ongoing decisions.
-
-Custom integrations let you connect internal tools specific to your workflow. The protocol is extensible by design.
-
-## Using MCP effectively
-
-MCP amplifies whatever it connects to. If your documentation is outdated, the AI will use outdated information. If your codebase is messy, the AI will learn messy patterns.
-
-This is the mirror effect I mentioned in [AI gives you speed, not quality](/blog/ai-gives-you-speed-not-quality). The AI reflects the context you give it. Good context produces useful output. Bad context produces confident-sounding garbage.
-
-> Giving AI access to your codebase doesn't replace your responsibility to maintain it. It makes good hygiene more valuable.
+I wrote about this in [AI gives you speed, not quality](/blog/ai-gives-you-speed-not-quality): the output reflects the context you give it, and bad context produces wrong answers that sound confident. Keeping the code and the docs in order is still your job, and it matters more now that an agent reads them.
 
 A few practices that help:
 
-- **Connect only what the AI needs.** More context isn't always better. Focused context is better.
-- **Keep your documentation current.** If the AI reads your docs, those docs matter more than before.
-- **Review your MCP configuration periodically.** As your project evolves, so should your context setup.
-- **Start small.** One or two servers. See what works. Expand from there.
+- **Connect only what the agent needs.** Focused context works better than a lot of it.
+- **Keep your documentation current.** The agent will act on what it reads.
+- **Review the configuration from time to time.** Update it when the project changes.
+- **Start with one or two servers.** See what works, then add more.
 
-Security matters too. Be intentional about what you expose. MCP servers can access sensitive information. Treat them like any other access control decision.
+MCP servers can reach sensitive information. Decide what each one may access with the same care as any other permission.
 
-## What comes next
+## New tools build on top of MCP
 
-MCP is the foundation. But the ecosystem is building on top of it.
+**Agent mode.** Tools like Claude Code and Cursor can now plan and run a task with several steps on their own. The agent reads files, makes changes, runs the tests, and fixes the errors, and it uses MCP servers to reach what it needs along the way.
 
-**Agentic workflows.** Tools like Claude Code and Cursor now run in "agent mode" where the AI autonomously plans and executes multi-step tasks. It reads files, makes changes, runs tests, fixes errors. MCP servers are the hands. The agent loop is the brain deciding what to do next.
+**Skills and custom commands.** Claude Code added skills: slash commands of your own that chain MCP tools into a workflow, such as `/deploy`, `/test`, or `/review`. You define them once and reuse them.
 
-**Skills and custom commands.** Claude Code introduced skills. Custom slash commands that chain MCP tools into reusable workflows. `/deploy`, `/test`, `/review`. You define them once, and they become part of your development toolkit.
+**The A2A protocol.** MCP connects an agent to tools, and Google's Agent-to-Agent protocol connects [agents to each other](/blog/build-your-own-team-of-agents/). One can write the code, another review it, and a third run the tests.
 
-**A2A Protocol.** Google's Agent-to-Agent protocol. While MCP connects AI to tools, A2A connects AI agents to each other. Multiple specialized agents collaborating on complex tasks. One agent writes code, another reviews it, a third runs tests.
+As agents do more on their own, you review fewer lines and spend more time on the context and the limits they work with. Before you add your next server, check what it lets the agent read and what it lets it change.
 
-The pattern is clear: AI is moving from assistant to collaborator. From answering questions to executing workflows. MCP gave AI access to your environment. What's next is AI that knows how to use that access autonomously.
-
-> The question is shifting from "what can AI access?" to "what should AI decide on its own?"
-
-Human judgment doesn't disappear. It moves upstream. Instead of reviewing every line the AI writes, we design the context and boundaries that shape what it produces.
-
-That's still our job. And it's a job worth doing well.
-
-![mcp connecting ai to tools](/images/blog/2026-01-11/footer.webp)
-
+![Low sun behind bare trees in a snowy forest](/images/blog/2026-01-11/footer.webp)

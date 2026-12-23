@@ -1,12 +1,12 @@
 +++
 title = "Despierta a Claude Antes que Tú"
-description = "Los bloques de uso de Claude empiezan con tu primer mensaje. Un ping a las 7:00 mueve los reinicios a las 12:00 y las 17:00: tres bloques en tu jornada, no dos."
+description = "Los bloques de uso de Claude empiezan con tu primer mensaje. Un ping a las 7:00 mueve los reinicios a las 12:00 y las 17:00, y tu jornada cubre tres bloques."
 draft = false
 [taxonomies]
 tags = [ "ai", "productivity", "developer-tools" ]
 [extra]
-tldr = "Los bloques de uso de Claude empiezan con tu primer mensaje. Hazle un ping a las 7:01, 12:01 y 17:01 con una rutina en la nube con Haiku, y una jornada de 9 a 6 tiene tres bloques nuevos en vez de dos."
-subtitle = "Tres bloques, no dos"
+tldr = "Los bloques de uso de Claude empiezan con tu primer mensaje. Hazle un ping a las 7:01, 12:01 y 17:01 con una rutina en la nube con Haiku, y una jornada de 9 a 6 tiene tres bloques en vez de dos."
+subtitle = "Tres bloques de uso en una jornada"
 static_thumbnail = "/images/blog/2026-10-07/cover.webp"
 series = "ai"
 series_order = 11
@@ -24,38 +24,34 @@ related_readings = [
 
 Son las 11:00. Estás a mitad de una tarea, y Claude Code se para: límite de uso alcanzado, se reinicia a las 14:00.
 
-Tres horas esperando. No por trabajar demasiado. Por empezar a las 9:00.
+Esperas tres horas, porque tu bloque empezó con tu primer mensaje a las 9:00. Si ese mensaje hubiera salido a las 7:00, esperarías una.
 
 <!-- more -->
 
-> El reloj empieza cuando empiezas tú. Así que empiézalo antes.
-
 ## Claude cuenta el uso en bloques de 5 horas
 
-En los planes Pro y Max, Claude te da el uso en **bloques de 5 horas**. El bloque no empieza a una hora fija. **Empieza con tu primer mensaje**.
+En los planes Pro y Max, Claude te da el uso en bloques de 5 horas. Un bloque no tiene una hora fija de inicio. Empieza con tu primer mensaje.
 
 Manda tu primer prompt a las 9:00 y tu bloque dura hasta las 14:00. Si lo gastas a las 11:00, te toca esperar.
 
-La solución no es un plan más grande. Es mover ese primer mensaje. Eso es lo que hace un ping: un mensaje mínimo, enviado a una hora fija, que solo dice "ping".
+Para mover el bloque, mueve ese primer mensaje. Un ping lo hace por ti: un mensaje mínimo, enviado a una hora fija, que solo dice "ping". No necesitas un plan más grande.
 
 ## Un ping a las 7:00 te da un tercer bloque
 
 Pongamos que trabajas de 9:00 a 18:00.
 
-- **Sin ping.** Los bloques van de 9:00 a 14:00 y de 14:00 a 19:00. Dos bloques en tu día. Si te quedas sin uso a las 11:00, esperas hasta las 14:00.
+- **Sin ping.** Los bloques van de 9:00 a 14:00 y de 14:00 a 19:00. Son dos bloques en tu día. Si te quedas sin uso a las 11:00, esperas hasta las 14:00.
 - **Ping a las 7:00.** Los bloques van de 7:00 a 12:00, de 12:00 a 17:00 y de 17:00 a 22:00. Usas los tres. Si te quedas sin uso a las 11:00, esperas hasta las 12:00.
 
-El primer bloque va por la mitad cuando te sientas. Da igual. Nadie lo estaba usando.
+Pasan dos horas del primer bloque antes de que te sientes, pero tampoco las estabas usando.
 
-> **Mismo plan. Mismo trabajo. Tres bloques en vez de dos.**
-
-Un ping durante un bloque en marcha no hace nada. El siguiente bloque empieza con el primer mensaje después de que acabe el anterior. Así que haz un ping por bloque, a las 7:01, 12:01 y 17:01. El minuto extra asegura que el bloque anterior ya ha terminado.
+Un ping durante un bloque en marcha no hace nada. El siguiente bloque empieza con el primer mensaje después de que acabe el anterior. Así que haz un ping por bloque, a las 7:01, 12:01 y 17:01. El minuto extra le da tiempo a acabar al bloque anterior.
 
 ## Configúralo con una rutina
 
 Claude Code en la web puede mandar el ping por ti a horas fijas. Lo llama rutina. Tu ordenador puede estar apagado, y la rutina usa tu plan, así que empieza tu bloque.
 
-Dos decisiones la hacen barata: Haiku 5.5, el modelo más pequeño de Claude, y una máquina que no llega a nada. Un ping no necesita internet, ni código, ni apps conectadas.
+Para que salga barata, usa Haiku 5.5, el modelo más pequeño de Claude, y una máquina que no llega a nada. Un ping no necesita internet, ni código, ni apps conectadas.
 
 **1. Crea una máquina vacía.** En Claude Code en la web, pulsa "Add cloud environment". Llámala "No access env", pon "Network access" en None y deja vacía la caja del script.
 
@@ -71,7 +67,7 @@ Se lee "minuto 1 de las horas 5, 10 y 15, cada día". Las horas van en UTC, que 
 
 ![Formulario de nueva rutina: nombre Ping, instrucciones Reply pong, Haiku 5.5, No access env y un horario 1 5,10,15 * * *](/images/blog/2026-10-07/routine-new.webp)
 
-**3. Revisa las ejecuciones.** La página de la rutina lista cada ejecución. Pueden empezar unos minutos tarde: la de esta mañana corrió a las 7:13, no a las 7:01.
+**3. Revisa las ejecuciones.** La página de la rutina lista cada ejecución. Casi todas las mías salen a su hora o un minuto tarde, pero la de esta mañana se ejecutó a las 7:13. Un día así, el bloque también acaba unos diez minutos tarde. El ping de las 12:01 cae dentro y no hace nada, y tu siguiente mensaje después del reinicio empieza el bloque nuevo.
 
 ![La página de la rutina Ping con su historial, tres ejecuciones al día, con No access env y Haiku 5.5](/images/blog/2026-10-07/routine-history.webp)
 
@@ -108,7 +104,7 @@ claude -p "ping" --model haiku \
 
 Un `claude -p "ping"` normal manda todo tu setup con él: instrucciones largas, lista de herramientas, plugins, apps conectadas, ficheros `CLAUDE.md`. En mi ordenador eran unos 30.800 tokens para decir "ping". Estos flags apagan todo eso. Con Haiku, el mismo ping son 482 tokens.
 
-No uses `--bare`. Parece perfecto, pero se salta tu login de Claude y pide una API key. Entonces pagas por mensaje, y el reloj de tu plan nunca arranca.
+No uses `--bare`. Se salta tu login de Claude y pide una API key, así que pagas por mensaje y el reloj de tu plan nunca arranca.
 
 Ejecuta `chmod +x ~/.local/bin/claude-ping` y después `~/.local/bin/claude-ping`. Quieres ver `pong`.
 
@@ -126,7 +122,7 @@ sudo pmset repeat wake MTWRFSU 06:58:00
 
 Con la pantalla bloqueada funciona. La tapa cerrada es el punto débil: un MacBook cerrado y sin pantalla externa puede despertarse un momento y volver a dormirse antes de las 7:01. A la mañana siguiente, abre `~/.claude-ping.log`. Quieres ver una fecha y `pong` por cada ejecución.
 
-¿Prefieres que un agente haga los pasos 2 a 4? Guarda tú el token, y después pega esto tal cual (en inglés) en Claude Code, Codex o cualquier agente que pueda ejecutar comandos:
+Si prefieres que un agente haga los pasos 2 a 4, guarda tú el token. Después pega esto tal cual (en inglés) en Claude Code, Codex o cualquier agente que pueda ejecutar comandos:
 
 ```text
 Set up "claude-ping" on this Mac so my Claude usage block starts at 7:01, 12:01, and 17:01 every day.
@@ -150,20 +146,20 @@ Set up "claude-ping" on this Mac so my Claude usage block starts at 7:01, 12:01,
 
 ## Tu primer mensaje sigue mandando
 
-El ping es un valor por defecto, no un candado. Si mandas un prompt de verdad a las 6:30, tu prompt empieza el bloque, y el horario se mueve con él. Cada ping también cuenta para tu límite semanal. Un "pong" de Haiku tres veces al día, no lo vas a notar.
+Si mandas un prompt de verdad a las 6:30, ese prompt empieza el bloque, y tus reinicios se mueven con él.
+
+Cada ping también cuenta para tu límite semanal, pero no vas a notar tres "pong" de Haiku al día.
 
 Esto funciona con los bloques de 5 horas tal como Anthropic los gestiona en octubre de 2026. Si cambian las reglas, cambia las horas.
 
-Combina bien con [recortar la factura de tokens por los dos lados](/es/blog/cut-the-token-bill-on-both-ends/). Ese post hace que cada bloque dure más. Este te da más bloques.
+Combina bien con [recortar la factura de tokens por los dos lados](/es/blog/cut-the-token-bill-on-both-ends/), que hace que cada bloque dure más.
 
-## Cambia de herramienta, no de setup
+## Cambia de herramienta y conserva tu setup
 
-A veces llegas al límite igual. Tres bloques, todos gastados, y el trabajo sin acabar.
+Algunos días gastas los tres bloques y el trabajo sigue sin acabar. Entonces ayuda tener una segunda herramienta: Codex, Cursor, Gemini CLI, o lo que sea que pagues.
 
-Ahí es donde una segunda herramienta vale la pena. Codex, Cursor, Gemini CLI, o lo que sea que pagues. El problema: cada herramienta lee sus instrucciones de ficheros distintos. Tus reglas, skills y agentes viven en `.claude/`, y la otra herramienta no los ve. Así que cambias, y empiezas de cero.
+Pero cada herramienta lee sus instrucciones de ficheros distintos. Tus reglas, skills y agentes viven en `.claude/`, y la otra herramienta no los ve, así que empiezas de cero.
 
-Por eso construí [agnostic-ai](https://agnostic-ai.org/). Escribes tus reglas, skills y agentes una vez. `agnostic-ai sync` los convierte en los ficheros que lee cada herramienta. Cuando se acaba Claude, abre la siguiente. Mismas reglas, mismos skills, mismo contexto del proyecto.
-
-> No esperes al reloj. Ponlo tú. Y cuando se acabe igual, cambia de herramienta, no de setup.
+Construí [agnostic-ai](https://agnostic-ai.org/) para eso. Escribes tus reglas, skills y agentes una vez, y `agnostic-ai sync` los convierte en los ficheros que lee cada herramienta. Cuando se acaba Claude, abres la siguiente, y ya conoce tu proyecto.
 
 ![La luz del atardecer entre una fila de árboles en un campo abierto](/images/blog/2026-10-07/footer.webp)

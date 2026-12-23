@@ -1,12 +1,12 @@
 +++
 title = "Skills Over Agents"
-description = "Why Claude Code skills beat specialized agents. On-demand context, not the model, decides quality. Build a skill library that travels with your code."
+description = "Why I write Claude Code skills before specialized agents. A skill loads only when the task needs it, lives in your repo, and outlives the model."
 draft = false
 [taxonomies]
 tags = [ "ai", "software", "craftsmanship", "productivity", "developer-tools" ]
 [extra]
-tldr = "Agents are commodities and change every year. The context you load on demand is what decides quality, so build a skill library that travels with your code."
-subtitle = "Intelligence without expertise is entertainment"
+tldr = "Coding agents look alike and change every year. The context they load decides the quality of their work, so build a library of skills that lives in your repo."
+subtitle = "What you teach the agent matters more than which one you pick"
 static_thumbnail = "/images/blog/2026-05-19/cover.webp"
 series = "ai"
 series_order = 7
@@ -22,39 +22,33 @@ related_readings = [
 ]
 +++
 
-People compare coding agents. [Claude Code](/blog/inside-the-claude-folder/), Codex, Gemini CLI. Which one is smarter, faster, cheaper. New benchmarks every month.
+Every month brings new benchmarks for [Claude Code](/blog/inside-the-claude-folder/), Codex, and Gemini CLI, and a new debate about which one is smarter, faster, or cheaper.
 
-Wrong question.
-
-After a year wiring agents into real projects, what moved the needle wasn't the agent. It was the skills I wrote for it.
+I've spent a year wiring agents into real projects. The skills I wrote for them improved my results more than the choice of agent did.
 
 <!-- more -->
 
-## Agents are commodities
+## Coding agents look alike
 
-Every coding agent has the same shape. A language model, a runtime, filesystem access. Read, reason, write. Generalist by design.
+Every coding agent has the same parts: a language model, a program that runs it, and access to your files. It reads, reasons, and writes, and it isn't trained for your project in particular.
 
-Two teams use the same agent. One ships clean, tested code. The other ships garbage that looks good. Same model. Different teaching.
+Two teams can use the same agent with very different results. One ships clean, tested code. The other ships garbage that looks good. The first team taught the agent how they work.
 
-> The model is the engine. Skills are the map. Without a map, a powerful engine gets you lost sooner.
+## A smart model doesn't know your project
 
-## Intelligence is not expertise
+You wouldn't give your taxes to a genius who has never read tax law. You'd give them to an accountant with 20 years of filings, who knows which deductions apply, what your business has to file, and which mistakes get flagged.
 
-Who handles your taxes? A 300 IQ genius who never read tax law, or an accountant with 20 years of filings?
+An AI agent has the same gap. The model can reason about code and write solutions, but it doesn't know your hexagonal layers. It doesn't know that a domain entity must not import framework code, or that every feature starts with a failing test.
 
-An accountant knows which deductions apply, which filings your business needs, which mistakes get flagged. Not intelligence. Expertise.
-
-AI agents have the same gap. A model reasons about code and writes solutions. It doesn't know your hexagonal layers. It doesn't know domain entities must never import framework code. It doesn't know every feature starts with a failing test.
-
-Skills close that gap.
+You close that gap with a skill.
 
 ## Skills load context on demand
 
-A skill is a markdown file in `.claude/skills/`. A procedure, a pattern, a slice of domain knowledge. Plain markdown with frontmatter.
+A skill is a markdown file in `.claude/skills/` that describes a procedure, a pattern, or a slice of domain knowledge.
 
-The key is how they load. The agent reads only names and descriptions at startup. Loads the full skill when the task matches. Follows links to references only when it needs to dig deeper.
+At startup, the agent reads only the name and the description of each skill. It loads the full skill when the task matches, and it follows links to reference files only when it needs more detail.
 
-That on-demand loading is what makes skills scale. Twenty skills cost almost nothing until one fits the task. Specialized agents, by contrast, carry their full instructions every time they run. More agents, more fixed cost.
+So twenty skills cost almost nothing until one fits the task. A specialized agent carries its full instructions every time it runs, and each one you add is a fixed cost.
 
 {% <deep_dive title="A real-world skill example"> %}
 
@@ -96,62 +90,45 @@ For each issue found:
 - What the fix looks like
 ```
 
-Agent sees the description in the skill list. Ask for a review, it loads `SKILL.md`. Needs a [SOLID](/readings/clean-architecture/) pattern, reads the reference. Two levels, on demand.
+The agent sees the description in its list of skills. When you ask for a review, it loads `SKILL.md`. If it needs a [SOLID](/readings/clean-architecture/) pattern, it reads the reference file.
 
 {% </deep_dive> %}
 
 ![A foal trots toward the fence while a man in a cap watches it](/images/blog/2026-05-19/middle.webp)
 
-## Skills vs specialized agents
+## Most needs are skills
 
-I covered [specialized agents](/blog/inside-the-claude-folder/#agents-specialized-roles) already: isolated workers with their own prompt and tool set. Great for parallel work and clean context boundaries.
+I covered [specialized agents](/blog/inside-the-claude-folder/#agents-specialized-roles) already. They're isolated workers with their own prompt and tools, and they're great for parallel work.
 
-Specialized agents are coarse. One agent, one role, one fixed prompt. If you want three kinds of review quality, you either write three agents or stuff one agent with everything.
+Each one has a single role and a fixed prompt. If you want three kinds of review, you either write three agents or put everything into one. With skills, a single agent loads the one that fits the task, and the context stays small.
 
-Skills are finer. One agent, many skills. The right skill loads for the task. Context stays small. Quality stays high.
+My rule of thumb:
 
-Rule of thumb:
-
-- Use a **skill** when you need a procedure or pattern. From `phel-lang`: `/gh-issue` (issue to PR), `/commit` (conventional commit), `/refactor-check` (SOLID review).
+- Use a **skill** when you need a procedure or a pattern. From `phel-lang`: `/gh-issue` (issue to PR), `/commit` (conventional commit), `/refactor-check` (SOLID review).
 - Use an **agent** when you need isolation. From `phel-lang`: `tdd-coach` ([TDD](/blog/test-driven-development/) pairing), `clean-code-reviewer` (PR review), `domain-architect` (architecture exploration).
 
-Most needs are skills, not agents.
+If you have to start with one of the two, start with skills.
 
-> Agents give you speed. Skills give you quality. If you must pick one first, pick skills.
+## Your skills outlive the model
 
-## Skills are your edge
+Models improve every month, and this year's best is next year's baseline. When a better tool shows up, you switch.
 
-Models improve every month. This year's best is next year's baseline. The major families converge. Better tool shows up, you switch.
-
-Your skills don't switch with the tool. They encode your domain, conventions, architecture. They live in your repo. They travel with your code. Point a new model at the library, productive day one.
-
-> The agent is replaceable. Your skills are not.
+Your skills stay. They hold your domain, your conventions, and your architecture, and they live in your repo with the code. Point a new model at them and it can work your way from the first day.
 
 ## Start with the first repeated prompt
 
-You don't need 20 skills on day one.
+You don't need 20 skills on day one. You need the first one, and you'll know which it is the second time you type the same context.
 
-Zero. Then one.
+On [`phel-lang`](https://github.com/phel-lang/phel-lang), I kept pasting the same brief every session: read issue #N, branch from the labels, TDD, open the PR. The third time, I moved it into a `/gh-issue` skill. Now I type `/gh-issue 142`, and the agent reads the issue, creates `fix/...` or `feat/...` from the labels, writes the failing test first, implements the change, and opens the PR.
 
-The signal is repetition. The second time you type the same context, that's a skill waiting. Extract it into a markdown file. Next session, the agent knows.
+You don't have to write the skill from scratch. Ask the agent: _"Read this project and draft a minimal code review skill based on what you see."_ It picks up your conventions and drafts a first version. Then you add what it missed, cut what doesn't apply, and sharpen the description, since the agent uses it to decide when to load the skill.
 
-Concrete example. On [`phel-lang`](https://github.com/phel-lang/phel-lang), I kept pasting the same brief every session: read issue #N, branch from the labels, TDD, open the PR. Third repeat, I extracted it into a `/gh-issue` skill. Now I type `/gh-issue 142` and the agent picks up the issue, creates `fix/...` or `feat/...` from the labels, writes the failing test first, implements, opens the PR. One markdown file. The session no longer starts from zero.
+The second skill usually comes from a mistake. When the agent breaks a convention, write a skill that shows the correct approach.
 
-Don't write from scratch. Ask the agent: _"Read this project and draft a minimal code review skill based on what you see."_ It scans, picks up conventions, drafts v1. Then you adjust. Add what it missed. Cut what doesn't apply. Sharpen the description.
-
-The second skill usually comes from a mistake. Agent breaks a convention. Write a skill that teaches the correct approach. It won't happen again.
-
-Skills add up. Each one lifts the baseline. A markdown file, maybe 50 lines. Permanent payoff.
-
-People who don't write skills keep re-explaining what they "really want." Every session from zero. Not a tool problem. A knowledge management problem.
-
-The agent ships next year. The skill ships forever.
-
-> Write the skill once. Every session after that starts where the last one ended.
+Each skill is a markdown file of maybe 50 lines, and it saves you from explaining the same thing in every session. Look at your last few sessions and find something you typed twice. That's your first skill.
 
 ![A man in a cap and blue jacket looks at a foal behind a fence](/images/blog/2026-05-19/footer.webp)
 
 ---
 
 {{ <youtube id="CEvIs9y1uog" /> }}
-

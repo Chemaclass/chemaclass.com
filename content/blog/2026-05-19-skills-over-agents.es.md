@@ -1,12 +1,12 @@
 +++
 title = "Skills por Encima de Agents"
-description = "Por qué los skills de Claude Code superan a los agentes especializados. El contexto bajo demanda decide la calidad. Librería que viaja con tu código."
+description = "Por qué escribo skills de Claude Code antes que agentes especializados. Un skill se carga cuando hace falta, vive en tu repo y sobrevive al modelo."
 draft = false
 [taxonomies]
 tags = [ "ai", "software", "craftsmanship", "productivity", "developer-tools" ]
 [extra]
-tldr = "Los agentes son un commodity y cambian cada año. El contexto que cargas bajo demanda es lo que decide la calidad, así que construye skills que viajen con tu código."
-subtitle = "Inteligencia sin experiencia es entretenimiento"
+tldr = "Los agentes de código se parecen entre sí y cambian cada año. El contexto que cargan decide la calidad de su trabajo, así que construye una librería de skills que viva en tu repo."
+subtitle = "Lo que enseñas al agente importa más que cuál eliges"
 static_thumbnail = "/images/blog/2026-05-19/cover.webp"
 series = "ai"
 series_order = 7
@@ -22,39 +22,33 @@ related_readings = [
 ]
 +++
 
-La gente compara agentes de código. [Claude Code](/es/blog/inside-the-claude-folder/), Codex, Gemini CLI. Cuál es más listo, más rápido, más barato. Los benchmarks salen nuevos cada mes.
+Cada mes salen benchmarks nuevos de [Claude Code](/es/blog/inside-the-claude-folder/), Codex y Gemini CLI, y un debate nuevo sobre cuál es más listo, más rápido o más barato.
 
-Pregunta equivocada.
-
-Tras un año metiendo agentes en proyectos reales, lo que más cambió las cosas no fue el agente. Fueron los skills que le escribí.
+Llevo un año metiendo agentes en proyectos reales. Los skills que les escribí mejoraron mis resultados más que la elección del agente.
 
 <!-- more -->
 
-## Los agentes son un commodity
+## Los agentes de código se parecen
 
-Todo agente de código tiene la misma forma. Un modelo de lenguaje, un runtime, acceso al filesystem. Leer, razonar, escribir. Generalista por diseño.
+Todo agente de código tiene las mismas partes: un modelo de lenguaje, un programa que lo ejecuta y acceso a tus ficheros. Lee, razona y escribe, y no está entrenado para tu proyecto en particular.
 
-Dos equipos usan el mismo agente. Uno entrega código limpio y testado. El otro entrega basura que parece buena. Mismo modelo. Distinta enseñanza.
+Dos equipos pueden usar el mismo agente con resultados muy distintos. Uno entrega código limpio y testeado. El otro entrega basura que parece buena. El primero le enseñó al agente su forma de trabajar.
 
-> El modelo es el motor. Los skills son el mapa. Sin mapa, con un motor potente te pierdes antes.
+## Un modelo listo no conoce tu proyecto
 
-## Inteligencia no es experiencia
+No le darías tus impuestos a un genio que nunca ha leído una ley fiscal. Se los darías a un asesor con 20 años de declaraciones, que sabe qué deducciones aplican, qué tiene que presentar tu negocio y qué errores hacen saltar las alarmas.
 
-¿Quién lleva tus impuestos? ¿Un genio con 300 de IQ que nunca leyó una ley fiscal, o un asesor con 20 años presentando declaraciones?
+Un agente de IA tiene el mismo hueco. El modelo puede razonar sobre código y escribir soluciones, pero no conoce tus capas hexagonales. No sabe que una entidad de dominio no debe importar código del framework, ni que cada feature empieza con un test que falla.
 
-El asesor sabe qué deducciones aplican, qué declaraciones necesita tu negocio, qué errores te marcan. No es inteligencia. Es experiencia.
-
-Los agentes de IA tienen el mismo hueco. Un modelo razona sobre código y escribe soluciones. No conoce tus capas hexagonales. No sabe que las entidades de dominio nunca deben importar código de framework. No sabe que cada feature empieza con un test que falla.
-
-Los skills cierran ese hueco.
+Ese hueco lo cierras con un skill.
 
 ## Los skills cargan contexto bajo demanda
 
-Un skill es un fichero markdown en `.claude/skills/`. Un procedimiento, un patrón, un trozo de conocimiento del dominio. Markdown con frontmatter.
+Un skill es un fichero markdown en `.claude/skills/` que describe un procedimiento, un patrón o un trozo de conocimiento del dominio.
 
-La clave está en cómo se cargan. El agente lee solo nombres y descripciones al arrancar. Carga el skill entero cuando la tarea encaja. Sigue los enlaces a las referencias solo cuando necesita profundizar.
+Al arrancar, el agente lee solo el nombre y la descripción de cada skill. Carga el skill entero cuando la tarea encaja, y sigue los enlaces a los ficheros de referencia solo cuando necesita más detalle.
 
-Esa carga bajo demanda es lo que hace que los skills escalen. Veinte skills casi no cuestan hasta que uno encaja con la tarea. Los agentes especializados, en cambio, cargan sus instrucciones enteras cada vez que arrancan. Más agentes, más coste fijo.
+Así que veinte skills casi no cuestan nada hasta que uno encaja con la tarea. Un agente especializado carga sus instrucciones enteras cada vez que arranca, y cada uno que añades es un coste fijo.
 
 {% <deep_dive title="Un ejemplo real de skill"> %}
 
@@ -96,58 +90,42 @@ Para cada issue encontrado:
 - Cómo sería el fix
 ```
 
-El agente ve la descripción en la lista de skills. Pides un review, carga `SKILL.md`. Necesita un patrón [SOLID](/es/readings/clean-architecture/), lee la referencia. Dos niveles, bajo demanda.
+El agente ve la descripción en su lista de skills. Cuando pides una revisión, carga `SKILL.md`. Si necesita un patrón [SOLID](/es/readings/clean-architecture/), lee el fichero de referencia.
 
 {% </deep_dive> %}
 
 ![Un potro trota hacia la valla mientras un hombre con gorra lo observa](/images/blog/2026-05-19/middle.webp)
 
-## Skills vs agentes especializados
+## Casi todo lo que necesitas son skills
 
-Ya cubrí los [agentes especializados](/es/blog/inside-the-claude-folder/#agents-specialized-roles): workers aislados con su propio prompt y conjunto de herramientas. Buenos para trabajo en paralelo y fronteras de contexto limpias.
+Ya cubrí los [agentes especializados](/es/blog/inside-the-claude-folder/#agents-roles-especializados). Son workers aislados con su propio prompt y sus herramientas, y van muy bien para trabajo en paralelo.
 
-Los agentes especializados son toscos. Un agente, un rol, un prompt fijo. Si quieres tres tipos de calidad de review, o escribes tres agentes o metes todo en uno.
+Cada uno tiene un solo rol y un prompt fijo. Si quieres tres tipos de revisión, o escribes tres agentes o lo metes todo en uno. Con skills, un solo agente carga el que encaja con la tarea, y el contexto se mantiene pequeño.
 
-Los skills son finos. Un agente, muchos skills. El skill correcto se carga para la tarea. El contexto se mantiene pequeño. La calidad se mantiene alta.
+Mi regla práctica:
 
-Regla práctica:
+- Usa un **skill** cuando necesitas un procedimiento o un patrón. De `phel-lang`: `/gh-issue` (de issue a PR), `/commit` (commit convencional), `/refactor-check` (revisión SOLID).
+- Usa un **agente** cuando necesitas aislamiento. De `phel-lang`: `tdd-coach` (pairing de [TDD](/es/blog/test-driven-development/)), `clean-code-reviewer` (revisión de PR), `domain-architect` (exploración de arquitectura).
 
-- Usa un **skill** cuando necesitas un procedimiento o patrón. De `phel-lang`: `/gh-issue` (de issue a PR), `/commit` (commit convencional), `/refactor-check` (review SOLID).
-- Usa un **agente** cuando necesitas aislamiento. De `phel-lang`: `tdd-coach` (pairing de [TDD](/es/blog/test-driven-development/)), `clean-code-reviewer` (review de PR), `domain-architect` (exploración de arquitectura).
+Si tienes que empezar por uno de los dos, empieza por los skills.
 
-La mayoría de necesidades son skills, no agentes.
+## Tus skills sobreviven al modelo
 
-> Los agentes te dan velocidad. Los skills te dan calidad. Si tienes que elegir uno primero, elige skills.
+Los modelos mejoran cada mes, y el mejor de este año es la base del siguiente. Cuando aparece una herramienta mejor, cambias.
 
-## Los skills son tu ventaja
-
-Los modelos mejoran cada mes. El mejor de este año es la base del siguiente. Las familias grandes convergen. Aparece una herramienta mejor, cambias.
-
-Tus skills no cambian con la herramienta. Codifican tu dominio, tus convenciones, tu arquitectura. Viven en tu repo. Viajan con tu código. Apuntas un modelo nuevo a la librería y eres productivo desde el día uno.
-
-> El agente es reemplazable. Tus skills no.
+Tus skills se quedan. Guardan tu dominio, tus convenciones y tu arquitectura, y viven en tu repo junto al código. Dale tus skills a un modelo nuevo y podrá trabajar a tu manera desde el primer día.
 
 ## Empieza con el primer prompt repetido
 
-No necesitas 20 skills el día uno.
+No necesitas 20 skills el primer día. Necesitas el primero, y sabrás cuál es la segunda vez que teclees el mismo contexto.
 
-Cero. Luego uno.
+En [`phel-lang`](https://github.com/phel-lang/phel-lang), cada sesión pegaba el mismo texto: lee la issue #N, crea la rama según las etiquetas, TDD, abre el PR. A la tercera lo saqué a un skill `/gh-issue`. Ahora tecleo `/gh-issue 142`, y el agente lee la issue, crea `fix/...` o `feat/...` según las etiquetas, escribe primero el test que falla, implementa el cambio y abre el PR.
 
-La señal es la repetición. La segunda vez que tecleas el mismo contexto, ahí tienes un skill esperando. Sácalo a un fichero markdown. La próxima sesión, el agente ya lo sabe.
+No tienes que escribir el skill desde cero. Pídele al agente: _"Lee este proyecto y escribe un skill mínimo de code review basado en lo que veas."_ Recoge tus convenciones y redacta una primera versión. Luego tú añades lo que le faltó, quitas lo que no aplica y afinas la descripción, que es lo que el agente usa para decidir cuándo cargar el skill.
 
-Ejemplo concreto. En [`phel-lang`](https://github.com/phel-lang/phel-lang), cada sesión pegaba el mismo brief: lee la issue #N, crea la rama según las etiquetas, TDD, abre el PR. A la tercera lo saqué a un skill `/gh-issue`. Ahora tecleo `/gh-issue 142` y el agente coge la issue, crea `fix/...` o `feat/...` según las etiquetas, escribe primero el test que falla, implementa, abre el PR. Un fichero markdown. La sesión ya no empieza desde cero.
+El segundo skill suele venir de un error. Cuando el agente rompa una convención, escribe un skill que enseñe el camino correcto.
 
-No lo escribas desde cero. Pídele al agente: _"Lee este proyecto y escribe un skill mínimo de code review basado en lo que veas."_ Escanea, recoge convenciones, redacta v1. Tú lo ajustas. Añades lo que le faltó. Cortas lo que no aplica. Afinas la descripción.
-
-El segundo skill suele venir de un error. El agente rompe una convención. Escribe un skill que enseñe el camino correcto. No volverá a pasar.
-
-Los skills se acumulan. Cada uno sube el listón. Un fichero markdown, quizá 50 líneas. Beneficio para siempre.
-
-Quien no escribe skills se pasa la vida re-explicando lo que "realmente quiere". Cada sesión desde cero. No es problema de herramienta. Es problema de gestión del conocimiento.
-
-El agente sale el año que viene. El skill se queda para siempre.
-
-> Escribe el skill una vez. Cada sesión a partir de ahí empieza donde acabó la anterior.
+Cada skill es un fichero markdown de unas 50 líneas, y te ahorra explicar lo mismo en cada sesión. Mira tus últimas sesiones y busca algo que hayas tecleado dos veces. Ese es tu primer skill.
 
 ![Un hombre con gorra y chaqueta azul mira a un potro tras una valla](/images/blog/2026-05-19/footer.webp)
 
