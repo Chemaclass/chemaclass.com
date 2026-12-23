@@ -21,12 +21,19 @@
   const compactMediaQuery = window.matchMedia('(max-width: 1024px)');
   let tocContainerRef = null;
 
-  function scrollToId(id) {
-    const target = document.getElementById(id);
-    if (!target) return;
-    const targetPosition = target.getBoundingClientRect().top + window.scrollY - CONFIG.offset;
-    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
-    history.pushState(null, null, `#${id}`);
+  // The clicked entry stays lit until the page stops moving. Its heading may never
+  // reach the line the scroll spy watches: the last sections run out of page, and
+  // a heading right below it can cross the line too.
+  let clickedLink = null;
+  let settleTimer = null;
+
+  function holdClickedLink() {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => { clickedLink = null; }, 150);
+  }
+
+  function linkTarget(link) {
+    return document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
   }
 
   // One listener on the list instead of one per link: the markup arrives from the
@@ -59,10 +66,17 @@
     list.addEventListener('click', (e) => {
       const link = e.target.closest('.toc-link');
       if (!link) return;
-      const id = decodeURIComponent(link.getAttribute('href').slice(1));
-      if (!document.getElementById(id)) return;
+      const target = linkTarget(link);
+      if (!target) return;
       e.preventDefault();
-      scrollToId(id);
+      // scroll-padding-top and scroll-behavior in _global.scss own the offset and
+      // the motion, so a click lands where a plain #link does.
+      target.scrollIntoView();
+      history.pushState(null, null, link.getAttribute('href'));
+      if (compactMediaQuery.matches) return;
+      clickedLink = link;
+      holdClickedLink();
+      updateActiveSection();
     });
   }
 
@@ -134,51 +148,35 @@
     });
   }
 
-  // Highlight active section based on scroll position
+  // Light the entry whose section the reader is in
   function updateActiveSection() {
-    const content = document.querySelector(CONFIG.contentSelector);
-    if (!content) return;
+    const tocLinks = tocContainerRef.querySelectorAll('.toc-link');
 
-    const headings = content.querySelectorAll(CONFIG.headingSelectors);
-    const tocLinks = document.querySelectorAll('.toc-link');
+    let activeLink = clickedLink;
+    if (!activeLink && !compactMediaQuery.matches) {
+      tocLinks.forEach((link) => {
+        const target = linkTarget(link);
+        if (target && target.getBoundingClientRect().top <= CONFIG.offset) activeLink = link;
+      });
+    }
 
-    if (!headings.length || !tocLinks.length) return;
-
-    let currentHeading = null;
-    headings.forEach((heading) => {
-      if (heading.getBoundingClientRect().top <= CONFIG.offset) {
-        currentHeading = heading;
-      }
+    tocLinks.forEach((link) => {
+      link.classList.toggle(CONFIG.activeClass, link === activeLink);
+      if (link === activeLink) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
 
-    // Remove active states and aria-current
-    tocLinks.forEach(link => {
-      link.classList.remove(CONFIG.activeClass);
-      link.removeAttribute('aria-current');
-    });
-    headings.forEach(h => h.classList.remove(CONFIG.activeClass));
+    const activeTarget = activeLink && linkTarget(activeLink);
+    document.querySelector(CONFIG.contentSelector)?.querySelectorAll(CONFIG.headingSelectors)
+      .forEach((heading) => heading.classList.toggle(CONFIG.activeClass, heading === activeTarget));
 
-    // Add active state to current
-    let activeLink = null;
-    if (currentHeading) {
-      currentHeading.classList.add(CONFIG.activeClass);
-      activeLink = document.querySelector(`.toc-link[href="#${currentHeading.id}"]`);
-      if (activeLink) {
-        activeLink.classList.add(CONFIG.activeClass);
-        activeLink.setAttribute('aria-current', 'location');
+    if (!activeLink) return;
 
-        // Auto-scroll TOC if active item is out of view (instant, no smooth to avoid scroll conflicts)
-        const tocContainer = tocContainerRef;
-        if (tocContainer) {
-          const linkRect = activeLink.getBoundingClientRect();
-          const containerRect = tocContainer.getBoundingClientRect();
-
-          if (linkRect.top < containerRect.top || linkRect.bottom > containerRect.bottom) {
-            const scrollOffset = activeLink.offsetTop - tocContainer.offsetTop - (containerRect.height / 2) + (linkRect.height / 2);
-            tocContainer.scrollTop = scrollOffset;
-          }
-        }
-      }
+    // Keep the lit entry in view (instant, a smooth scroll here fights the page's own)
+    const linkRect = activeLink.getBoundingClientRect();
+    const containerRect = tocContainerRef.getBoundingClientRect();
+    if (linkRect.top < containerRect.top || linkRect.bottom > containerRect.bottom) {
+      tocContainerRef.scrollTop = activeLink.offsetTop - (containerRect.height / 2) + (linkRect.height / 2);
     }
   }
 
@@ -232,20 +230,17 @@
     // Too few headings to be worth a panel: the template rendered none.
     if (!tocContainerRef) return;
 
-    // Narrow screens show the panel as a collapsed disclosure above the article.
-    if (compactMediaQuery.matches) {
-      bindTOCLinks();
-      bindMobileToggle();
-      return;
-    }
-
+    // Both layouts are bound at once: a tablet turned on its side switches between them.
+    // The toggle binds first: a tap must close the list before the jump is measured,
+    // or the page lands past the heading by the height of the list.
+    bindMobileToggle();
     bindTOCLinks();
 
     const tocTitle = tocContainerRef.querySelector('.toc-title');
     if (tocTitle) {
       tocTitle.addEventListener('click', (e) => {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0 });
         history.pushState(null, null, window.location.pathname);
       });
     }
@@ -266,6 +261,8 @@
     // Scroll handler with throttling
     let ticking = false;
     window.addEventListener('scroll', () => {
+      if (compactMediaQuery.matches) return;
+      if (clickedLink) holdClickedLink();
       if (!ticking) {
         requestAnimationFrame(() => {
           updateActiveSection();
@@ -276,6 +273,12 @@
       }
     }, { passive: true });
 
+    // A reader who scrolls on has left the clicked section.
+    ['wheel', 'touchmove', 'keydown'].forEach((type) => {
+      window.addEventListener(type, () => { clickedLink = null; }, { passive: true });
+    });
+
+    compactMediaQuery.addEventListener('change', updateActiveSection);
 
     // Initial updates
     updateActiveSection();

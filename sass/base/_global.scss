@@ -1,6 +1,11 @@
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  // Where a jump stops: clear of the 72px sticky header. Scripts read it too.
+  scroll-padding-top: 96px;
+
+  @media (max-width: $breakpoint-phone) {
+    scroll-padding-top: 24px;
+  }
 }
 
 body {

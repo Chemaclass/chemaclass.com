@@ -142,13 +142,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Heading navigation state (n/N keys on blog posts)
   var headings = document.querySelectorAll('.blog-post__content h2, .blog-post__content h3');
-  var HEADING_OFFSET = 20;
+
+  // _global.scss sets where a jump stops, clear of the sticky header.
+  function jumpOffset() {
+    return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  }
 
   function findCurrentHeadingIndex() {
-    var scrollTop = window.scrollY + HEADING_OFFSET + 10;
+    var line = jumpOffset() + 10;
     var current = -1;
     for (var i = 0; i < headings.length; i++) {
-      if (headings[i].getBoundingClientRect().top + window.scrollY <= scrollTop) {
+      if (headings[i].getBoundingClientRect().top <= line) {
         current = i;
       }
     }
@@ -157,8 +161,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function scrollToHeading(index) {
     if (index < 0 || index >= headings.length) return;
-    var top = headings[index].getBoundingClientRect().top + window.scrollY - HEADING_OFFSET;
-    window.scrollTo({ top: top, behavior: 'smooth' });
+    headings[index].scrollIntoView();
     showToast((index + 1) + ' / ' + headings.length);
   }
 
@@ -170,7 +173,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     selectedIndex = index;
     cards[selectedIndex].classList.add('blog-card--active');
-    cards[selectedIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    cards[selectedIndex].scrollIntoView({ block: 'center' });
     showToast((selectedIndex + 1) + ' / ' + cards.length);
   }
 
@@ -278,7 +281,7 @@ document.addEventListener('DOMContentLoaded', function() {
           if (cards.length > 0) {
             selectCard(0);
           } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0 });
             showToast('Top');
           }
           return;
@@ -322,7 +325,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (cards.length > 0) {
         selectCard(cards.length - 1);
       } else {
-        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        window.scrollTo({ top: document.body.scrollHeight });
         showToast('Bottom');
       }
       return;
@@ -348,7 +351,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Scroll to top of article
         var article = document.querySelector('.blog-post__content');
         if (article) {
-          window.scrollTo({ top: article.getBoundingClientRect().top + window.scrollY - HEADING_OFFSET, behavior: 'smooth' });
+          article.scrollIntoView();
           showToast('Top');
         }
       }
@@ -381,7 +384,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (cards.length > 0) {
         selectCard(selectedIndex + 1);
       } else {
-        window.scrollBy({ top: 150, behavior: 'smooth' });
+        window.scrollBy({ top: 150 });
       }
       return;
     }
@@ -392,7 +395,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (cards.length > 0) {
         selectCard(selectedIndex - 1);
       } else {
-        window.scrollBy({ top: -150, behavior: 'smooth' });
+        window.scrollBy({ top: -150 });
       }
       return;
     }
