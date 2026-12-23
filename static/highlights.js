@@ -284,7 +284,7 @@
     var start = pathToNode(h.anchorPath);
     var end = pathToNode(h.focusPath);
     if (!start || !end || start.nodeType !== 3 || end.nodeType !== 3) return null;
-    if (h.anchorOffset > start.length || h.focusOffset > end.length) return null;
+    if (h.anchorOffset < 0 || h.focusOffset < 0 || h.anchorOffset > start.length || h.focusOffset > end.length) return null;
     var range = document.createRange();
     range.setStart(start, h.anchorOffset);
     range.setEnd(end, h.focusOffset);
