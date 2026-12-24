@@ -98,18 +98,6 @@ show_more.es = "Ver más"
 read_more.en = "Read more"
 read_more.es = "Leer más"
 
-[products]
-title.en = "Products"
-title.es = "Productos"
-lead.en = "My own product, designed, built, deployed, and operated end to end."
-lead.es = "Producto propio que he diseñado, desarrollado, desplegado y opero de principio a fin."
-role.en = "Creator &amp; operator"
-role.es = "Creador y operador"
-miaforo.en = "Gym management for independent gyms. Schedules, bookings, payments, members, and progress in one product."
-miaforo.es = "Gestión para gimnasios independientes. Horarios, reservas, cobros, socios y progreso en un solo producto."
-miaforo_print.en = "Creator &amp; operator. Gym management for independent gyms: schedules, bookings, payments, members, and progress."
-miaforo_print.es = "Creador y operador. Gestión para gimnasios independientes: horarios, reservas, cobros, socios y progreso."
-
 [open_source]
 creator.en = "Creator &amp; Maintainer"
 creator.es = "Creador y Maintainer"

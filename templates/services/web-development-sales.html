@@ -90,31 +90,16 @@
             <span><strong>D'Krisna</strong> · {{ t.proof.dkrisna_credit[lang] | safe }}</span>
           </div>
         </article>
-
-        <article class="sales-hero-proof__slide" data-proof-slide hidden>
-          <div class="sales-browser">
-            <div class="sales-browser__bar" aria-hidden="true"><span></span><span></span><span></span><span class="sales-browser__url">{{ t.link.miaforo[lang] | split(pat="/") | nth(n=2) }}</span></div>
-            <a href="{{ t.link.miaforo[lang] | safe }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.proof.view_miaforo[lang] | safe }}">
-              <img src="/images/portfolio/miaforo-sample{% if lang == 'es' %}.es{% endif %}.webp" alt="{{ t.alt.miaforo[lang] | safe }}" loading="lazy" width="1200" height="750">
-            </a>
-          </div>
-          <span class="sales-hero-proof__label">{{ t.proof.own_product[lang] | safe }}</span>
-          <p class="sales-hero-proof__summary">{{ t.proof.miaforo_summary[lang] | safe }}</p>
-          <div class="sales-hero-proof__project">
-            <span class="sales-hero-proof__mark" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
-            <span><strong>MIAFORO</strong> · {{ t.proof.own_credit[lang] | safe }}</span>
-          </div>
-        </article>
       </div>
 
       <div class="sales-hero-proof__nav">
         <button type="button" data-proof-previous aria-label="{{ t.proof.previous[lang] | safe }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
         <div class="sales-hero-proof__dots" aria-label="{{ t.proof.choose[lang] | safe }}">
-          {% for number in range(end=5) %}
+          {% for number in range(end=4) %}
           <button type="button" data-proof-dot="{{ number }}" aria-label="{{ t.proof.show[lang] | replace(from="{n}", to=(number + 1) ~ "") | safe }}"{% if number == 0 %} class="is-active" aria-current="true"{% endif %}></button>
           {% endfor %}
         </div>
-        <span class="sales-hero-proof__count" data-proof-count aria-live="off">1 / 5</span>
+        <span class="sales-hero-proof__count" data-proof-count aria-live="off">1 / 4</span>
         <button type="button" data-proof-next aria-label="{{ t.proof.next[lang] | safe }}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
       </div>
     </aside>

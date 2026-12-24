@@ -351,25 +351,6 @@
     </div>
   </section>
 
-  <section class="cv-section" id="products" aria-labelledby="products-title">
-    <div class="cv-section__label">
-      <h2 id="products-title">{{ t.products.title[lang] | safe }}</h2>
-      <p class="cv-section__aside">{{ t.products.lead[lang] | safe }}</p>
-    </div>
-    <div class="cv-section__body">
-      <div class="cv-row cv-print-hide">
-        <div class="cv-row__aside"><span class="cv-row__where">{{ t.products.role[lang] | safe }}</span></div>
-        <div class="cv-row__main">
-          <h3 class="cv-row__title"><a href="{% if lang == 'es' %}https://miaforo.com/es{% else %}https://miaforo.com/{% endif %}" target="_blank" rel="noopener">miaforo</a></h3>
-          <p>{{ t.products.miaforo[lang] | safe }}</p>
-        </div>
-      </div>
-      <div class="cv-print-only cv-print-pair">
-        <div class="cv-project"><h3>miaforo</h3><p>{{ t.products.miaforo_print[lang] | safe }}</p></div>
-      </div>
-    </div>
-  </section>
-
   <section class="cv-section" aria-labelledby="cv-open-source">
     <div class="cv-section__label">
       <h2 id="cv-open-source">Open Source</h2>
