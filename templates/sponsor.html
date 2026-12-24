@@ -54,9 +54,18 @@
 {% block content %}
 {% set lp = '' %}{% if lang == 'es' %}{% set lp = '/es' %}{% endif %}
 <article class="sponsor-page">
-  <header class="sponsor-hero">
-    <h1 class="display-title">{{ trans(key="sponsor_hero_title", lang=lang) | safe }}</h1>
-    <p class="lead">{{ trans(key="sponsor_hero_subtitle", lang=lang) }}</p>
+  <header class="page-hero sponsor-hero">
+    <div class="page-hero__text">
+      <span class="eyebrow">{{ trans(key="sponsor_hero_eyebrow", lang=lang) }}</span>
+      <h1 class="display-title">{{ trans(key="sponsor_hero_title", lang=lang) | safe }}</h1>
+      <p class="lead">{{ trans(key="sponsor_hero_subtitle", lang=lang) }}</p>
+      <div class="sponsor-actions">
+        {% if config.extra.sponsor.paypal_enabled %}
+        <a href="https://www.paypal.com/paypalme/chemaclass" target="_blank" rel="noopener" class="btn btn--primary">{{ trans(key="sponsor_paypal_action", lang=lang) }}</a>
+        {% endif %}
+        <a href="#sponsor-free-title" class="btn">{{ trans(key="sponsor_free_title", lang=lang) }}</a>
+      </div>
+    </div>
   </header>
 
   {# Talks given counts deliveries, not pages: scripts/count-talks-given.py
@@ -68,70 +77,6 @@
   {% set_global talks_given = config.extra.talks_given %}
   {% if talks_data %}{% set_global talks_given = talks_data.given %}{% endif %}
 
-  {# Free ways come before the money, so someone who cannot pay still leaves
-     with something to do. #}
-  <div class="sponsor-ways">
-    <section class="sponsor-free sheet" aria-labelledby="sponsor-free-title">
-      <h2 id="sponsor-free-title">{{ trans(key="sponsor_free_title", lang=lang) }}</h2>
-      <ul class="sponsor-free__list">
-        <li><a href="https://github.com/Chemaclass" target="_blank" rel="noopener" class="sponsor-free__item">
-          <span class="sponsor-free__label">{{ trans(key="sponsor_free_star", lang=lang) }}</span>
-          <span class="sponsor-free__desc">{{ trans(key="sponsor_free_star_desc", lang=lang) }}</span>
-        </a></li>
-        <li><a href="{{ lp }}/blog/" class="sponsor-free__item">
-          <span class="sponsor-free__label">{{ trans(key="sponsor_free_share", lang=lang) }}</span>
-          <span class="sponsor-free__desc">{{ trans(key="sponsor_free_share_desc", lang=lang) }}</span>
-        </a></li>
-        <li><a href="https://github.com/Chemaclass/chemaclass.com/contribute" target="_blank" rel="noopener" class="sponsor-free__item">
-          <span class="sponsor-free__label">{{ trans(key="sponsor_free_fix", lang=lang) }}</span>
-          <span class="sponsor-free__desc">{{ trans(key="sponsor_free_fix_desc", lang=lang) }}</span>
-        </a></li>
-        <li><a href="{% if lang == 'es' %}{{ get_url(path='es/atom.xml') | safe }}{% else %}{{ get_url(path='atom.xml') | safe }}{% endif %}" class="sponsor-free__item">
-          <span class="sponsor-free__label">{{ trans(key="sponsor_free_follow", lang=lang) }}</span>
-          <span class="sponsor-free__desc">{{ trans(key="sponsor_free_follow_desc", lang=lang) }}</span>
-        </a></li>
-      </ul>
-    </section>
-
-    <section class="sponsor-money band" aria-labelledby="sponsor-money-title">
-      <h2 id="sponsor-money-title">{{ trans(key="sponsor_money_title", lang=lang) }}</h2>
-      {% if config.extra.sponsor.paypal_enabled or config.extra.sponsor.lightning_enabled %}
-      <p class="sponsor-money__note">{{ trans(key="sponsor_money_note", lang=lang) }} {{ trans(key="sponsor_money_use", lang=lang) }}</p>
-      <div class="sponsor-options">
-        {% if config.extra.sponsor.paypal_enabled %}
-        <a href="https://www.paypal.com/paypalme/chemaclass" target="_blank" rel="noopener" class="sponsor-option sponsor-option--paypal">
-          <span class="sponsor-option__action">{{ trans(key="sponsor_paypal_action", lang=lang) }}</span>
-          <span class="sponsor-option__via">PayPal</span>
-        </a>
-        {% endif %}
-        {% if config.extra.sponsor.lightning_enabled %}
-        <a href="https://getalby.com/p/chemaclass" target="_blank" rel="noopener" class="sponsor-option sponsor-option--lightning">
-          <span class="sponsor-option__action">{{ trans(key="sponsor_lightning_action", lang=lang) }}</span>
-          <span class="sponsor-option__via">Lightning</span>
-        </a>
-        {% endif %}
-      </div>
-      {% else %}
-      <p class="sponsor-money__note">{{ trans(key="sponsor_payments_unavailable", lang=lang) }}</p>
-      {% endif %}
-      <div class="sponsor-stats">
-        <p class="sponsor-stats__lead">{{ trans(key="sponsor_stats_lead", lang=lang) }}</p>
-        <a href="{{ lp }}/blog/" class="sponsor-stat">
-          <span class="sponsor-stat__number">{{ blog_section.pages | length }}</span>
-          <span class="sponsor-stat__label">{{ trans(key="sponsor_stat_articles", lang=lang) }}</span>
-        </a>
-        <a href="{{ lp }}/readings/" class="sponsor-stat">
-          <span class="sponsor-stat__number">{{ readings_section.pages | length }}</span>
-          <span class="sponsor-stat__label">{{ trans(key="sponsor_stat_readings", lang=lang) }}</span>
-        </a>
-        <a href="{{ lp }}/talks/" class="sponsor-stat">
-          <span class="sponsor-stat__number">{{ talks_given }}</span>
-          <span class="sponsor-stat__label">{{ trans(key="sponsor_stat_talks", lang=lang) }}</span>
-        </a>
-      </div>
-    </section>
-  </div>
-
   {% set github_stars = load_data(path="data/github-stars.json", format="json", required=false) %}
   {% set_global phel_stars = 513 %}
   {% set_global bashunit_stars = 413 %}
@@ -141,6 +86,27 @@
     {% set_global bashunit_stars = github_stars.bashunit | default(value=bashunit_stars) %}
     {% set_global agnostic_ai_stars = github_stars.agnostic_ai | default(value=agnostic_ai_stars) %}
   {% endif %}
+  {% set stars_total = phel_stars + bashunit_stars + agnostic_ai_stars %}
+
+  <section class="sponsor-stats" aria-label="{{ trans(key="sponsor_stats_label", lang=lang) }}">
+    <a href="#sponsor-projects-title" class="sponsor-stat">
+      <span class="sponsor-stat__number">{{ stars_total | num_format(locale=lang) }}</span>
+      <span class="sponsor-stat__label">{{ trans(key="sponsor_stat_stars", lang=lang) }}</span>
+    </a>
+    <a href="{{ lp }}/blog/" class="sponsor-stat">
+      <span class="sponsor-stat__number">{{ blog_section.pages | length }}</span>
+      <span class="sponsor-stat__label">{{ trans(key="sponsor_stat_articles", lang=lang) }}</span>
+    </a>
+    <a href="{{ lp }}/readings/" class="sponsor-stat">
+      <span class="sponsor-stat__number">{{ readings_section.pages | length }}</span>
+      <span class="sponsor-stat__label">{{ trans(key="sponsor_stat_readings", lang=lang) }}</span>
+    </a>
+    <a href="{{ lp }}/talks/" class="sponsor-stat">
+      <span class="sponsor-stat__number">{{ talks_given }}</span>
+      <span class="sponsor-stat__label">{{ trans(key="sponsor_stat_talks", lang=lang) }}</span>
+    </a>
+  </section>
+
   <section class="sponsor-projects" aria-labelledby="sponsor-projects-title">
     <div class="section-head">
       <h2 id="sponsor-projects-title">{{ trans(key="sponsor_projects_title", lang=lang) }}</h2>
@@ -157,9 +123,9 @@
             <div class="sponsor-project__heading">
               <div class="sponsor-project__title">
                 <h3 class="sponsor-project__name">Phel</h3>
-                <span class="sponsor-project__stars"><i class="fa-solid fa-star"></i> <span data-github-stars="phel-lang/phel-lang" data-compact>{% if phel_stars >= 1000 %}{{ (phel_stars / 1000) | round(precision=1) }}k{% else %}{{ phel_stars }}{% endif %}</span></span>
+                <span class="sponsor-project__stars"><i class="fa-solid fa-star" aria-hidden="true"></i> <span data-github-stars="phel-lang/phel-lang" data-compact>{% if phel_stars >= 1000 %}{{ (phel_stars / 1000) | round(precision=1) }}k{% else %}{{ phel_stars }}{% endif %}</span></span>
               </div>
-              <p class="sponsor-project__tagline">{{ trans(key="home_project_phel_desc", lang=lang) }}</p>
+              <p class="sponsor-project__role">{{ trans(key="sponsor_role_core", lang=lang) }}</p>
             </div>
           </div>
           <p class="sponsor-project__desc">{{ trans(key="sponsor_project_phel", lang=lang) }}</p>
@@ -196,9 +162,9 @@
             <div class="sponsor-project__heading">
               <div class="sponsor-project__title">
                 <h3 class="sponsor-project__name">bashunit</h3>
-                <span class="sponsor-project__stars"><i class="fa-solid fa-star"></i> <span data-github-stars="TypedDevs/bashunit" data-compact>{% if bashunit_stars >= 1000 %}{{ (bashunit_stars / 1000) | round(precision=1) }}k{% else %}{{ bashunit_stars }}{% endif %}</span></span>
+                <span class="sponsor-project__stars"><i class="fa-solid fa-star" aria-hidden="true"></i> <span data-github-stars="TypedDevs/bashunit" data-compact>{% if bashunit_stars >= 1000 %}{{ (bashunit_stars / 1000) | round(precision=1) }}k{% else %}{{ bashunit_stars }}{% endif %}</span></span>
               </div>
-              <p class="sponsor-project__tagline">{{ trans(key="home_project_bashunit_desc", lang=lang) }}</p>
+              <p class="sponsor-project__role">{{ trans(key="sponsor_role_creator", lang=lang) }}</p>
             </div>
           </div>
           <p class="sponsor-project__desc">{{ trans(key="sponsor_project_bashunit", lang=lang) }}</p>
@@ -237,9 +203,9 @@
             <div class="sponsor-project__heading">
               <div class="sponsor-project__title">
                 <h3 class="sponsor-project__name">agnostic-ai</h3>
-                <span class="sponsor-project__stars"><i class="fa-solid fa-star"></i> <span data-github-stars="Chemaclass/agnostic-ai" data-compact>{% if agnostic_ai_stars >= 1000 %}{{ (agnostic_ai_stars / 1000) | round(precision=1) }}k{% else %}{{ agnostic_ai_stars }}{% endif %}</span></span>
+                <span class="sponsor-project__stars"><i class="fa-solid fa-star" aria-hidden="true"></i> <span data-github-stars="Chemaclass/agnostic-ai" data-compact>{% if agnostic_ai_stars >= 1000 %}{{ (agnostic_ai_stars / 1000) | round(precision=1) }}k{% else %}{{ agnostic_ai_stars }}{% endif %}</span></span>
               </div>
-              <p class="sponsor-project__tagline">{{ trans(key="home_project_agnostic_ai_desc", lang=lang) }}</p>
+              <p class="sponsor-project__role">{{ trans(key="sponsor_role_creator", lang=lang) }}</p>
             </div>
           </div>
           <p class="sponsor-project__desc">{{ trans(key="sponsor_project_agnostic_ai", lang=lang) }}</p>
@@ -268,21 +234,58 @@
     </div>
   </section>
 
-  <footer class="sponsor-thanks">
-    <p class="sponsor-thanks__message">{{ trans(key="sponsor_thanks", lang=lang) | safe }}</p>
-    <p class="sponsor-thanks__cta">{{ trans(key="sponsor_thanks_cta", lang=lang) }}</p>
-    <div class="sponsor-thanks__social">
-      <a href="https://github.com/Chemaclass" target="_blank" rel="me noopener" class="pill">
-        <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
-      </a>
-      <a href="https://x.com/Chemaclass" target="_blank" rel="me noopener" class="pill">
-        <i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X
-      </a>
-      <a href="https://www.linkedin.com/in/jose-maria-valera-reales/" target="_blank" rel="me noopener" class="pill">
-        <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
-      </a>
+  <section class="sponsor-money band" aria-labelledby="sponsor-money-title">
+    <h2 id="sponsor-money-title" class="sponsor-money__title">{{ trans(key="sponsor_money_title", lang=lang) }}</h2>
+    <div class="sponsor-money__grid">
+      <div class="sponsor-money__option">
+        <h3>{{ trans(key="sponsor_person_title", lang=lang) }}</h3>
+        {% if config.extra.sponsor.paypal_enabled or config.extra.sponsor.lightning_enabled %}
+        <p>{{ trans(key="sponsor_person_desc", lang=lang) }}</p>
+        <div class="sponsor-actions">
+          {% if config.extra.sponsor.paypal_enabled %}
+          <a href="https://www.paypal.com/paypalme/chemaclass" target="_blank" rel="noopener" class="btn btn--on-band">{{ trans(key="sponsor_paypal_action", lang=lang) }}</a>
+          {% endif %}
+          {% if config.extra.sponsor.lightning_enabled %}
+          <a href="https://getalby.com/p/chemaclass" target="_blank" rel="noopener" class="btn sponsor-btn-outline">{{ trans(key="sponsor_lightning_action", lang=lang) }}</a>
+          {% endif %}
+        </div>
+        {% else %}
+        <p>{{ trans(key="sponsor_payments_unavailable", lang=lang) }}</p>
+        {% endif %}
+      </div>
+      <div class="sponsor-money__option">
+        <h3>{{ trans(key="sponsor_company_title", lang=lang) }}</h3>
+        <p>{{ trans(key="sponsor_company_desc", lang=lang) }}</p>
+        <div class="sponsor-actions">
+          <a href="mailto:hi@chemaclass.com?subject={{ trans(key="sponsor_hero_eyebrow", lang=lang) | urlencode }}" class="btn sponsor-btn-outline">hi@chemaclass.com</a>
+        </div>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <section class="sponsor-free" aria-labelledby="sponsor-free-title">
+    <div class="section-head">
+      <h2 id="sponsor-free-title">{{ trans(key="sponsor_free_title", lang=lang) }}</h2>
+    </div>
+    <ul class="sponsor-free__grid">
+      <li><a href="https://github.com/Chemaclass" target="_blank" rel="noopener" class="sponsor-free__card">
+        <h3>{{ trans(key="sponsor_free_star", lang=lang) }}</h3>
+        <p>{{ trans(key="sponsor_free_star_desc", lang=lang) }}</p>
+      </a></li>
+      <li><a href="{{ lp }}/blog/" class="sponsor-free__card">
+        <h3>{{ trans(key="sponsor_free_share", lang=lang) }}</h3>
+        <p>{{ trans(key="sponsor_free_share_desc", lang=lang) }}</p>
+      </a></li>
+      <li><a href="https://github.com/Chemaclass/chemaclass.com/contribute" target="_blank" rel="noopener" class="sponsor-free__card">
+        <h3>{{ trans(key="sponsor_free_fix", lang=lang) }}</h3>
+        <p>{{ trans(key="sponsor_free_fix_desc", lang=lang) }}</p>
+      </a></li>
+      <li><a href="{% if lang == 'es' %}{{ get_url(path='es/atom.xml') | safe }}{% else %}{{ get_url(path='atom.xml') | safe }}{% endif %}" class="sponsor-free__card">
+        <h3>{{ trans(key="sponsor_free_follow", lang=lang) }}</h3>
+        <p>{{ trans(key="sponsor_free_follow_desc", lang=lang) }}</p>
+      </a></li>
+    </ul>
+  </section>
 </article>
 {% endblock content %}
 

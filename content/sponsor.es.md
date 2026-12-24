@@ -1,6 +1,6 @@
 +++
 title = "Patrocinar"
-description = "Apoya mi trabajo open source en bashunit, phel y agnostic-ai. Tu contribución financia más herramientas y más conocimiento compartido."
+description = "Patrocina el mantenimiento de Phel, bashunit y agnostic-ai, tres herramientas open source gratuitas para desarrolladores, como particular o como empresa."
 template = "sponsor.html"
 aliases = [ "donar", "apoyar", "patrocinar" ]
 +++
