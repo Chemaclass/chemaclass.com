@@ -10,7 +10,7 @@ template = "page.html"
 
 Este sitio web está operado por **Jose Maria Valera Reales** (Chemaclass).
 
-Para contacto, puedes encontrarme en [GitHub](https://github.com/Chemaclass).
+Para contacto, escribe a [hi@chemaclass.com](mailto:hi@chemaclass.com) o búscame en [GitHub](https://github.com/Chemaclass).
 
 ## Licencia del contenido
 
@@ -35,6 +35,16 @@ Este sitio utiliza [Cronitor RUM](https://cronitor.io/real-user-monitoring) para
 
 Estos datos son agregados y no te identifican personalmente.
 
+## Formulario de Presupuesto
+
+El formulario de la [página de desarrollo web](/es/services/web-development/) me envía tu email, tu mensaje y la opción que eliges. Si los rellenas, también envía tu nombre, tu teléfono y tu web actual.
+
+Uso esos datos solo para responderte. La base legal es tu propia petición de presupuesto (RGPD, art. 6.1.b).
+
+[Web3Forms](https://web3forms.com/) recibe el mensaje y lo reenvía a mi correo. Puede guardar una copia: su [política de privacidad](https://web3forms.com/privacy) dice durante cuánto tiempo.
+
+Para ver, corregir o borrar lo que enviaste, escribe a [hi@chemaclass.com](mailto:hi@chemaclass.com). También puedes reclamar ante una autoridad de protección de datos.
+
 ## Contenido Incrustado
 
 Algunas páginas pueden incluir:
@@ -47,6 +57,7 @@ Algunas páginas pueden incluir:
 Este sitio utiliza los siguientes servicios externos:
 
 - **FontAwesome**: para iconos
+- **Web3Forms**: para el formulario de presupuesto
 - **PayPal/Alby**: para donaciones (enlaces externos)
 - **GitHub**: para alojamiento de código y enlaces
 
@@ -63,7 +74,7 @@ Bajo el RGPD, tienes derecho a:
 - Solicitar la eliminación de tus datos
 - Optar por no ser rastreado
 
-Dado que Cronitor RUM recopila datos anonimizados, no hay datos personales que eliminar. Puedes bloquear las analíticas usando una extensión del navegador como uBlock Origin o desactivando JavaScript.
+Cronitor RUM recopila datos anonimizados, así que las analíticas no contienen datos personales que eliminar. Puedes bloquear las analíticas usando una extensión del navegador como uBlock Origin o desactivando JavaScript.
 
 ## Descargo de Responsabilidad
 

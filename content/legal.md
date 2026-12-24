@@ -10,7 +10,7 @@ template = "page.html"
 
 This website is operated by **Jose Maria Valera Reales** (Chemaclass).
 
-For contact, you can reach me through [GitHub](https://github.com/Chemaclass).
+For contact, write to [hi@chemaclass.com](mailto:hi@chemaclass.com) or find me on [GitHub](https://github.com/Chemaclass).
 
 ## Content License
 
@@ -35,6 +35,16 @@ This site uses [Cronitor RUM](https://cronitor.io/real-user-monitoring) to colle
 
 This data is aggregated and does not personally identify you.
 
+## Quote Form
+
+The form on the [web development page](/services/web-development/) sends me your email, your message and the option you pick. If you fill them in, it also sends your name, phone and current website.
+
+I use those details only to reply to you. The legal basis is your own request for a quote (GDPR Art. 6(1)(b)).
+
+[Web3Forms](https://web3forms.com/) receives the message and forwards it to my email. It can keep a copy: its [privacy policy](https://web3forms.com/privacy) says for how long.
+
+To see, correct or delete what you sent, write to [hi@chemaclass.com](mailto:hi@chemaclass.com). You can also complain to a data protection authority.
+
 ## Embedded Content
 
 Some pages may include:
@@ -47,6 +57,7 @@ Some pages may include:
 This site uses the following external services:
 
 - **FontAwesome**: for icons
+- **Web3Forms**: for the quote form
 - **PayPal/Alby**: for donations (external links)
 - **GitHub**: for code hosting and links
 
@@ -63,7 +74,7 @@ Under GDPR, you have the right to:
 - Request deletion of your data
 - Opt out of tracking
 
-Since Cronitor RUM collects anonymized data, there is no personal data to delete. You can block analytics by using a browser extension like uBlock Origin or by disabling JavaScript.
+Cronitor RUM collects anonymized data, so the analytics hold no personal data to delete. You can block analytics by using a browser extension like uBlock Origin or by disabling JavaScript.
 
 ## Disclaimer
 
