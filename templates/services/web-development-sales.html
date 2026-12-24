@@ -31,7 +31,11 @@
           <div class="sales-browser">
             <div class="sales-browser__bar" aria-hidden="true"><span></span><span></span><span></span><span class="sales-browser__url">{{ t.link.windmill[lang] | split(pat="/") | nth(n=2) }}</span></div>
             <a href="{{ t.link.windmill[lang] | safe }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.proof.view_windmill[lang] | safe }}">
-              <img src="/images/portfolio/windmuelle-tuendern-sample.webp" alt="{{ t.alt.windmill[lang] | safe }}" width="1200" height="750">
+              {% set windmill_phone = resize_image(path="images/portfolio/windmuelle-tuendern-sample.webp", width=800, op="fit_width", quality=78, format="webp") %}
+              <picture>
+                <source media="(max-width: 600px)" srcset="{{ windmill_phone.url }}" width="800" height="500">
+                <img src="/images/portfolio/windmuelle-tuendern-sample.webp" alt="{{ t.alt.windmill[lang] | safe }}" width="1200" height="750" fetchpriority="high">
+              </picture>
             </a>
           </div>
           <span class="sales-hero-proof__label">{{ t.proof.client_site[lang] | safe }}</span>
@@ -117,10 +121,10 @@
   </section>
 
   <ul class="sales-trust-strip" aria-label="{{ t.trust.label[lang] | safe }}">
-    {# The only in-content internal link on the page. Someone about to wire
-       four figures to one person can go read who that person is. #}
+    {# Someone about to wire four figures to one person can go read who that
+       person is. #}
     <li><a href="{{ lp }}/cv/">{{ t.trust.senior[lang] | safe }}</a></li>
-    <li>{{ t.trust.fixed_quote[lang] | safe }}</li>
+    <li>{{ t.trust.no_monthly_fee[lang] | safe }}</li>
     <li>{{ t.trust.year_one[lang] | safe }}</li>
     <li>{{ t.trust.own_code[lang] | safe }}</li>
   </ul>
@@ -426,7 +430,7 @@
     const next = showcase.querySelector('[data-proof-next]');
     let current = 0;
 
-    const showProject = function (index, shouldTrack) {
+    const showProject = function (index) {
       current = (index + slides.length) % slides.length;
       slides.forEach(function (slide, slideIndex) {
         slide.hidden = slideIndex !== current;
@@ -438,52 +442,16 @@
         else dot.removeAttribute('aria-current');
       });
       if (count) count.textContent = (current + 1) + ' / ' + slides.length;
-      if (shouldTrack) track('WebsiteProofViewed', { project: current + 1 });
+      track('WebsiteProofViewed', { project: current + 1 });
     };
 
-    // The carousel advances on its own every ten seconds. Any manual move
-    // restarts the countdown, and pointer, keyboard or a hidden tab pause it.
-    const AUTOPLAY_MS = 10000;
-    const stillMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let autoplay = null;
-
-    const stopAutoplay = function () {
-      if (autoplay) {
-        window.clearInterval(autoplay);
-        autoplay = null;
-      }
-    };
-
-    const startAutoplay = function () {
-      stopAutoplay();
-      if (slides.length < 2 || stillMotion.matches || document.hidden) return;
-      if (showcase.matches(':hover') || showcase.querySelector(':focus-visible')) return;
-      autoplay = window.setInterval(function () { showProject(current + 1, false); }, AUTOPLAY_MS);
-    };
-
-    const moveTo = function (index) {
-      showProject(index, true);
-      startAutoplay();
-    };
-
-    if (previous) previous.addEventListener('click', function () { moveTo(current - 1); });
-    if (next) next.addEventListener('click', function () { moveTo(current + 1); });
+    if (previous) previous.addEventListener('click', function () { showProject(current - 1); });
+    if (next) next.addEventListener('click', function () { showProject(current + 1); });
     dots.forEach(function (dot) {
       dot.addEventListener('click', function () {
-        moveTo(Number(dot.dataset.proofDot));
+        showProject(Number(dot.dataset.proofDot));
       });
     });
-
-    showcase.addEventListener('mouseenter', stopAutoplay);
-    showcase.addEventListener('mouseleave', startAutoplay);
-    showcase.addEventListener('focusin', stopAutoplay);
-    showcase.addEventListener('focusout', startAutoplay);
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stopAutoplay();
-      else startAutoplay();
-    });
-
-    startAutoplay();
   }
 
   document.querySelectorAll('[data-quote-cta]').forEach(function (cta) {
@@ -501,6 +469,8 @@
     // Not by type="submit": the minifier drops that attribute because it is the default.
     const submit = form.querySelector('[data-quote-submit]');
     const accessKey = form.dataset.quoteKey;
+
+    form.addEventListener('input', function () { track('WebsiteQuoteStarted'); }, { once: true });
 
     // Back returns this page as it was left: button off, still saying "Sending".
     if (submit) {

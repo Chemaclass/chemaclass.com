@@ -135,7 +135,8 @@
     <script>
       window.cronitor = window.cronitor || function() { (window.cronitor.q = window.cronitor.q || []).push(arguments); };
       if (!localStorage.getItem('cronitor_exclude')) {
-        cronitor('config', { clientKey: '{{rum_key}}' });
+        // Events keep ?prices=1 in their URL, so visits that saw service prices count apart.
+        cronitor('config', { clientKey: '{{rum_key}}', includeURLQueryParams: ['prices'] });
       }
 
       // Track outbound link clicks
@@ -820,7 +821,7 @@
             <h2 class="page-footer__col-title">{{ trans(key="footer_col_about", lang=lang) }}</h2>
             <ul class="page-footer__list">
               <li><a href="{{ lp }}/cv/">{{ trans(key="nav_cv", lang=lang) }}</a></li>
-              <li><a href="{{ lp }}/services/">{{ trans(key="nav_services", lang=lang) }}</a></li>
+              <li><a href="{{ lp }}/services/web-development/">{{ trans(key="nav_services", lang=lang) }}</a></li>
               <li><a href="{{ lp }}/sponsor/">{{ trans(key="nav_sponsor_cta", lang=lang) }}</a></li>
             </ul>
           </div>
